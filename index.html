@@ -70,6 +70,23 @@ section{padding:96px 0}
 .chev{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);color:var(--muted);animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
 
+/* ── SELECTED WORK ── */
+.sel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.sel-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:10px;padding:28px 28px 24px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,transform .2s;cursor:pointer;text-align:left;font-family:inherit;color:inherit}
+.sel-card:hover{border-color:var(--teal-bright);transform:translateY(-3px)}
+.sel-card.lead{grid-column:1 / -1}
+.sel-metric{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.sel-num{font-size:44px;font-weight:700;color:var(--amber);letter-spacing:-.02em;line-height:1}
+.sel-lbl{font-size:14px;color:var(--muted);font-weight:300}
+.sel-title{font-size:17px;font-weight:700;color:var(--text)}
+.sel-line{font-size:14.5px;color:#ccc;line-height:1.6}
+.sel-meta{display:flex;flex-wrap:wrap;gap:8px}
+.sel-chip{font-size:12px;border:1px solid var(--line);border-radius:14px;padding:3px 10px;color:#bbb}
+.sel-chip.role{border-color:rgba(20,168,173,.5);color:var(--teal-bright)}
+.sel-go{font-size:13px;font-weight:600;color:var(--teal-bright);margin-top:auto}
+.sel-note{font-size:13px;color:var(--muted);margin-top:24px}
+@media(max-width:760px){.sel-grid{grid-template-columns:1fr}.sel-num{font-size:36px}}
+
 /* ── ARC ── */
 .arc-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 16px 0;scrollbar-width:thin;scrollbar-color:var(--teal) var(--surface);margin:0 -24px;width:calc(100% + 48px)}.arc-rail::after{content:"";flex-shrink:0;width:24px}
 .arc-card{flex:0 0 280px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-left:3px solid transparent;border-radius:8px;padding:24px;cursor:pointer;transition:border-color .2s,filter .2s}.arc-card{position:relative}.arc-card .arc-bg-logo{position:absolute;bottom:12px;right:14px;width:72px;height:40px;object-fit:contain;object-position:right bottom;opacity:0.12;pointer-events:none;transition:opacity .2s}.arc-card:hover .arc-bg-logo{opacity:0.22}.arc-card.active .arc-bg-logo{opacity:0.28}
@@ -265,6 +282,15 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;font-si
   <div class="chev"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
 </section>
 
+<!-- ━━ SELECTED WORK ━━ -->
+<section id="selected">
+  <div class="wrap">
+    <div class="sec-label fade">Selected Work</div>
+    <div class="sel-grid fade" id="selGrid"></div>
+    <p class="sel-note fade">Open any card for the full project: problem, role, pipeline, and results. Every project from 2014 onward is under Work below.</p>
+  </div>
+</section>
+
 <!-- ━━ THE ARC ━━ -->
 <section id="arc">
   <div class="wrap">
@@ -333,7 +359,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;font-si
 <!-- ━━ CTA ━━ -->
 <section id="cta">
   <div class="wrap">
-    <p class="fade">The right next role is Principal Forward-Deployed Engineer: embed with the client, ship production AI, and build the team that runs it.</p>
+    <p class="fade">The right next role pairs both halves, Principal Forward-Deployed Engineer and Data Science Manager: embed with the client, ship production AI, and build the team that runs it.</p>
     <div class="cta-btns fade">
       <a class="cta-icon-btn" href="mailto:parthbhatt05@icloud.com" onclick="gtag('event','contact_clicked',{method:'email',location:'cta'})" aria-label="Email">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
@@ -923,12 +949,54 @@ ERAS.forEach((era,i)=>{
       }
     });
     panel.appendChild(card);
+    (window.__cards=window.__cards||{})[p.name]={card:card,era:i};
   });
   panelsEl.appendChild(panel);
 });
 
 /* ════════ RENDER: SKILLS BOARD ════════ */
 (function(){
+/* ════════ RENDER: SELECTED WORK ════════ */
+const FLAGSHIP=[
+ {name:"Global Technology Manufacturer | Supply Chain Trade Compliance AI", num:"$20M", lbl:"projected lower misclassification cost",
+  line:"Replaced manual tariff and restricted party work with AI that reads BOMs and documents, scours the web for the right codes, and routes only uncertain items to people. Demo results grew the program by 4 workstreams.",
+  role:"Data Science Lead + Functional Lead", chips:["25 people · 3 workstreams","$6M AI scope","90% projected accuracy","75% less workload"], tech:["Supervised + semi-supervised ML","ECCN / HTS classification","Risk scoring","Real-time routing"]},
+ {name:"Global CPG Leader | P&L Forecasting POC", num:"~97%", lbl:"confirmed accuracy, 12-month horizon",
+  line:"Forecast a business unit's P&L at product category, channel, and customer level with an ensemble chosen by probing candidate models. Projected to expand to a $20M global account.",
+  role:"Lead Advisor", chips:["Team of 8","$20M account potential","Applause award"], tech:["Ensemble forecasting","Model selection","Feature selection","Explainability"]},
+ {name:"Firm Asset | Agentic Forecasting Pipeline", num:"$400K+", lbl:"in demo wins, now the firm benchmark",
+  line:"Agents run the whole ML pipeline on any dataset, from data understanding to drift monitoring, and MCP delivers the output into Anaplan. One asset, two pursuits won.",
+  role:"Team Lead of 6", chips:["Any dataset, no rebuild","Merging into firm AI assets"], tech:["Agentic AI","MCP","Anaplan","Drift monitoring"]},
+ {name:"Global Pharma Client | Patient Care Portfolio", num:"$2B", lbl:"business impact from GTM and launch strategy",
+  line:"Causal inference and patient pathway models across 12 use cases, so doctors get the right signal at the right moment.",
+  role:"Led the portfolio", chips:["12 use cases","8 therapy indications","+22% recommendation acceptance"], tech:["Causal inference","Double ML","Sequence models","Counterfactuals"]},
+ {name:"Major US Energy Utility | Distribution Fault Prediction & Rerouting", num:"$18M", lbl:"annual profit improvement",
+  line:"Graph-based fault detection and automated rerouting that cut circuit faults by 22% across a Northeast pilot.",
+  role:"Managed a team of 12", chips:["22% fewer circuit faults","Pilot secured"], tech:["Graph neural networks","Graph traversal","Max-flow rerouting","SCADA"]}
+];
+(function(){
+  const grid=document.getElementById("selGrid"); if(!grid) return;
+  FLAGSHIP.forEach((f,i)=>{
+    const b=document.createElement("button"); b.type="button"; b.className="sel-card"+(i===0?" lead":"");
+    const title=f.name.replace(" | "," · ");
+    b.innerHTML=`<div class="sel-metric"><span class="sel-num">${f.num}</span><span class="sel-lbl">${f.lbl}</span></div>
+      <div class="sel-title">${title}</div>
+      <p class="sel-line">${f.line}</p>
+      <div class="sel-meta"><span class="sel-chip role">${f.role}</span>${f.chips.map(c=>`<span class="sel-chip">${c}</span>`).join("")}</div>
+      <div class="sel-meta">${f.tech.map(c=>`<span class="sel-chip">${c}</span>`).join("")}</div>
+      <span class="sel-go">View full project &rarr;</span>`;
+    b.addEventListener("click",()=>{
+      gtag('event','flagship_opened',{project:f.name});
+      const ref=(window.__cards||{})[f.name]; if(!ref) return;
+      tabsEl.children[ref.era].click();
+      const head=ref.card.querySelector(".proj-head");
+      if(!ref.card.classList.contains("open")) head.click();
+      setTimeout(()=>{const y=ref.card.getBoundingClientRect().top+scrollY-90; window.scrollTo({top:y,behavior:"smooth"});},120);
+    });
+    grid.appendChild(b);
+  });
+})();
+
   const el=document.getElementById("skillsBoard");
   if(el && typeof renderSkills==="function") el.innerHTML=renderSkills(STACK);
 })();
