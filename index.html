@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content="Parth Bhatt | Data Science Leader. Builds the team, ships in the field. 8 years, $2B+ in impact. Healthcare · Consumer · Energy · Retail · Manufacturing."/>
+<meta name="description" content="Parth Bhatt | Data Science Leader. Builds the team, ships in the field. 8 years, $7B+ in impact. Healthcare · Consumer · Energy · Retail · Manufacturing."/>
 <title>Parth Bhatt | Forward-Deployed AI · Data Science Leader</title>
 <link rel="canonical" href="https://parthbhatt05.github.io/"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-M049N5DTLW"></script>
@@ -19,7 +19,7 @@ gtag('config','G-M049N5DTLW',{
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://parthbhatt05.github.io/"/>
 <meta property="og:title" content="Parth Bhatt | Builds AI Teams. Ships in the Field."/>
-<meta property="og:description" content="8 years embedded with clients, factory floors to C-suites, shipping ML into their stack and building the teams that run it: 18 hires, 20+ mentored, $2B+ in client impact."/>
+<meta property="og:description" content="8 years embedded with clients, factory floors to C-suites, shipping ML into their stack and building the teams that run it: 18 hires, 20+ mentored, $7B+ in client impact."/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -303,7 +303,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;font-si
 <section id="hero">
   <canvas id="neuralCanvas" aria-hidden="true"></canvas>
   <div class="wrap">
-    <h1 class="fade">8 years of AI that ships, from Prototypes to <span class="hl">$2B+</span> in impact.</h1>
+    <h1 class="fade">8 years of AI that ships, from Prototypes to <span class="hl">$7B+</span> in impact.</h1>
     <p class="hero-sub fade">Data Scientist who ships production ML with the teams he builds, embedded at the client, from first prototype to full rollout. <br> Healthcare · Consumer · Energy · Retail · Manufacturing.</p>
     <div class="stats fade">
       <div class="stat">
@@ -314,7 +314,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;font-si
           <polyline points="9,28 26,19 41,11 54,6" fill="none" stroke="#E8A838" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
           <polyline points="46.5,4 54,6 51.5,13" fill="none" stroke="#E8A838" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <div class="num">$2B+</div><div class="lbl">Client Business Value Influenced</div>
+        <div class="num">$7B+</div><div class="lbl">Client Business Value Influenced</div>
       </div>
       <div class="stat">
         <svg class="stat-icon" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -323,7 +323,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;font-si
           <line x1="58" y1="21" x2="58" y2="36" stroke="#E8A838" stroke-width="2" stroke-linecap="round"/>
           <circle cx="58" cy="38" r="2.6" fill="#E8A838"/>
         </svg>
-        <div class="num">700+</div><div class="lbl">Practitioners Trained</div>
+        <div class="num">100+</div><div class="lbl">Practitioners Trained</div>
       </div>
       <div class="stat">
         <svg class="stat-icon" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -333,7 +333,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;font-si
           <line x1="44" y1="40" x2="57" y2="23" stroke="#E8A838" stroke-width="2.5" stroke-linecap="round"/>
           <polyline points="49.5,25.5 57,23 56.5,30.5" fill="none" stroke="#E8A838" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <div class="num">$100M+</div><div class="lbl">Revenue Brought to Deloitte, 3 Years</div>
+        <div class="num">$100M+</div><div class="lbl">New Revenue Generated, 3 Years</div>
       </div>
     </div>
   </div>
@@ -1046,7 +1046,7 @@ ERAS.forEach((era,i)=>{
   /* ---- animate fills + hero counters when seen ---- */
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+"%";io.unobserve(e.target);}}),{threshold:.3});
   document.querySelectorAll(".dm-fill,.sb-fill").forEach(el=>io.observe(el));
-  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  if(false){
     document.querySelectorAll(".stat .num").forEach(el=>{
       const m=el.textContent.match(/^(\D*)(\d+)(.*)$/); if(!m) return;
       const end=+m[2],t0=performance.now();el.textContent=m[1]+"0"+m[3];
@@ -1064,13 +1064,13 @@ ERAS.forEach((era,i)=>{
     const R=44,C=2*Math.PI*R;
     lv.innerHTML=`<div class="lv-tiles">
       <div class="lv-tile big">
-        <svg class="lv-ring" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Three years of revenue brought to Deloitte"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#262626" stroke-width="12"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="#E8A838" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*.88} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#F0F0F0">3</text><text x="60" y="76" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#909090">years</text></svg>
-        <div class="lv-big-r"><div class="lv-num">$100M+</div><div class="lv-lbl">in new revenue brought to Deloitte over the last three years, from AI go-to-market strategy, executive business cases, and AI/ML pursuits that became flagship engagements.</div>
+        <svg class="lv-ring" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Three years of new revenue generated"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#262626" stroke-width="12"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="#E8A838" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*.88} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#F0F0F0">3</text><text x="60" y="76" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#909090">years</text></svg>
+        <div class="lv-big-r"><div class="lv-num">$100M+</div><div class="lv-lbl">in new revenue generated over the last three years, from AI go-to-market strategy, executive business cases, and AI/ML pursuits that became flagship engagements.</div>
         <div class="lv-src"><span>GTM strategy</span><span>Executive business cases</span><span>Pursuits and demos</span><span>$6.25M+ won in 2026 through personal network, a sizing framework, and agentic demos</span></div></div>
       </div>
       <div class="lv-tile"><div class="lv-num">18</div><div class="lv-lbl">data scientists hired</div>${dots(18)}</div>
       <div class="lv-tile"><div class="lv-num">+66%</div><div class="lv-lbl">delivery capacity grown</div><div class="lv-bar base"><b></b></div><div class="lv-bar"><b style="width:100%"></b></div></div>
-      <div class="lv-tile"><div class="lv-num">700+</div><div class="lv-lbl">practitioners trained in GenAI, time series, and neural networks</div><div class="lv-bar"><b style="width:100%"></b></div></div>
+      <div class="lv-tile"><div class="lv-num">100+</div><div class="lv-lbl">practitioners trained in GenAI, time series, and neural networks</div><div class="lv-bar"><b style="width:100%"></b></div></div>
       <div class="lv-tile"><div class="lv-num">25</div><div class="lv-lbl">people led at a single client, across 3 workstreams</div>${dots(25,"amber")}</div>
       <div class="lv-tile"><div class="lv-num">50+</div><div class="lv-lbl">data scientists mentored</div>${dots(50)}</div>
       <div class="lv-tile"><div class="lv-num">100+</div><div class="lv-lbl">people led in total across roles</div>${dots(100,"amber")}</div>
@@ -1085,7 +1085,7 @@ ERAS.forEach((era,i)=>{
       ["2019-2020","ZS Associates",["Upskilled junior analysts and ran a weekly AI and healthcare knowledge series","Built data science culture before it was standard"],"20+ upskilled"],
       ["2021-2022","Northeastern",["Teaching assistant from day one for databases, supervised ML, and statistics","Designed assessments, mid-terms, and finals"],""],
       ["2022","Danfoss",["Built and delivered the executive business case for a multi-site scale-up","Trained the team on the PARTH methodology"],""],
-      ["2023-Present","Deloitte",["Led 100+ people in total, mentored 50+ data scientists, trained 700+ practitioners, hired 18 data scientists, grew delivery capacity 66%","Brought in $100M+ of new revenue over three years","Led 25 people at one client and turned 10+ thin-skilled teams into teams that deliver on their own"],"$100M+ brought in"]
+      ["2023-Present","Deloitte",["Led 100+ people in total, mentored 50+ data scientists, trained 100+ practitioners, hired 18 data scientists, grew delivery capacity 66%","Generated $100M+ of new revenue over three years","Led 25 people at one client and turned 10+ thin-skilled teams into teams that deliver on their own"],"$100M+ revenue"]
     ];
     document.getElementById("lt").innerHTML=rows.map(r=>`<div class="lt-item"><div class="lt-head"><span class="lt-year">${r[0].replace("-","\u2013")}</span><span class="lt-org">${r[1]}</span>${r[3]?`<span class="lt-key">${r[3]}</span>`:""}</div><div class="lt-list">${r[2].join(". ")}.</div></div>`).join("");
   }
