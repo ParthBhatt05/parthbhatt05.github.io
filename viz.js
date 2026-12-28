@@ -3518,6 +3518,205 @@ function viz_domainDonut(){
 </svg>`;
 }
 
+/* ==== tradeCompliance ==== */
+function viz_tradeCompliance(){
+  const NS='viz_tradeCompliance';
+  const W=760,H=500;
+  const T='#14A8AD',D='#0D7377',A='#E8A838';
+  let s='';
+  const txt=(x,y,t,o={})=>`<text x="${x}" y="${y}" ${o.anchor?`text-anchor="${o.anchor}" `:''}font-family="Inter,sans-serif" font-size="${o.size||11}" ${o.weight?`font-weight="${o.weight}" `:''}fill="${o.fill||'#C8C8C8'}">${t}</text>`;
+  const box=(x,y,w,h,title,lines,o={})=>{
+    const st=o.amber?'rgba(232,168,56,0.85)':(o.hi?'rgba(20,168,173,0.95)':'rgba(13,115,119,0.65)');
+    const fl=o.amber?'rgba(232,168,56,0.10)':(o.hi?'rgba(20,168,173,0.16)':'rgba(13,115,119,0.10)');
+    let g=`<g class="${NS}_n" style="animation-delay:${o.d||0}s"><title>${o.tip||title}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fl}" stroke="${st}" stroke-width="1.5"/>`;
+    g+=txt(x+12,y+20,title,{size:12,weight:600,fill:o.amber?'#F2C04A':'#F0F0F0'});
+    lines.forEach((l,i)=>{g+=txt(x+12,y+38+i*14,l,{size:10.5,fill:'#A8A8A8'});});
+    return g+'</g>';
+  };
+  const arrow=(x1,y1,x2,y2,c,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||'rgba(20,168,173,0.75)'}" stroke-width="1.6"${dash?` stroke-dasharray="${dash}"`:''} marker-end="url(#${NS}_ar)"/>`;
+
+  // lane labels
+  s+=txt(20,74,'ITEM CLASSIFICATION',{size:10,weight:600,fill:T});
+  s+=txt(20,206,'RESTRICTED PARTY SCREENING',{size:10,weight:600,fill:T});
+
+  // lane A
+  s+=box(20,84,150,92,'Product inputs',['BOMs and product docs','Tariff and regulatory','sources found on the web'],{d:.05});
+  s+=box(206,84,170,92,'Product understanding',['Reads nuance from BOMs and','documents, then realigns the','classification as new info lands'],{d:.15});
+  s+=box(412,84,170,92,'Classifier',['Supervised + semi-supervised,','selected to run in real time'],{d:.25,hi:true});
+  s+=box(618,84,122,92,'ECCN + HTS',['Code plus a','confidence score'],{d:.35});
+  s+=arrow(170,130,204,130)+arrow(376,130,410,130)+arrow(582,130,616,130);
+
+  // lane B
+  s+=box(20,216,150,92,'Entity inputs',['Company and product','names from the item and','supplier records'],{d:.1});
+  s+=box(206,216,170,92,'Source scouring',['Searches multiple sources,','flags missing information','and fills what it can'],{d:.2});
+  s+=box(412,216,170,92,'Risk model',['ML risk profile from parent,','subsidiaries, countries','and tariffs'],{d:.3,hi:true});
+  s+=box(618,216,122,92,'Risk score',['Score plus a','confidence level'],{d:.4});
+  s+=arrow(170,262,204,262)+arrow(376,262,410,262)+arrow(582,262,616,262);
+
+  // router
+  s+=`<g class="${NS}_n" style="animation-delay:.55s"><title>Each result is routed by confidence</title><rect x="412" y="340" width="328" height="42" rx="8" fill="rgba(232,168,56,0.10)" stroke="rgba(232,168,56,0.85)" stroke-width="1.5"/>${txt(576,366,'Confidence router',{anchor:'middle',size:12.5,weight:600,fill:'#F2C04A'})}</g>`;
+  s+=`<path d="M740 130 H751 V361 H742" fill="none" stroke="rgba(20,168,173,0.6)" stroke-width="1.6" marker-end="url(#${NS}_ar)"/>`+arrow(679,308,679,338);
+  s+=box(412,408,160,56,'Confident',['Cleared automatically'],{d:.7});
+  s+=box(588,408,152,56,'Not confident',['Routed to a reviewer'],{d:.8,amber:true});
+  s+=arrow(520,382,500,406)+arrow(660,382,670,406,'rgba(232,168,56,0.8)');
+
+  // projected outcomes
+  s+=txt(20,350,'PROJECTED PROGRAM OUTCOME',{size:10,weight:600,fill:A});
+  const chips=[['90%','classification accuracy'],['75%','less manual workload'],['$20M','lower misclassification cost']];
+  chips.forEach((c,i)=>{
+    const y=362+i*38;
+    s+=`<g class="${NS}_n" style="animation-delay:${.6+i*.1}s"><rect x="20" y="${y}" width="350" height="30" rx="6" fill="rgba(13,115,119,0.12)" stroke="#262626"/>${txt(34,y+21,c[0],{size:16,weight:700,fill:A})}${txt(98,y+20,c[1],{size:11.5,fill:'#D0D0D0'})}</g>`;
+  });
+
+  // monitoring bar
+  s+=`<g class="${NS}_n" style="animation-delay:.95s"><title>Source and rule changes re-trigger both models; reviewer decisions retrain them</title><rect x="20" y="474" width="720" height="20" rx="5" fill="none" stroke="rgba(20,168,173,0.5)" stroke-dasharray="4 4"/>${txt(380,488,'Continuous monitoring: tariff and rule changes re-run both models, reviewer decisions retrain them',{anchor:'middle',size:10.5,fill:T})}</g>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block" role="img" aria-label="Trade compliance AI: item classification to ECCN and HTS codes and restricted party screening, both routed by confidence to auto-clearance or a human reviewer, with continuous monitoring. Projected 90 percent accuracy, 75 percent less workload, 20 million dollars lower misclassification cost.">
+  <defs><marker id="${NS}_ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L0,7 L8,4 z" fill="rgba(20,168,173,0.9)"/></marker></defs>
+  <style>@keyframes ${NS}_in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: no-preference){.${NS}_n{opacity:0;animation:${NS}_in .6s ease forwards}}</style>
+  <rect x="0" y="0" width="${W}" height="${H}" fill="#1A1A1A"/>
+  ${txt(20,28,'Trade compliance AI',{size:14,weight:600,fill:'#F0F0F0'})}
+  ${txt(20,46,'Classify, screen, route by confidence, keep monitoring',{size:11,fill:'#909090'})}
+  ${s}
+</svg>`;
+}
+
+/* ==== pnlForecast ==== */
+function viz_pnlForecast(){
+  const NS='viz_pnlForecast';
+  const W=760,H=440;
+  const T='#14A8AD',A='#E8A838';
+  const PX=v=>Math.round(v*100)/100;
+  const txt=(x,y,t,o={})=>`<text x="${x}" y="${y}" ${o.anchor?`text-anchor="${o.anchor}" `:''}font-family="Inter,sans-serif" font-size="${o.size||11}" ${o.weight?`font-weight="${o.weight}" `:''}fill="${o.fill||'#C8C8C8'}">${t}</text>`;
+  const box=(x,y,w,h,title,lines,o={})=>{
+    const st=o.amber?'rgba(232,168,56,0.85)':(o.hi?'rgba(20,168,173,0.95)':'rgba(13,115,119,0.65)');
+    const fl=o.amber?'rgba(232,168,56,0.10)':(o.hi?'rgba(20,168,173,0.16)':'rgba(13,115,119,0.10)');
+    let g=`<g class="${NS}_n" style="animation-delay:${o.d||0}s"><title>${o.tip||title}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fl}" stroke="${st}" stroke-width="1.5"/>`;
+    g+=txt(x+12,y+20,title,{size:12,weight:600,fill:o.amber?'#F2C04A':'#F0F0F0'});
+    lines.forEach((l,i)=>{g+=txt(x+12,y+37+i*14,l,{size:10.5,fill:'#A8A8A8'});});
+    return g+'</g>';
+  };
+  const arrow=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(20,168,173,0.75)" stroke-width="1.6" marker-end="url(#${NS}_ar)"/>`;
+  let s='';
+
+  // top row: grain -> candidates -> probing -> ensemble
+  s+=txt(20,74,'FORECAST GRAIN',{size:10,weight:600,fill:T});
+  s+=box(20,82,170,84,'BU P&L forecast',['Product category','Channel','Customer'],{d:.05,tip:'Forecast built at product category x channel x customer level'});
+  s+=box(222,82,150,84,'Candidate models',['Statistical','Machine learning','Deep learning'],{d:.15});
+  s+=box(404,82,164,84,'Model probing',['Rolling backtests','Cross-validation','Holdout comparison'],{d:.25,hi:true,tip:'Multiple industry-standard selection approaches probe every candidate'});
+  s+=box(600,82,140,84,'Ensemble',['Best-fit models','combined'],{d:.35,hi:true});
+  s+=arrow(190,124,220,124)+arrow(372,124,402,124)+arrow(568,124,598,124);
+
+  // chart
+  const x0=62,x1=728,y0=240,y1=392;
+  const N=36,H0=24;
+  const sx=i=>x0+(x1-x0)*i/(N-1);
+  const val=i=>100+i*0.9+14*Math.sin((i%12)/12*2*Math.PI-1.1)+(i>=H0?0:1.5*Math.sin(i*2.3));
+  const lo=84,hi=146;
+  const sy=v=>y1-(v-lo)/(hi-lo)*(y1-y0);
+  let hist='',fc='',band='',bandBack='';
+  for(let i=0;i<H0;i++) hist+=(i?'L':'M')+PX(sx(i))+' '+PX(sy(val(i)))+' ';
+  for(let i=H0-1;i<N;i++) fc+=(i===H0-1?'M':'L')+PX(sx(i))+' '+PX(sy(val(i)))+' ';
+  for(let i=H0-1;i<N;i++){const w=2+(i-H0+1)*0.7;band+=(i===H0-1?'M':'L')+PX(sx(i))+' '+PX(sy(val(i)+w))+' ';bandBack='L'+PX(sx(i))+' '+PX(sy(val(i)-w))+' '+bandBack;}
+  const bandPath=band+bandBack+'Z';
+  s+=txt(20,196,'12-MONTH FORECAST',{size:10,weight:600,fill:A});
+  s+=`<g class="${NS}_ax">`;
+  [0,1,2,3].forEach(k=>{const y=PX(y0+(y1-y0)*k/3);s+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#262626"/>`;});
+  s+=txt(x0,y1+18,'24 months of history',{size:10,fill:'#707070'});
+  s+=txt(x1,y1+18,'next 12 months',{size:10,fill:A,anchor:'end'});
+  s+=`<line x1="${PX(sx(H0-1))}" y1="${y0-6}" x2="${PX(sx(H0-1))}" y2="${y1}" stroke="#444" stroke-dasharray="3 4"/>`;
+  s+='</g>';
+  s+=`<path class="${NS}_line" d="${hist}" fill="none" stroke="${T}" stroke-width="2.2" stroke-linejoin="round" pathLength="1"/>`;
+  s+=`<path class="${NS}_band" d="${bandPath}" fill="rgba(232,168,56,0.16)"/>`;
+  s+=`<path class="${NS}_fc" d="${fc}" fill="none" stroke="${A}" stroke-width="2.4" stroke-linejoin="round" pathLength="1"/>`;
+  s+=txt((x0+x1)/2,y1+18,'Illustrative shape',{size:10,fill:'#707070',anchor:'middle'});
+
+  // accuracy chip
+  s+=`<g class="${NS}_n" style="animation-delay:.9s"><title>Accuracy measured as 1 minus WMAPE</title><rect x="528" y="184" width="212" height="46" rx="8" fill="rgba(13,115,119,0.14)" stroke="rgba(232,168,56,0.6)"/>${txt(544,216,'~97%',{size:20,weight:700,fill:A})}${txt(612,203,'confirmed accuracy',{size:10.5,fill:'#F0F0F0'})}${txt(612,218,'1 minus WMAPE',{size:10,fill:'#909090'})}</g>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block" role="img" aria-label="Business unit P&L forecast at product category, channel and customer level. Candidate models are probed with rolling backtests, cross-validation and holdout comparison, then ensembled into a 12-month forecast with about 97 percent confirmed accuracy.">
+  <defs><marker id="${NS}_ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L0,7 L8,4 z" fill="rgba(20,168,173,0.9)"/></marker></defs>
+  <style>@keyframes ${NS}_in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes ${NS}_draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+  @keyframes ${NS}_fade{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion: no-preference){.${NS}_n{opacity:0;animation:${NS}_in .6s ease forwards}
+  .${NS}_line{animation:${NS}_draw 1.2s ease .5s both}.${NS}_fc{animation:${NS}_draw .8s ease 1.5s both}.${NS}_band{opacity:0;animation:${NS}_fade .6s ease 2s forwards}}</style>
+  <rect x="0" y="0" width="${W}" height="${H}" fill="#1A1A1A"/>
+  ${txt(20,28,'Business unit P&L forecast',{size:14,weight:600,fill:'#F0F0F0'})}
+  ${txt(20,46,'Probe the models, ensemble the best, forecast 12 months out',{size:11,fill:'#909090'})}
+  ${s}
+</svg>`;
+}
+
+/* ==== agenticForecast ==== */
+function viz_agenticForecast(){
+  const NS='viz_agenticForecast';
+  const W=760,H=430;
+  const T='#14A8AD',A='#E8A838';
+  const txt=(x,y,t,o={})=>`<text x="${x}" y="${y}" ${o.anchor?`text-anchor="${o.anchor}" `:''}font-family="Inter,sans-serif" font-size="${o.size||11}" ${o.weight?`font-weight="${o.weight}" `:''}fill="${o.fill||'#C8C8C8'}">${t}</text>`;
+  const box=(x,y,w,h,title,lines,o={})=>{
+    const st=o.amber?'rgba(232,168,56,0.85)':(o.hi?'rgba(20,168,173,0.95)':'rgba(13,115,119,0.65)');
+    const fl=o.amber?'rgba(232,168,56,0.10)':(o.hi?'rgba(20,168,173,0.16)':'rgba(13,115,119,0.10)');
+    let g=`<g class="${NS}_n" style="animation-delay:${o.d||0}s"><title>${o.tip||title}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fl}" stroke="${st}" stroke-width="1.5"/>`;
+    g+=txt(x+(o.center?w/2:12),y+20,title,{size:o.size||12,weight:600,fill:o.amber?'#F2C04A':'#F0F0F0',anchor:o.center?'middle':null});
+    lines.forEach((l,i)=>{g+=txt(x+(o.center?w/2:12),y+36+i*13,l,{size:10.5,fill:'#A8A8A8',anchor:o.center?'middle':null});});
+    return g+'</g>';
+  };
+  const ar='marker-end="url(#'+NS+'_ar)"';
+  const line=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||'rgba(20,168,173,0.75)'}" stroke-width="1.6" ${ar}/>`;
+  let s='';
+
+  // frame
+  s+=`<rect x="150" y="68" width="430" height="262" rx="12" fill="none" stroke="rgba(20,168,173,0.4)" stroke-dasharray="5 5"/>`;
+  s+=txt(164,88,'AGENT CREW, ONE AGENT PER PIPELINE STAGE',{size:10,weight:600,fill:T});
+
+  // data in
+  s+=box(20,150,110,84,'Any dataset',['Share the data,','that is all'],{d:.05,amber:true,tip:'The only input: the data'});
+  s+=line(130,192,148,192);
+
+  // row 1
+  s+=box(160,100,130,62,'Data understanding',['Reads and profiles','the data'],{d:.15});
+  s+=box(300,100,130,62,'EDA',['Explores patterns,','gaps, and quirks'],{d:.25});
+  s+=box(440,100,130,62,'MRD generation',['Writes the','requirements doc'],{d:.35});
+  s+=line(290,131,298,131)+line(430,131,438,131);
+  // snake down
+  s+=`<path d="M505 162 V174 H225 V182" fill="none" stroke="rgba(20,168,173,0.75)" stroke-width="1.6" ${ar}/>`;
+
+  // row 2
+  s+=box(160,184,130,62,'Transformation',['Cleans and reshapes','the features'],{d:.45});
+  s+=box(300,184,130,62,'Feature engineering',['Builds the signals','that carry the forecast'],{d:.55});
+  s+=box(440,184,130,62,'Model pipeline',['Trains, tests, and','selects the best fit'],{d:.65,hi:true});
+  s+=line(290,215,298,215)+line(430,215,438,215);
+  s+=line(505,246,505,262);
+
+  // drift
+  s+=box(160,264,410,54,'Model drift monitoring',['Agents keep watching live data and models, and act when performance moves'],{d:.8,tip:'Drift is monitored by agents as part of the same pipeline'});
+
+  // MCP + Anaplan
+  s+=line(580,192,598,192);
+  s+=`<g class="${NS}_n" style="animation-delay:.9s"><title>MCP connects the agents to the UI</title><rect x="600" y="140" width="46" height="104" rx="8" fill="rgba(232,168,56,0.10)" stroke="rgba(232,168,56,0.85)" stroke-width="1.5"/>${txt(623,196,'MCP',{anchor:'middle',size:12,weight:700,fill:'#F2C04A'})}</g>`;
+  s+=line(646,192,664,192);
+  s+=box(666,130,84,124,'Anaplan',['Dashboard','the business','uses'],{d:1,center:true,hi:true});
+
+  // outcome chips
+  const chips=[['2 demo wins','$400K+ combined'],['Any data','same pipeline, no rebuild'],['Benchmark','for future AI finance work']];
+  chips.forEach((c,i)=>{
+    const x=20+i*246;
+    s+=`<g class="${NS}_n" style="animation-delay:${1.1+i*.1}s"><rect x="${x}" y="356" width="228" height="48" rx="8" fill="rgba(13,115,119,0.12)" stroke="#262626"/>${txt(x+14,376,c[0],{size:14,weight:700,fill:A})}${txt(x+14,393,c[1],{size:10.5,fill:'#B0B0B0'})}</g>`;
+  });
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block" role="img" aria-label="Agentic forecasting pipeline. Given any dataset, a crew of agents handles data understanding, exploratory analysis, requirements document generation, feature transformation, feature engineering, the modeling pipeline and drift monitoring. MCP connects the agents to the Anaplan dashboard.">
+  <defs><marker id="${NS}_ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L0,7 L8,4 z" fill="rgba(20,168,173,0.9)"/></marker></defs>
+  <style>@keyframes ${NS}_in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: no-preference){.${NS}_n{opacity:0;animation:${NS}_in .6s ease forwards}}</style>
+  <rect x="0" y="0" width="${W}" height="${H}" fill="#1A1A1A"/>
+  ${txt(20,28,'Agentic forecasting pipeline',{size:14,weight:600,fill:'#F0F0F0'})}
+  ${txt(20,46,'Share the data, agents run the full ML pipeline, Anaplan shows the result',{size:11,fill:'#909090'})}
+  ${s}
+</svg>`;
+}
+
 /* ==== homeAuto ==== */
 function viz_homeAuto(){
   const NS='viz_homeAuto';
@@ -4369,8 +4568,8 @@ function renderSkills(groups){
 }
 
 /* ==== registry + wiring ==== */
-var NAME2KEY = {"Voice & Sensor Home Automation":"homeAuto","Library Book Recommendation System":"libraryRec","Major US Retailer | Item Plan & Demand Forecasting":"itemPlan","License Plate Recognition": "licensePlate", "RoboCar": "roboCar", "Music Mood Recommendation System": "musicMood", "Gujarati/Hindi → English Transliteration": "transliteration", "Natural Language → Python Platform": "nlToPython", "Plug & Predict: Treatment Pathway Predictor": "plugPredict", "Depression Detection via Social Media": "depression", "NYC Cab Demand Prediction + Dynamic Routing": "cabDemand", "Crypto Sentiment Analysis: Twitter → Bitcoin Price": "crypto", "PARTH: Predictive Analytics & Real-Time Heuristics": "parth", "Annual Sales Forecasting Revamp": "salesForecast", "Major US Energy Utility | Distribution Fault Prediction & Rerouting": "energyGrid", "Global Battery Manufacturer | Demand Forecasting": "battery", "Global Pharma Client | Patient Care Portfolio": "patientCare", "Global Pharma Client | Vaccine Smart Ordering": "vaccine", "CPG Manufacturer | Forecast Explainability": "forecastExplain"};
-var VIZ = {skillsMap:viz_skillsMap,homeAuto:viz_homeAuto,libraryRec:viz_libraryRec,itemPlan:viz_itemPlan,licensePlate:viz_licensePlate, musicMood:viz_musicMood, depression:viz_depression, parth:viz_parth, energyGrid:viz_energyGrid, causalML:viz_causalML, forecastExplain:viz_forecastExplain, salesForecast:viz_salesForecast, roboCar:viz_roboCar, crypto:viz_crypto, nlToPython:viz_nlToPython, transliteration:viz_transliteration, cabDemand:viz_cabDemand, battery:viz_battery, plugPredict:viz_plugPredict, vaccine:viz_vaccine, patientCare:viz_patientCare, impactDashboard:viz_impactDashboard, skillsRadar:viz_skillsRadar, domainDonut:viz_domainDonut};
+var NAME2KEY = {"Firm Asset | Agentic Forecasting Pipeline":"agenticForecast","Global CPG Leader | P&L Forecasting POC":"pnlForecast","Global Technology Manufacturer | Supply Chain Trade Compliance AI":"tradeCompliance","Voice & Sensor Home Automation":"homeAuto","Library Book Recommendation System":"libraryRec","Major US Retailer | Item Plan & Demand Forecasting":"itemPlan","License Plate Recognition": "licensePlate", "RoboCar": "roboCar", "Music Mood Recommendation System": "musicMood", "Gujarati/Hindi → English Transliteration": "transliteration", "Natural Language → Python Platform": "nlToPython", "Plug & Predict: Treatment Pathway Predictor": "plugPredict", "Depression Detection via Social Media": "depression", "NYC Cab Demand Prediction + Dynamic Routing": "cabDemand", "Crypto Sentiment Analysis: Twitter → Bitcoin Price": "crypto", "PARTH: Predictive Analytics & Real-Time Heuristics": "parth", "Annual Sales Forecasting Revamp": "salesForecast", "Major US Energy Utility | Distribution Fault Prediction & Rerouting": "energyGrid", "Global Battery Manufacturer | Demand Forecasting": "battery", "Global Pharma Client | Patient Care Portfolio": "patientCare", "Global Pharma Client | Vaccine Smart Ordering": "vaccine", "CPG Manufacturer | Forecast Explainability": "forecastExplain"};
+var VIZ = {agenticForecast:viz_agenticForecast,pnlForecast:viz_pnlForecast,tradeCompliance:viz_tradeCompliance,skillsMap:viz_skillsMap,homeAuto:viz_homeAuto,libraryRec:viz_libraryRec,itemPlan:viz_itemPlan,licensePlate:viz_licensePlate, musicMood:viz_musicMood, depression:viz_depression, parth:viz_parth, energyGrid:viz_energyGrid, causalML:viz_causalML, forecastExplain:viz_forecastExplain, salesForecast:viz_salesForecast, roboCar:viz_roboCar, crypto:viz_crypto, nlToPython:viz_nlToPython, transliteration:viz_transliteration, cabDemand:viz_cabDemand, battery:viz_battery, plugPredict:viz_plugPredict, vaccine:viz_vaccine, patientCare:viz_patientCare, impactDashboard:viz_impactDashboard, skillsRadar:viz_skillsRadar, domainDonut:viz_domainDonut};
 
 (function(){
   function put(id, fn){

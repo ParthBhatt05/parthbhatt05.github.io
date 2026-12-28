@@ -370,7 +370,7 @@ const ARC = [
    full:"Co-op at Danfoss mid-degree. Turned raw CNC machine audio into a predictive maintenance signal, which protects $1.2M in weekly revenue per line. Replaced a linear forecasting model with an ensemble that cut error by 12%. Industrial ML with physical tolerances and a weekly revenue figure attached."},
   {year:"2023–Present", org:"Deloitte", title:"Leading From the Field",
    proved:"The best measure of a leader is what the team ships once you've left.",
-   full:"The player-coach years. Hired 18 data scientists, grew delivery capacity 66%, ran the cadence, quarterly OKRs, weekly pipeline reviews, MBRs, QBRs, and formally mentored 20+ practitioners to the next level. Stayed embedded with client teams, shipping alongside them: energy grid rerouting, battery demand forecasting, vaccine smart ordering piloted and rolled out full-scale, $2B patient-care impact across 8 indications, and a launch strategy behind $3B in COPD sales. 2026 was the widest year yet, with five client engagements, several at once. Led 25 people across three workstreams on a $6M supply chain AI program, took over a retail workstream mid-project and got the pilot adopted, built the explainability layer that opened a forecasting pilot for its global business now running at about 95% accuracy, and won $6.25M+ in new work through his own network and the demos he built. Teams he joined with thin skills now run his work without him. The pattern: build the team, embed with the client, ship into production, and leave capability that outlasts the engagement."}
+   full:"The player-coach years. Hired 18 data scientists, grew delivery capacity 66%, ran the cadence, quarterly OKRs, weekly pipeline reviews, MBRs, QBRs, and formally mentored 20+ practitioners to the next level. Stayed embedded with client teams, shipping alongside them: energy grid rerouting, battery demand forecasting, vaccine smart ordering piloted and rolled out full-scale, $2B patient-care impact across 8 indications, and a launch strategy behind $3B in COPD sales. 2026 was the widest year yet, with five client engagements, several at once. Led 25 people across three workstreams on a $6M supply chain AI program, took over a retail workstream mid-project and got the pilot adopted, built the explainability layer that opened a forecasting pilot for its global business now running at about 97% accuracy, and won $6.25M+ in new work through his own network and the demos he built. Teams he joined with thin skills now run his work without him. The pattern: build the team, embed with the client, ship into production, and leave capability that outlasts the engagement."}
 ];
 
 /* Flow node: {t:title, s:[sub lines], b:[branch lines]}, last node rendered amber */
@@ -642,37 +642,41 @@ const ERAS = [
     note:"<b>Role:</b> Data science lead for the whole Trade account across 3 workstreams and 25 people, all reporting to him. Also stepped into the functional and strategy lead role, learned every Trade process himself, and is now the SME other project teams ask for input.",
     impact:"Demo results won 4 new workstreams across 2 use cases · Client relationship rebuilt · Next year's team-wide program is $7M · Projected: $20M lower misclassification cost, 75% less workload, 90% classification accuracy.",
     flow:[
-      {t:"Trade Problem Framed with the Client", s:["Item classification (BIS and CCL) and Restricted Party Screening","Goal: fewer misclassifications, lower tariff overpayment, lower compliance risk"]},
-      {t:"Functional Gap Closed", s:["Learned every Trade process end to end","Took the functional and strategy lead seat alongside the data science lead role"]},
-      {t:"POC Design", s:["Shaped client goals into scoped AI use cases","Matched the right use of AI to each Trade process"]},
-      {t:"Three Workstreams, 25 People", s:["Coached the team on complex AI work, on delivering smoothly, and on keeping personal lives intact"]},
-      {t:"Demo Delivery Rebuilds Trust", s:["Client saw working results and extended scope","4 new workstreams across 2 use cases"]},
-      {t:"Projected Program Outcome", s:["$20M lower misclassification cost · 75% less workload · 90% classification accuracy","Team-wide program for next year: $7M"]}
+      {t:"Trade Problem Framed with the Client", s:["Item classification (ECCN and HTS codes) and Restricted Party Screening","Goal: fewer misclassifications, lower tariff overpayment, lower compliance risk"]},
+      {t:"Product Understanding", s:["Reads nuance from BOMs and product documents","Searches the web for the best-suited tariff and regulatory sources","Realigns the classification as new information arrives"]},
+      {t:"Classification Model", s:["Supervised and semi-supervised approaches compared, best one selected","Built to run in real time, not as a batch job"]},
+      {t:"Restricted Party Screening", s:["Scours multiple sources and identifies missing information","ML risk profile built from parent company, subsidiaries, countries, and tariffs"]},
+      {t:"Confidence Routing and Monitoring", s:["Confident results clear automatically, uncertain ones go to a reviewer","Continuous monitoring picks up rule and tariff changes"]},
+      {t:"Demo Delivery Rebuilds Trust", s:["Client saw working results and extended scope","4 new workstreams across 2 use cases, 25 people across 3 workstreams"]},
+      {t:"Projected Program Outcome", s:["$20M lower misclassification cost, 75% less workload, 90% classification accuracy","Team-wide program for next year: $7M"]}
     ]},
-  { name:"Global CPG Leader | P&L Forecasting POC", year:"2026", badge:"~95% accuracy",
-    p1:"A pilot to forecast an entire P&L, with a skeptical client team and a team new to data science.",
-    problem:"Forecast a global CPG company's entire P&L as a proof of concept. The client team was wary of sharing data and not versed in data science, and the Deloitte team was mostly novice Senior Consultants.",
+  { name:"Global CPG Leader | P&L Forecasting POC", year:"2026", badge:"~97% accuracy",
+    p1:"A business unit P&L forecast at the level planners actually work at, with a client wary of sharing data.",
+    problem:"Forecast a global CPG business unit's P&L at product category, channel, and customer level. The client team was wary of sharing data and new to data science, and the Deloitte team was mostly novice Senior Consultants.",
     note:"<b>Role:</b> Lead advisor and main lead of the work. Runs weekly client meetings, plans, status reports, steering committees, and readouts. Owned the staffing plan, set the approach, and handed the team working scripts to adjust and tune.",
-    impact:"About 95% forecast accuracy (1 minus WMAPE) so far · Projected to expand to the entire global account at $20M · Applause award from the project PMD.",
+    impact:"~97% confirmed forecast accuracy (1 minus WMAPE) over a 12-month horizon · Projected to expand to the entire global account at $20M · Applause award from the project PMD.",
     flow:[
       {t:"Opportunity Earned from Prior Work", s:["The explainability work for the US business led directly to this pilot"]},
-      {t:"Bottom-Up Forecasting Approach", s:["Forecast built up from the lowest level of the P&L"]},
-      {t:"Feature Selection", s:["Drivers chosen for signal, not volume"]},
-      {t:"Explainability Layer", s:["Planners can see why a forecast moved"]},
+      {t:"Forecast Grain", s:["Product category x channel x customer","Bottom-up forecasting approach"]},
+      {t:"Model Probing", s:["Candidate models compared with several industry-standard selection approaches","Best-fitting models selected"]},
+      {t:"Ensemble and Feature Selection", s:["Best models combined into an ensemble","Drivers chosen for signal, not volume"]},
+      {t:"12-Month Forecast with Explainability", s:["Planners can see why a forecast moved"]},
       {t:"Team Built While Delivering", s:["Scripts and exemplars handed over","Covered gaps while coaching novice Senior Consultants into strong ones"]},
-      {t:"POC Result", s:["About 95% accuracy (1 minus WMAPE) · Projected $20M across the global account"]}
+      {t:"POC Result", s:["~97% confirmed accuracy (1 minus WMAPE) · Projected $20M across the global account"]}
     ]},
   { name:"Firm Asset | Agentic Forecasting Pipeline", year:"2026", badge:"$400K+ in demo wins",
     p1:"Every new forecasting engagement meant rebuilding the pipeline from scratch.",
-    problem:"Financial forecasting pursuits each needed a custom pipeline. The firm needed one standardized, reusable system that could take in new data and produce forecasts without a rebuild.",
-    note:"<b>Role:</b> Led a team of 6 inside the Emergent AI Community and was a major contributor. Ideated and built agentic, MCP-based forecasting as a reusable financial forecasting asset.",
+    problem:"Financial forecasting pursuits each needed a custom pipeline built by hand. The firm needed one system that could take any dataset and produce the best possible forecast without a rebuild.",
+    note:"<b>Role:</b> Led a team of 6 inside the Emergent AI Community and was a major contributor. Ideated and built the agentic, MCP-based forecasting system: share the data and agents run the whole ML pipeline, whatever the data looks like.",
     impact:"Sold two demo pursuits ($200K+ each, $400K+ combined) · Now the benchmark for future AI finance work · Leads the forecasting side of the merge into the firm's AI Advantage assets.",
     flow:[
-      {t:"New Client Data In", s:["Standardized plug-and-predict entry point"]},
-      {t:"Agents Learn the Data", s:["Agentic layer built on MCP learns the nuances of each new dataset"]},
-      {t:"Forecast Generated", s:["Same pipeline every time, no rebuild per client"]},
-      {t:"Output to Any Dashboard", s:["Integrated with Anaplan for the demos","Plugs into any UI dashboard"]},
-      {t:"Demos Win Work, Asset Scales", s:["Two demo wins · $400K+ combined","Benchmark for future AI finance work, merging into AI Advantage assets"]}
+      {t:"Data Shared, Nothing Else", s:["Any dataset goes in, with no manual preparation"]},
+      {t:"Data Understanding and EDA", s:["Agents read, profile, and explore the data"]},
+      {t:"MRD Generation", s:["Agents write the requirements document for the modeling work"]},
+      {t:"Feature Transformation and Engineering", s:["Agents reshape inputs and build the signals the forecast needs"]},
+      {t:"Model Pipeline", s:["Agents train, test, and select the best-fitting model for that data"]},
+      {t:"Drift Monitoring", s:["Agents watch for model drift and act on it"]},
+      {t:"MCP to the Anaplan Dashboard", s:["Outputs plug straight into the UI the business already uses","Two demo wins, $400K+ combined"]}
     ]}
 ]}
 ];
