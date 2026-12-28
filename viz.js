@@ -1197,7 +1197,7 @@ function viz_causalML(){
   let cols="";
   for(let i=0;i<n;i++){
     const cx=xOf(i), x0=Math.max(rPlotL,cx-step/2), x1=Math.min(rPlotR,cx+step/2);
-    cols+=`<g class="viz_causalML_col"><title>T${i}, Observed: ${observed[i]} · Counterfactual: ${counter[i]}</title>`+
+    cols+=`<g class="viz_causalML_col"><title>T${i}, Observed: ${observed[i]} &#183; Counterfactual: ${counter[i]}</title>`+
       `<rect x="${x0.toFixed(1)}" y="${rTop}" width="${(x1-x0).toFixed(1)}" height="${rBot-rTop}" fill="rgba(0,0,0,0)"/>`+
       `<line class="viz_causalML_guide" x1="${cx.toFixed(1)}" y1="${rTop}" x2="${cx.toFixed(1)}" y2="${rBot}" stroke="#707070" stroke-width="1"/>`+
       `<circle class="viz_causalML_mk" cx="${cx.toFixed(1)}" cy="${ryOf(observed[i]).toFixed(1)}" r="3" fill="#14A8AD"/>`+
@@ -1506,7 +1506,7 @@ function viz_salesForecast(){
   months.forEach((m, i) => {
     const cxp = PX(sx(i));
     hovers += `<g class="viz_salesForecast_hcol">`
-      + `<title>${monthFull[i]}, actual ${actual[i]} · ensemble forecast ${forecast[i]} (95% CI ±${ci[i]})</title>`
+      + `<title>${monthFull[i]}, actual ${actual[i]} &#183; ensemble forecast ${forecast[i]} (95% CI ±${ci[i]})</title>`
       + `<rect x="${PX(sx(i) - colW / 2)}" y="${ly}" width="${PX(colW)}" height="${lh}" fill="transparent"/>`
       + `<line class="viz_salesForecast_hint" x1="${cxp}" y1="${ly}" x2="${cxp}" y2="${PX(lb)}" stroke="#707070" stroke-width="1" stroke-dasharray="3 3"/>`
       + `<circle class="viz_salesForecast_hint" cx="${cxp}" cy="${PX(sy(actual[i]))}" r="3.5" fill="#F0F0F0"/>`
@@ -1702,7 +1702,7 @@ function viz_roboCar(){
   // titles (top-left)
   s+='<g class="viz_roboCar_fade" style="animation-delay:.05s">';
   s+='<text x="'+pad+'" y="30" font-family="Inter,sans-serif" font-size="13.5" font-weight="600" fill="#F0F0F0">LIDAR + CNN → real-time avoidance path</text>';
-  s+='<text x="'+pad+'" y="48" font-family="Inter,sans-serif" font-size="11" fill="#909090">Top-down circuit · perception-planned racing line around obstacles</text>';
+  s+='<text x="'+pad+'" y="48" font-family="Inter,sans-serif" font-size="11" fill="#909090">Top-down circuit &#183; perception-planned racing line around obstacles</text>';
   s+='</g>';
 
   // track lane: two parallel offset borders rendered as a wider edge stroke + asphalt fill stroke
@@ -1716,7 +1716,7 @@ function viz_roboCar(){
   // infield label (placed in the open left-loop interior, clear of the lane)
   s+='<g class="viz_roboCar_fade" style="animation-delay:.3s">';
   s+='<text x="205" y="236" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#909090">CIRCUIT</text>';
-  s+='<text x="205" y="252" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#707070">hairpin · chicane · sweepers</text>';
+  s+='<text x="205" y="252" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#707070">hairpin &#183; chicane &#183; sweepers</text>';
   s+='</g>';
 
   // avoidance racing line: dark outline + teal base draw in; bright dashed top flows along the path.
@@ -1900,21 +1900,21 @@ function viz_crypto(){
   }
   s+='</g>';
   s+='<g class="viz_crypto_lines">';
-  s+='<g class="viz_crypto_series"><title>Sentiment · normalized, 16 days</title>';
+  s+='<g class="viz_crypto_series"><title>Sentiment &#183; normalized, 16 days</title>';
   s+='<path class="viz_crypto_line" style="animation-delay:.3s" pathLength="1" d="'+sentPath+'" fill="none" stroke="#E8A838" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.92"/>';
   s+='<path class="viz_crypto_hit" d="'+sentPath+'"/>';
   for(i=0;i<n;i++){
-    s+='<circle class="viz_crypto_pt viz_crypto_ptA" cx="'+xAt(i).toFixed(1)+'" cy="'+yAt(sent[i]).toFixed(1)+'" r="3"><title>D'+(i+1)+' · Sentiment '+sent[i].toFixed(2)+'</title></circle>';
+    s+='<circle class="viz_crypto_pt viz_crypto_ptA" cx="'+xAt(i).toFixed(1)+'" cy="'+yAt(sent[i]).toFixed(1)+'" r="3"><title>D'+(i+1)+' &#183; Sentiment '+sent[i].toFixed(2)+'</title></circle>';
   }
-  s+='<circle class="viz_crypto_pop" style="animation-delay:1.1s" cx="'+xAt(n-1).toFixed(1)+'" cy="'+yAt(sent[n-1]).toFixed(1)+'" r="2.8" fill="#E8A838"><title>D16 · Sentiment '+sent[n-1].toFixed(2)+'</title></circle>';
+  s+='<circle class="viz_crypto_pop" style="animation-delay:1.1s" cx="'+xAt(n-1).toFixed(1)+'" cy="'+yAt(sent[n-1]).toFixed(1)+'" r="2.8" fill="#E8A838"><title>D16 &#183; Sentiment '+sent[n-1].toFixed(2)+'</title></circle>';
   s+='</g>';
-  s+='<g class="viz_crypto_series"><title>BTC price · normalized, 16 days</title>';
+  s+='<g class="viz_crypto_series"><title>BTC price &#183; normalized, 16 days</title>';
   s+='<path class="viz_crypto_line" style="animation-delay:.15s" pathLength="1" d="'+pricePath+'" fill="none" stroke="#14A8AD" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>';
   s+='<path class="viz_crypto_hit" d="'+pricePath+'"/>';
   for(i=0;i<n;i++){
-    s+='<circle class="viz_crypto_pt viz_crypto_ptT" cx="'+xAt(i).toFixed(1)+'" cy="'+yAt(price[i]).toFixed(1)+'" r="3"><title>D'+(i+1)+' · BTC price '+price[i].toFixed(2)+'</title></circle>';
+    s+='<circle class="viz_crypto_pt viz_crypto_ptT" cx="'+xAt(i).toFixed(1)+'" cy="'+yAt(price[i]).toFixed(1)+'" r="3"><title>D'+(i+1)+' &#183; BTC price '+price[i].toFixed(2)+'</title></circle>';
   }
-  s+='<circle class="viz_crypto_pop" style="animation-delay:1s" cx="'+xAt(n-1).toFixed(1)+'" cy="'+yAt(price[n-1]).toFixed(1)+'" r="2.8" fill="#14A8AD"><title>D16 · BTC price '+price[n-1].toFixed(2)+'</title></circle>';
+  s+='<circle class="viz_crypto_pop" style="animation-delay:1s" cx="'+xAt(n-1).toFixed(1)+'" cy="'+yAt(price[n-1]).toFixed(1)+'" r="2.8" fill="#14A8AD"><title>D16 &#183; BTC price '+price[n-1].toFixed(2)+'</title></circle>';
   s+='</g>';
   s+='</g>';
   s+='<g class="viz_crypto_drift" opacity="0"><circle r="2.4" fill="#E8A838" opacity="0">';
@@ -1922,7 +1922,7 @@ function viz_crypto(){
   s+='<animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.08;0.9;1" dur="12s" begin="1.8s" repeatCount="indefinite"/>';
   s+='</circle></g>';
   var sPeakX=xAt(4), pPeakX=xAt(6), brkY=plotY0+2;
-  s+='<g class="viz_crypto_rise" style="animation-delay:.95s"><title>Sentiment peaks near D5 · price peaks near D7 · lead of about 2 days</title>';
+  s+='<g class="viz_crypto_rise" style="animation-delay:.95s"><title>Sentiment peaks near D5 &#183; price peaks near D7 &#183; lead of about 2 days</title>';
   s+='<line x1="'+sPeakX.toFixed(1)+'" y1="'+brkY+'" x2="'+pPeakX.toFixed(1)+'" y2="'+brkY+'" stroke="#909090" stroke-width="1"/>';
   s+='<line x1="'+sPeakX.toFixed(1)+'" y1="'+brkY+'" x2="'+sPeakX.toFixed(1)+'" y2="'+(brkY+5)+'" stroke="#909090" stroke-width="1"/>';
   s+='<line x1="'+pPeakX.toFixed(1)+'" y1="'+brkY+'" x2="'+pPeakX.toFixed(1)+'" y2="'+(brkY+5)+'" stroke="#909090" stroke-width="1"/>';
@@ -1940,7 +1940,7 @@ function viz_crypto(){
     var stroke=isPk?'#E8A838':'#14A8AD';
     var lab=(lags[j]>0?'+':'')+lags[j];
     s+='<g class="viz_crypto_barg" style="animation-delay:'+(0.35+j*0.07).toFixed(2)+'s">';
-    s+='<title>Lag '+lab+' · r = '+corr[j].toFixed(2)+(isPk?' · peak':'')+'</title>';
+    s+='<title>Lag '+lab+' &#183; r = '+corr[j].toFixed(2)+(isPk?' &#183; peak':'')+'</title>';
     if(isPk){
       s+='<rect class="viz_crypto_halo" x="'+(cx-barW/2).toFixed(1)+'" y="'+by.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="2" fill="none" stroke="#E8A838" stroke-width="2.5" opacity="0.35" filter="url(#viz_crypto_glow)"/>';
     }
@@ -1959,11 +1959,11 @@ function viz_crypto(){
   s+='<text x="'+(rightBoxX+rightBoxW/2)+'" y="'+(rPlotY1+34)+'" font-family="Inter,sans-serif" font-size="10" fill="#909090" text-anchor="middle">+lag = sentiment leads price</text>';
   s+='</g>';
   var pkCx=rPlotX0+bw*peakIdx+bw/2, pkBy=rPlotY1-(rPlotY1-rPlotY0)*corr[peakIdx];
-  s+='<g class="viz_crypto_rise" style="animation-delay:1.1s"><title>Peak cross-correlation · r = 0.86</title>';
+  s+='<g class="viz_crypto_rise" style="animation-delay:1.1s"><title>Peak cross-correlation &#183; r = 0.86</title>';
   s+='<text x="'+pkCx.toFixed(1)+'" y="'+(pkBy-6).toFixed(1)+'" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#E8A838" text-anchor="middle">peak</text>';
   s+='</g>';
   s+='<g class="viz_crypto_fade" style="animation-delay:.3s">';
-  s+='<text x="16" y="'+(H-12)+'" font-family="Inter,sans-serif" font-size="10" fill="#707070">VADER / TextBlob · LSTM · Elephas on Spark</text>';
+  s+='<text x="16" y="'+(H-12)+'" font-family="Inter,sans-serif" font-size="10" fill="#707070">VADER / TextBlob &#183; LSTM &#183; Elephas on Spark</text>';
   s+='</g>';
   s+='</svg>';
   return s;
@@ -2428,7 +2428,7 @@ function viz_cabDemand(){
   // routing path: CSS draw-in (resting state without CSS/motion = solid path)
   // + travelling white dash on top (ambient, fades in after the build; hidden if reduced motion)
   const pathEls =
-    `<g class="${P}_routeg"><title>Modified Dijkstra route, ${routeLabel} · edge weights = traffic + demand</title>`
+    `<g class="${P}_routeg"><title>Modified Dijkstra route, ${routeLabel} &#183; edge weights = traffic + demand</title>`
     + `<path class="${P}_route ${P}_routeU" d="${d}" fill="none" stroke="#0D7377" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>`
     + `<path class="${P}_route" d="${d}" fill="none" stroke="#14A8AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`
     + `<path class="${P}_flow" d="${d}" fill="none" stroke="#F0F0F0" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="10 ${plen}">`
@@ -2452,7 +2452,7 @@ function viz_cabDemand(){
   // hotspot marker: pulsing amber ring (the ONE key ambient pulse) + arrowhead, pop in last
   const hotspot =
     `<g class="${P}_popE" style="animation-delay:1.15s">`
-    + `<title>Target hotspot, Zone Z55 · 96% predicted demand</title>`
+    + `<title>Target hotspot, Zone Z55 &#183; 96% predicted demand</title>`
     + `<circle cx="${aEnd.x}" cy="${aEnd.y}" r="15" fill="none" stroke="#E8A838" stroke-width="1.4" opacity="0.55">`
     + `<animate attributeName="r" values="13;20;13" dur="2.6s" repeatCount="indefinite"/>`
     + `<animate attributeName="opacity" values="0.55;0;0.55" dur="2.6s" repeatCount="indefinite"/></circle>`
@@ -2486,10 +2486,10 @@ function viz_cabDemand(){
   const metricY = gridY + 70;
   const headline =
     `<g class="${P}_in ${P}_headg" style="animation-delay:0.6s" font-family="Inter,sans-serif">`
-    + `<title>Peak zone Z55, 96% predicted demand · next 15-min window</title>`
+    + `<title>Peak zone Z55, 96% predicted demand &#183; next 15-min window</title>`
     + `<text x="${metricX}" y="${metricY}" font-size="11" fill="#909090">Peak zone demand</text>`
     + `<text class="${P}_num ${P}_popE" style="animation-delay:0.75s" x="${metricX}" y="${metricY+38}" font-size="40" font-weight="700" fill="#E8A838">96%</text>`
-    + `<text x="${metricX}" y="${metricY+58}" font-size="11" fill="#909090">Zone Z55 · next 15-min window</text>`
+    + `<text x="${metricX}" y="${metricY+58}" font-size="11" fill="#909090">Zone Z55 &#183; next 15-min window</text>`
     + `<g transform="translate(${metricX},${metricY+78})">`
     + `<rect x="0" y="0" width="11" height="11" rx="2" fill="#E8A838"/>`
     + `<text x="18" y="9.5" font-size="10.5" fill="#909090">target hotspot</text>`
@@ -2508,7 +2508,7 @@ function viz_cabDemand(){
   // ---- footer note ----
   const note =
     `<text class="${P}_in" style="animation-delay:0.9s" x="${pad}" y="${H-16}" font-size="10.5" fill="#707070" font-family="Inter,sans-serif">`
-    + `LSTM demand per zone × time window · edge weights = traffic + demand signal · modified Dijkstra shortest path`
+    + `LSTM demand per zone &#215; time window &#183; edge weights = traffic + demand signal &#183; modified Dijkstra shortest path`
     + `</text>`;
 
   // grid frame + lines fade in together (decorative overlay, never intercepts cell hover)
@@ -2522,7 +2522,7 @@ function viz_cabDemand(){
   const gridText =
     `<g class="${P}_in" style="animation-delay:0.5s" pointer-events="none">`
     + zlabels
-    + `<text x="${gridX}" y="${gridY+gridH+14}" font-size="10" fill="#707070" font-family="Inter,sans-serif">6 × 6 zone grid · Manhattan service area</text>`
+    + `<text x="${gridX}" y="${gridY+gridH+14}" font-size="10" fill="#707070" font-family="Inter,sans-serif">6 &#215; 6 zone grid &#183; Manhattan service area</text>`
     + `</g>`;
 
   // ---- styles: entrance choreography, hover states, ambient gating (all prefixed) ----
@@ -3232,7 +3232,7 @@ function viz_patientCare(){
       const d = (0.2 + r*0.045 + c*0.028).toFixed(2);
       const fid = flag ? `${P}_f${flagIdx}` : "";
       s += `<rect class="${cls}"${flag?` id="${fid}"`:``} x="${cx.toFixed(1)}" y="${ry.toFixed(1)}" width="${cellW.toFixed(1)}" height="${cellH}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${flag?1.2:0.75}" style="animation-delay:${d}s">`
-         + `<title>${rows[r]} · ${cols[c]}, ${qLabel} delivery</title>`
+         + `<title>${rows[r]} &#183; ${cols[c]}, ${qLabel} delivery</title>`
          + `</rect>`;
       if(flag){
         s += `<circle class="${P}-dot" style="animation-delay:${(1.0+flagIdx*0.05).toFixed(2)}s" cx="${(cx+cellW/2).toFixed(1)}" cy="${(ry+cellH/2).toFixed(1)}" r="2.4" fill="#1A1A1A">`
@@ -3521,63 +3521,83 @@ function viz_domainDonut(){
 /* ==== tradeCompliance ==== */
 function viz_tradeCompliance(){
   const NS='viz_tradeCompliance';
-  const W=760,H=500;
-  const T='#14A8AD',D='#0D7377',A='#E8A838';
-  let s='';
+  const W=760,H=560;
+  const T='#14A8AD',A='#E8A838',R=v=>Math.round(v*100)/100;
   const txt=(x,y,t,o={})=>`<text x="${x}" y="${y}" ${o.anchor?`text-anchor="${o.anchor}" `:''}font-family="Inter,sans-serif" font-size="${o.size||11}" ${o.weight?`font-weight="${o.weight}" `:''}fill="${o.fill||'#C8C8C8'}">${t}</text>`;
-  const box=(x,y,w,h,title,lines,o={})=>{
-    const st=o.amber?'rgba(232,168,56,0.85)':(o.hi?'rgba(20,168,173,0.95)':'rgba(13,115,119,0.65)');
-    const fl=o.amber?'rgba(232,168,56,0.10)':(o.hi?'rgba(20,168,173,0.16)':'rgba(13,115,119,0.10)');
-    let g=`<g class="${NS}_n" style="animation-delay:${o.d||0}s"><title>${o.tip||title}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fl}" stroke="${st}" stroke-width="1.5"/>`;
-    g+=txt(x+12,y+20,title,{size:12,weight:600,fill:o.amber?'#F2C04A':'#F0F0F0'});
-    lines.forEach((l,i)=>{g+=txt(x+12,y+38+i*14,l,{size:10.5,fill:'#A8A8A8'});});
-    return g+'</g>';
-  };
-  const arrow=(x1,y1,x2,y2,c,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||'rgba(20,168,173,0.75)'}" stroke-width="1.6"${dash?` stroke-dasharray="${dash}"`:''} marker-end="url(#${NS}_ar)"/>`;
+  const panel=(x,y,w,h,label)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#202020" stroke="#2a2a2a"/>`+txt(x+16,y+24,label,{size:10,weight:600,fill:T});
+  let s='';
 
-  // lane labels
-  s+=txt(20,74,'ITEM CLASSIFICATION',{size:10,weight:600,fill:T});
-  s+=txt(20,206,'RESTRICTED PARTY SCREENING',{size:10,weight:600,fill:T});
+  // ---------- Panel 1: read the product -> codes ----------
+  s+=panel(20,66,350,230,'1 &#183; READ THE PRODUCT, ASSIGN THE CODE');
+  const docIcon=(x,y,label,c)=>`<g class="${NS}_n"><path d="M${x} ${y} h18 l8 8 v26 h-26 z" fill="rgba(20,168,173,0.10)" stroke="${c}" stroke-width="1.6"/><path d="M${x+18} ${y} v8 h8" fill="none" stroke="${c}" stroke-width="1.6"/><line x1="${x+5}" y1="${y+18}" x2="${x+21}" y2="${y+18}" stroke="${c}"/><line x1="${x+5}" y1="${y+25}" x2="${x+21}" y2="${y+25}" stroke="${c}"/><line x1="${x+5}" y1="${y+32}" x2="${x+15}" y2="${y+32}" stroke="${c}"/></g>`+txt(x+13,y+54,label,{anchor:'middle',size:9.5,fill:'#A8A8A8'});
+  s+=docIcon(38,100,'BOMs',T)+docIcon(38,166,'Product docs',T);
+  // globe
+  s+=`<g class="${NS}_n"><circle cx="51" cy="258" r="14" fill="rgba(232,168,56,0.08)" stroke="${A}" stroke-width="1.6"/><ellipse cx="51" cy="258" rx="6" ry="14" fill="none" stroke="${A}"/><line x1="37" y1="258" x2="65" y2="258" stroke="${A}"/></g>`+txt(51,284,'Web sources',{anchor:'middle',size:9.5,fill:'#A8A8A8'});
+  // classifier net
+  const L=[[130,[132,176,220]],[178,[118,160,196,238]],[226,[176]]];
+  L[0][1].forEach(a=>L[1][1].forEach(b=>{s+=`<line x1="130" y1="${a}" x2="178" y2="${b}" stroke="rgba(20,168,173,0.35)"/>`;}));
+  L[1][1].forEach(a=>L[2][1].forEach(b=>{s+=`<line x1="178" y1="${a}" x2="226" y2="${b}" stroke="rgba(20,168,173,0.35)"/>`;}));
+  L.forEach((l,li)=>l[1].forEach((y,i)=>{s+=`<circle class="${NS}_pulse" style="animation-delay:${(li*.3+i*.15).toFixed(2)}s" cx="${l[0]}" cy="${y}" r="${li===2?9:6}" fill="${li===2?'rgba(232,168,56,0.9)':'rgba(20,168,173,0.85)'}"/>`;}));
+  [[90,122],[90,182],[90,258]].forEach(p=>{s+=`<path d="M${p[0]} ${p[1]+14} C 105 ${p[1]+14}, 112 176, 124 176" fill="none" stroke="rgba(20,168,173,0.45)" stroke-dasharray="3 4"/>`;});
+  s+=txt(178,268,'Supervised +',{anchor:'middle',size:9.5,fill:'#A8A8A8'})+txt(178,280,'semi-supervised',{anchor:'middle',size:9.5,fill:'#A8A8A8'});
+  // code tags
+  const tag=(y,label,fill)=>`<g class="${NS}_n" style="animation-delay:.4s"><rect x="262" y="${y}" width="92" height="30" rx="15" fill="rgba(13,115,119,0.18)" stroke="${T}" stroke-width="1.5"/>${txt(276,y+19,label,{size:11,weight:700,fill:'#F0F0F0'})}${txt(318,y+19,'&#183; &#183; &#183; &#183; &#183;',{size:11,fill:A})}</g><rect x="262" y="${y+36}" width="92" height="5" rx="2.5" fill="#2a2a2a"/><rect class="${NS}_meter" x="262" y="${y+36}" width="${fill}" height="5" rx="2.5" fill="${T}"/>`;
+  s+=tag(132,'ECCN',82)+tag(198,'HTS',76);
+  s+=txt(308,266,'confidence meter',{anchor:'middle',size:9,fill:'#707070'});
+  s+=line(228,176,258,150)+line(228,176,258,213);
+  function line(x1,y1,x2,y2){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(20,168,173,0.6)" stroke-width="1.4"/>`;}
 
-  // lane A
-  s+=box(20,84,150,92,'Product inputs',['BOMs and product docs','Tariff and regulatory','sources found on the web'],{d:.05});
-  s+=box(206,84,170,92,'Product understanding',['Reads nuance from BOMs and','documents, then realigns the','classification as new info lands'],{d:.15});
-  s+=box(412,84,170,92,'Classifier',['Supervised + semi-supervised,','selected to run in real time'],{d:.25,hi:true});
-  s+=box(618,84,122,92,'ECCN + HTS',['Code plus a','confidence score'],{d:.35});
-  s+=arrow(170,130,204,130)+arrow(376,130,410,130)+arrow(582,130,616,130);
+  // ---------- Panel 2: screening network ----------
+  s+=panel(390,66,350,230,'2 &#183; SCREEN THE PARTIES');
+  const N={sup:[565,200],par:[565,122],s1:[484,214],s2:[646,214],s3:[565,250],m:[486,140],c1:[430,258],c2:[700,262],c3:[690,150]};
+  const edge=(a,b,c,w,d)=>`<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}" stroke="${c}" stroke-width="${w||1.5}"${d?` stroke-dasharray="${d}"`:''}/>`;
+  s+=edge('par','sup','rgba(20,168,173,0.6)')+edge('sup','s1','rgba(20,168,173,0.6)')+edge('sup','s2',A,2.4)+edge('sup','s3','rgba(20,168,173,0.6)')+edge('par','m','rgba(255,255,255,0.35)',1.3,'3 4')+edge('s1','c1','rgba(20,168,173,0.5)')+edge('s2','c2',A,2.4)+edge('par','c3',A,2.4);
+  const node=(k,r,fill,stroke,label,dy)=>`<circle cx="${N[k][0]}" cy="${N[k][1]}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`+(label?txt(N[k][0],N[k][1]+dy,label,{anchor:'middle',size:9.5,fill:'#B8B8B8'}):'');
+  s+=`<circle class="${NS}_glow" cx="${N.s2[0]}" cy="${N.s2[1]}" r="20" fill="rgba(232,168,56,0.18)"/>`;
+  s+=node('par',15,'rgba(20,168,173,0.2)',T,'Parent company',-22)+node('sup',18,'rgba(20,168,173,0.3)',T,'Supplier',32)+node('s1',10,'rgba(20,168,173,0.2)',T,'Subsidiary',24)+node('s2',11,'rgba(232,168,56,0.3)',A,'Subsidiary',25)+node('s3',10,'rgba(20,168,173,0.2)',T,'Subsidiary',24);
+  // missing info node
+  s+=`<circle class="${NS}_dash" cx="${N.m[0]}" cy="${N.m[1]}" r="12" fill="none" stroke="#e8e8e8" stroke-dasharray="3 3"/>`+txt(N.m[0],N.m[1]+4,'?',{anchor:'middle',size:13,weight:700,fill:'#F0F0F0'})+txt(N.m[0],N.m[1]-18,'Missing info, found',{anchor:'middle',size:9,fill:'#A8A8A8'});
+  [['c1','Country'],['c2','Country'],['c3','Country']].forEach(c=>{const hot=c[0]!=='c1';s+=`<rect x="${N[c[0]][0]-20}" y="${N[c[0]][1]-9}" width="40" height="18" rx="4" fill="${hot?'rgba(232,168,56,0.18)':'rgba(20,168,173,0.14)'}" stroke="${hot?A:T}"/>`+txt(N[c[0]][0],N[c[0]][1]+4,c[1],{anchor:'middle',size:8.5,fill:'#E0E0E0'});});
+  s+=`<circle cx="410" cy="284" r="4" fill="${T}"/>`+txt(420,288,'Clear',{size:9.5,fill:'#A8A8A8'})+`<circle cx="456" cy="284" r="4" fill="${A}"/>`+txt(466,288,'Elevated risk',{size:9.5,fill:'#A8A8A8'});
+  s+=txt(724,288,'ML risk profile',{anchor:'end',size:9.5,fill:'#A8A8A8'});
 
-  // lane B
-  s+=box(20,216,150,92,'Entity inputs',['Company and product','names from the item and','supplier records'],{d:.1});
-  s+=box(206,216,170,92,'Source scouring',['Searches multiple sources,','flags missing information','and fills what it can'],{d:.2});
-  s+=box(412,216,170,92,'Risk model',['ML risk profile from parent,','subsidiaries, countries','and tariffs'],{d:.3,hi:true});
-  s+=box(618,216,122,92,'Risk score',['Score plus a','confidence level'],{d:.4});
-  s+=arrow(170,262,204,262)+arrow(376,262,410,262)+arrow(582,262,616,262);
+  // ---------- Panel 3: route by confidence ----------
+  s+=panel(20,312,350,226,'3 &#183; ROUTE BY CONFIDENCE');
+  const cols=20,rows=5,gx=16,gy=16,ox=40,oy=352;
+  for(let i=0;i<cols*rows;i++){
+    const c=i%cols,r=Math.floor(i/cols);
+    const review=(c*7+r*3)%4===0&&((c*7+r*3)%8===0||r>2)?true:false;
+    s+='';
+  }
+  // deterministic 25 amber of 100
+  const amber=new Set();let k=3;while(amber.size<25){amber.add(k%100);k+=37;}
+  for(let i=0;i<cols*rows;i++){
+    const c=i%cols,r=Math.floor(i/cols),a=amber.has(i);
+    s+=`<circle class="${NS}_dot" style="animation-delay:${(i*0.012).toFixed(3)}s" cx="${ox+c*gx}" cy="${oy+r*gy}" r="5.2" fill="${a?A:T}" opacity="${a?1:.8}"/>`;
+  }
+  s+=`<circle cx="42" cy="452" r="4" fill="${T}"/>`+txt(52,456,'Cleared automatically',{size:10,fill:'#B8B8B8'})+`<circle cx="190" cy="452" r="4" fill="${A}"/>`+txt(200,456,'Sent to a reviewer',{size:10,fill:'#B8B8B8'});
+  s+=txt(40,486,'Reviewer decisions retrain the model.',{size:10.5,fill:'#D0D0D0'});
+  s+=`<g><circle class="${NS}_spin" cx="48" cy="510" r="8" fill="none" stroke="${T}" stroke-dasharray="4 3"/></g>`+txt(64,514,'Tariff and rule changes re-run both models.',{size:10.5,fill:'#D0D0D0'});
+  s+=txt(354,452,'Illustrative',{anchor:'end',size:9,fill:'#707070'});
 
-  // router
-  s+=`<g class="${NS}_n" style="animation-delay:.55s"><title>Each result is routed by confidence</title><rect x="412" y="340" width="328" height="42" rx="8" fill="rgba(232,168,56,0.10)" stroke="rgba(232,168,56,0.85)" stroke-width="1.5"/>${txt(576,366,'Confidence router',{anchor:'middle',size:12.5,weight:600,fill:'#F2C04A'})}</g>`;
-  s+=`<path d="M740 130 H751 V361 H742" fill="none" stroke="rgba(20,168,173,0.6)" stroke-width="1.6" marker-end="url(#${NS}_ar)"/>`+arrow(679,308,679,338);
-  s+=box(412,408,160,56,'Confident',['Cleared automatically'],{d:.7});
-  s+=box(588,408,152,56,'Not confident',['Routed to a reviewer'],{d:.8,amber:true});
-  s+=arrow(520,382,500,406)+arrow(660,382,670,406,'rgba(232,168,56,0.8)');
+  // ---------- Panel 4: outcomes ----------
+  s+=panel(390,312,350,226,'PROJECTED PROGRAM OUTCOME');
+  const cx=466,cy=428,rr=46,circ=2*Math.PI*rr;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke="#2a2a2a" stroke-width="12"/><circle class="${NS}_arc" cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke="${A}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${R(circ*.9)} ${R(circ)}" transform="rotate(-90 ${cx} ${cy})"/>`;
+  s+=txt(cx,cy+6,'90%',{anchor:'middle',size:22,weight:700,fill:A})+txt(cx,cy+72,'classification accuracy',{anchor:'middle',size:10,fill:'#B8B8B8'});
+  // workload bars
+  s+=txt(560,372,'Manual workload',{size:10,fill:'#B8B8B8'});
+  s+=`<rect x="560" y="380" width="160" height="14" rx="4" fill="rgba(136,136,136,0.35)"/>`+txt(560,408,'Before',{size:9,fill:'#808080'});
+  s+=`<rect x="560" y="414" width="160" height="14" rx="4" fill="#2a2a2a"/><rect class="${NS}_bar" x="560" y="414" width="40" height="14" rx="4" fill="${T}"/>`+txt(560,442,'After, 75% lower',{size:9,fill:T});
+  // $20M
+  s+=txt(560,486,'$20M',{size:30,weight:700,fill:A})+txt(560,506,'lower misclassification cost',{size:10,fill:'#B8B8B8'});
+  s+=`<path d="M690 470 l14 0 l-7 18 z" fill="${T}" transform="rotate(180 697 479)"/>`;
 
-  // projected outcomes
-  s+=txt(20,350,'PROJECTED PROGRAM OUTCOME',{size:10,weight:600,fill:A});
-  const chips=[['90%','classification accuracy'],['75%','less manual workload'],['$20M','lower misclassification cost']];
-  chips.forEach((c,i)=>{
-    const y=362+i*38;
-    s+=`<g class="${NS}_n" style="animation-delay:${.6+i*.1}s"><rect x="20" y="${y}" width="350" height="30" rx="6" fill="rgba(13,115,119,0.12)" stroke="#262626"/>${txt(34,y+21,c[0],{size:16,weight:700,fill:A})}${txt(98,y+20,c[1],{size:11.5,fill:'#D0D0D0'})}</g>`;
-  });
-
-  // monitoring bar
-  s+=`<g class="${NS}_n" style="animation-delay:.95s"><title>Source and rule changes re-trigger both models; reviewer decisions retrain them</title><rect x="20" y="474" width="720" height="20" rx="5" fill="none" stroke="rgba(20,168,173,0.5)" stroke-dasharray="4 4"/>${txt(380,488,'Continuous monitoring: tariff and rule changes re-run both models, reviewer decisions retrain them',{anchor:'middle',size:10.5,fill:T})}</g>`;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block" role="img" aria-label="Trade compliance AI: item classification to ECCN and HTS codes and restricted party screening, both routed by confidence to auto-clearance or a human reviewer, with continuous monitoring. Projected 90 percent accuracy, 75 percent less workload, 20 million dollars lower misclassification cost.">
-  <defs><marker id="${NS}_ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L0,7 L8,4 z" fill="rgba(20,168,173,0.9)"/></marker></defs>
-  <style>@keyframes ${NS}_in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion: no-preference){.${NS}_n{opacity:0;animation:${NS}_in .6s ease forwards}}</style>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block" role="img" aria-label="Trade compliance AI infographic: product documents feed a classifier that assigns ECCN and HTS codes with confidence meters, an ownership network screens parties for risk, results are routed by confidence to automatic clearance or reviewers, with projected 90 percent accuracy, 75 percent less manual workload and 20 million dollars lower misclassification cost.">
+  <style>@keyframes ${NS}_in{from{opacity:0}to{opacity:1}}@keyframes ${NS}_pulse{0%,100%{opacity:.55}50%{opacity:1}}@keyframes ${NS}_spin{to{transform:rotate(360deg)}}@keyframes ${NS}_pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}@keyframes ${NS}_grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes ${NS}_glow{0%,100%{opacity:.25}50%{opacity:.9}}
+  @media (prefers-reduced-motion: no-preference){.${NS}_n{opacity:0;animation:${NS}_in .7s ease forwards}.${NS}_pulse{animation:${NS}_pulse 2.4s ease-in-out infinite}.${NS}_spin{transform-box:fill-box;transform-origin:center;animation:${NS}_spin 6s linear infinite}.${NS}_dot{transform-box:fill-box;transform-origin:center;opacity:0;animation:${NS}_pop .4s ease forwards}.${NS}_bar,.${NS}_meter{transform-box:fill-box;transform-origin:left;animation:${NS}_grow 1.2s ease .4s both}.${NS}_glow{animation:${NS}_glow 2s ease-in-out infinite}.${NS}_dash{animation:${NS}_pulse 1.8s ease-in-out infinite}}</style>
   <rect x="0" y="0" width="${W}" height="${H}" fill="#1A1A1A"/>
-  ${txt(20,28,'Trade compliance AI',{size:14,weight:600,fill:'#F0F0F0'})}
-  ${txt(20,46,'Classify, screen, route by confidence, keep monitoring',{size:11,fill:'#909090'})}
+  ${txt(20,30,'Trade compliance AI',{size:14,weight:600,fill:'#F0F0F0'})}
   ${s}
 </svg>`;
 }
@@ -3585,66 +3605,78 @@ function viz_tradeCompliance(){
 /* ==== pnlForecast ==== */
 function viz_pnlForecast(){
   const NS='viz_pnlForecast';
-  const W=760,H=440;
-  const T='#14A8AD',A='#E8A838';
-  const PX=v=>Math.round(v*100)/100;
+  const W=760,H=580;
+  const T='#14A8AD',A='#E8A838',R=v=>Math.round(v*100)/100;
   const txt=(x,y,t,o={})=>`<text x="${x}" y="${y}" ${o.anchor?`text-anchor="${o.anchor}" `:''}font-family="Inter,sans-serif" font-size="${o.size||11}" ${o.weight?`font-weight="${o.weight}" `:''}fill="${o.fill||'#C8C8C8'}">${t}</text>`;
-  const box=(x,y,w,h,title,lines,o={})=>{
-    const st=o.amber?'rgba(232,168,56,0.85)':(o.hi?'rgba(20,168,173,0.95)':'rgba(13,115,119,0.65)');
-    const fl=o.amber?'rgba(232,168,56,0.10)':(o.hi?'rgba(20,168,173,0.16)':'rgba(13,115,119,0.10)');
-    let g=`<g class="${NS}_n" style="animation-delay:${o.d||0}s"><title>${o.tip||title}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fl}" stroke="${st}" stroke-width="1.5"/>`;
-    g+=txt(x+12,y+20,title,{size:12,weight:600,fill:o.amber?'#F2C04A':'#F0F0F0'});
-    lines.forEach((l,i)=>{g+=txt(x+12,y+37+i*14,l,{size:10.5,fill:'#A8A8A8'});});
-    return g+'</g>';
-  };
-  const arrow=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(20,168,173,0.75)" stroke-width="1.6" marker-end="url(#${NS}_ar)"/>`;
+  const panel=(x,y,w,h,label)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#202020" stroke="#2a2a2a"/>`+txt(x+16,y+24,label,{size:10,weight:600,fill:T});
   let s='';
 
-  // top row: grain -> candidates -> probing -> ensemble
-  s+=txt(20,74,'FORECAST GRAIN',{size:10,weight:600,fill:T});
-  s+=box(20,82,170,84,'BU P&L forecast',['Product category','Channel','Customer'],{d:.05,tip:'Forecast built at product category x channel x customer level'});
-  s+=box(222,82,150,84,'Candidate models',['Statistical','Machine learning','Deep learning'],{d:.15});
-  s+=box(404,82,164,84,'Model probing',['Rolling backtests','Cross-validation','Holdout comparison'],{d:.25,hi:true,tip:'Multiple industry-standard selection approaches probe every candidate'});
-  s+=box(600,82,140,84,'Ensemble',['Best-fit models','combined'],{d:.35,hi:true});
-  s+=arrow(190,124,220,124)+arrow(372,124,402,124)+arrow(568,124,598,124);
+  // ---- P1: isometric cube ----
+  s+=panel(20,66,240,250,'FORECAST GRAIN');
+  const ox=140,oy=208,u=68,c30=Math.cos(Math.PI/6),s30=.5;
+  const P=(x,y,z)=>[R(ox+(x-y)*c30*u),R(oy+(x+y)*s30*u-z*u)];
+  const poly=(pts,fill,stroke)=>`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
+  const n=4;
+  // faces: top (z=1), left (y=1 plane, x varies), right (x=1 plane, y varies)
+  s+=poly([P(0,0,1),P(1,0,1),P(1,1,1),P(0,1,1)],'rgba(20,168,173,0.30)','#14A8AD');
+  s+=poly([P(0,1,0),P(1,1,0),P(1,1,1),P(0,1,1)],'rgba(13,115,119,0.38)','#14A8AD');
+  s+=poly([P(1,0,0),P(1,1,0),P(1,1,1),P(1,0,1)],'rgba(13,115,119,0.20)','#14A8AD');
+  for(let i=1;i<n;i++){const f=i/n;
+    s+=`<polyline points="${[P(f,0,1),P(f,1,1)].map(p=>p.join(',')).join(' ')}" stroke="rgba(255,255,255,.18)" fill="none"/><polyline points="${[P(0,f,1),P(1,f,1)].map(p=>p.join(',')).join(' ')}" stroke="rgba(255,255,255,.18)" fill="none"/>`;
+    s+=`<polyline points="${[P(f,1,0),P(f,1,1)].map(p=>p.join(',')).join(' ')}" stroke="rgba(255,255,255,.14)" fill="none"/><polyline points="${[P(0,1,f),P(1,1,f)].map(p=>p.join(',')).join(' ')}" stroke="rgba(255,255,255,.14)" fill="none"/>`;
+    s+=`<polyline points="${[P(1,f,0),P(1,f,1)].map(p=>p.join(',')).join(' ')}" stroke="rgba(255,255,255,.1)" fill="none"/><polyline points="${[P(1,0,f),P(1,1,f)].map(p=>p.join(',')).join(' ')}" stroke="rgba(255,255,255,.1)" fill="none"/>`;
+  }
+  // highlighted cell on top face
+  const a=[2/4,1/4];
+  s+=`<polygon class="${NS}_cell" points="${[P(a[0],a[1],1),P(a[0]+.25,a[1],1),P(a[0]+.25,a[1]+.25,1),P(a[0],a[1]+.25,1)].map(p=>p.join(',')).join(' ')}" fill="${A}" stroke="#fff" stroke-width="1"/>`;
+  s+=txt(140,304,'Product category &#215; Channel &#215; Customer',{anchor:'middle',size:10,fill:'#D0D0D0'});
+  s+=txt(140,114,'One forecast per cell',{anchor:'middle',size:10,fill:A});
 
-  // chart
-  const x0=62,x1=728,y0=240,y1=392;
-  const N=36,H0=24;
-  const sx=i=>x0+(x1-x0)*i/(N-1);
-  const val=i=>100+i*0.9+14*Math.sin((i%12)/12*2*Math.PI-1.1)+(i>=H0?0:1.5*Math.sin(i*2.3));
-  const lo=84,hi=146;
-  const sy=v=>y1-(v-lo)/(hi-lo)*(y1-y0);
-  let hist='',fc='',band='',bandBack='';
-  for(let i=0;i<H0;i++) hist+=(i?'L':'M')+PX(sx(i))+' '+PX(sy(val(i)))+' ';
-  for(let i=H0-1;i<N;i++) fc+=(i===H0-1?'M':'L')+PX(sx(i))+' '+PX(sy(val(i)))+' ';
-  for(let i=H0-1;i<N;i++){const w=2+(i-H0+1)*0.7;band+=(i===H0-1?'M':'L')+PX(sx(i))+' '+PX(sy(val(i)+w))+' ';bandBack='L'+PX(sx(i))+' '+PX(sy(val(i)-w))+' '+bandBack;}
-  const bandPath=band+bandBack+'Z';
-  s+=txt(20,196,'12-MONTH FORECAST',{size:10,weight:600,fill:A});
-  s+=`<g class="${NS}_ax">`;
-  [0,1,2,3].forEach(k=>{const y=PX(y0+(y1-y0)*k/3);s+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#262626"/>`;});
-  s+=txt(x0,y1+18,'24 months of history',{size:10,fill:'#707070'});
-  s+=txt(x1,y1+18,'next 12 months',{size:10,fill:A,anchor:'end'});
-  s+=`<line x1="${PX(sx(H0-1))}" y1="${y0-6}" x2="${PX(sx(H0-1))}" y2="${y1}" stroke="#444" stroke-dasharray="3 4"/>`;
-  s+='</g>';
-  s+=`<path class="${NS}_line" d="${hist}" fill="none" stroke="${T}" stroke-width="2.2" stroke-linejoin="round" pathLength="1"/>`;
-  s+=`<path class="${NS}_band" d="${bandPath}" fill="rgba(232,168,56,0.16)"/>`;
-  s+=`<path class="${NS}_fc" d="${fc}" fill="none" stroke="${A}" stroke-width="2.4" stroke-linejoin="round" pathLength="1"/>`;
-  s+=txt((x0+x1)/2,y1+18,'Illustrative shape',{size:10,fill:'#707070',anchor:'middle'});
+  // ---- P2: model probing leaderboard ----
+  s+=panel(276,66,248,250,'MODEL PROBING');
+  const bars=[.96,.93,.9,.78,.7,.62,.5];
+  bars.forEach((v,i)=>{
+    const y=96+i*24,top=i<3;
+    s+=`<rect x="300" y="${y}" width="150" height="14" rx="4" fill="#262626"/><rect class="${NS}_bar" style="animation-delay:${(.3+i*.1).toFixed(2)}s" x="300" y="${y}" width="${R(150*v)}" height="14" rx="4" fill="${top?A:'rgba(20,168,173,0.55)'}"/>`;
+    s+=txt(296,y+11,'M'+(i+1),{anchor:'end',size:9,fill:'#808080'});
+  });
+  s+=`<path d="M458 94 q10 0 10 10 v52 q0 10 -10 10" fill="none" stroke="${A}" stroke-width="1.6"/>`+txt(474,134,'Ensemble',{size:10,weight:600,fill:A});
+  const meth=[['Backtests',0],['Cross-validation',1],['Holdout',2]];
+  meth.forEach(m=>{const x=294+m[1]*76;s+=`<rect x="${x}" y="276" width="70" height="24" rx="12" fill="rgba(13,115,119,0.16)" stroke="${T}"/>`+txt(x+35,292,m[0],{anchor:'middle',size:8.6,fill:'#E0E0E0'});});
+  s+=txt(300,268,'Selection approaches used',{size:9.5,fill:'#A8A8A8'});
+  s+=txt(512,310,'Illustrative',{anchor:'end',size:9,fill:'#707070'});
 
-  // accuracy chip
-  s+=`<g class="${NS}_n" style="animation-delay:.9s"><title>Accuracy measured as 1 minus WMAPE</title><rect x="528" y="184" width="212" height="46" rx="8" fill="rgba(13,115,119,0.14)" stroke="rgba(232,168,56,0.6)"/>${txt(544,216,'~97%',{size:20,weight:700,fill:A})}${txt(612,203,'confirmed accuracy',{size:10.5,fill:'#F0F0F0'})}${txt(612,218,'1 minus WMAPE',{size:10,fill:'#909090'})}</g>`;
+  // ---- P3: accuracy gauge + horizon ----
+  s+=panel(540,66,200,250,'CONFIRMED ACCURACY');
+  const cx=640,cy=158,r=52,circ=2*Math.PI*r;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#2a2a2a" stroke-width="14"/><circle class="${NS}_arc" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${A}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${R(circ*.97)} ${R(circ)}" transform="rotate(-90 ${cx} ${cy})"/>`;
+  s+=txt(cx,cy+8,'~97%',{anchor:'middle',size:26,weight:700,fill:A})+txt(cx,cy+78,'1 minus WMAPE',{anchor:'middle',size:10,fill:'#B8B8B8'});
+  s+=txt(cx,262,'12-MONTH HORIZON',{anchor:'middle',size:9.5,weight:600,fill:T});
+  for(let i=0;i<12;i++){s+=`<rect class="${NS}_cal" style="animation-delay:${(.8+i*.07).toFixed(2)}s" x="${562+i*14.3}" y="270" width="11" height="20" rx="3" fill="${i<3?A:'rgba(232,168,56,0.45)'}"/>`;}
+  s+=txt(cx,306,'month 1',{anchor:'start',size:8.5,fill:'#707070'}).replace('x="640"','x="562"')+txt(718,306,'month 12',{anchor:'end',size:8.5,fill:'#707070'});
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block" role="img" aria-label="Business unit P&L forecast at product category, channel and customer level. Candidate models are probed with rolling backtests, cross-validation and holdout comparison, then ensembled into a 12-month forecast with about 97 percent confirmed accuracy.">
-  <defs><marker id="${NS}_ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L0,7 L8,4 z" fill="rgba(20,168,173,0.9)"/></marker></defs>
-  <style>@keyframes ${NS}_in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  @keyframes ${NS}_draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
-  @keyframes ${NS}_fade{from{opacity:0}to{opacity:1}}
-  @media (prefers-reduced-motion: no-preference){.${NS}_n{opacity:0;animation:${NS}_in .6s ease forwards}
-  .${NS}_line{animation:${NS}_draw 1.2s ease .5s both}.${NS}_fc{animation:${NS}_draw .8s ease 1.5s both}.${NS}_band{opacity:0;animation:${NS}_fade .6s ease 2s forwards}}</style>
+  // ---- P4: forecast vs actual ----
+  s+=panel(20,332,720,226,'FORECAST VS. ACTUAL, NEXT 12 MONTHS');
+  const x0=64,x1=716,y0=404,y1=524;
+  const sx=i=>x0+(x1-x0)*i/11;
+  const act=i=>112+i*1.6+16*Math.sin(i/11*2*Math.PI*1.2-1)+3*Math.sin(i*2.1);
+  const fc=i=>act(i)+2.4*Math.sin(i*1.7+.5);
+  const lo=88,hi=150,sy=v=>y1-(v-lo)/(hi-lo)*(y1-y0);
+  for(let k=0;k<4;k++){const y=R(y0+(y1-y0)*k/3);s+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#2a2a2a"/>`;}
+  let ap='',fp='',bp='',bb='';
+  for(let i=0;i<12;i++){ap+=(i?'L':'M')+R(sx(i))+' '+R(sy(act(i)))+' ';fp+=(i?'L':'M')+R(sx(i))+' '+R(sy(fc(i)))+' ';bp+=(i?'L':'M')+R(sx(i))+' '+R(sy(fc(i)+4))+' ';bb='L'+R(sx(i))+' '+R(sy(fc(i)-4))+' '+bb;}
+  s+=`<path d="${bp+bb}Z" fill="rgba(232,168,56,0.14)"/>`;
+  s+=`<path class="${NS}_draw" d="${ap}" fill="none" stroke="${T}" stroke-width="2.6" stroke-linejoin="round" pathLength="1"/>`;
+  s+=`<path class="${NS}_draw" style="animation-delay:.6s" d="${fp}" fill="none" stroke="${A}" stroke-width="2.4" stroke-dasharray="6 5"/>`;
+  for(let i=0;i<12;i++){s+=`<circle cx="${R(sx(i))}" cy="${R(sy(act(i)))}" r="3.4" fill="${T}"/>`;s+=txt(sx(i),y1+18,'M'+(i+1),{anchor:'middle',size:9,fill:'#707070'});}
+  s+=`<line x1="${x0}" y1="372" x2="${x0+22}" y2="372" stroke="${T}" stroke-width="2.6"/>`+txt(x0+28,376,'Actual',{size:10,fill:'#C8C8C8'})+`<line x1="${x0+84}" y1="372" x2="${x0+106}" y2="372" stroke="${A}" stroke-width="2.4" stroke-dasharray="6 5"/>`+txt(x0+112,376,'Ensemble forecast',{size:10,fill:'#C8C8C8'});
+  s+=txt(716,354,'Illustrative shape',{anchor:'end',size:9,fill:'#707070'});
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block" role="img" aria-label="Business unit P&L forecast infographic: an isometric cube of product category, channel and customer, a ranked model leaderboard with the top models ensembled, a 97 percent confirmed accuracy gauge over a 12 month horizon, and forecast versus actual lines.">
+  <style>@keyframes ${NS}_grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes ${NS}_arc{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}@keyframes ${NS}_draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}@keyframes ${NS}_pulse{0%,100%{opacity:.55}50%{opacity:1}}@keyframes ${NS}_fade{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion: no-preference){.${NS}_bar{transform-box:fill-box;transform-origin:left;animation:${NS}_grow 1s ease both}.${NS}_cell{animation:${NS}_pulse 1.8s ease-in-out infinite}.${NS}_cal{opacity:0;animation:${NS}_fade .4s ease forwards}.${NS}_draw{animation:${NS}_draw 1.4s ease both}}</style>
   <rect x="0" y="0" width="${W}" height="${H}" fill="#1A1A1A"/>
-  ${txt(20,28,'Business unit P&L forecast',{size:14,weight:600,fill:'#F0F0F0'})}
-  ${txt(20,46,'Probe the models, ensemble the best, forecast 12 months out',{size:11,fill:'#909090'})}
+  ${txt(20,30,'Business unit P&L forecast',{size:14,weight:600,fill:'#F0F0F0'})}
   ${s}
 </svg>`;
 }
@@ -3652,67 +3684,80 @@ function viz_pnlForecast(){
 /* ==== agenticForecast ==== */
 function viz_agenticForecast(){
   const NS='viz_agenticForecast';
-  const W=760,H=430;
-  const T='#14A8AD',A='#E8A838';
+  const W=760,H=600;
+  const T='#14A8AD',A='#E8A838',R=v=>Math.round(v*100)/100;
   const txt=(x,y,t,o={})=>`<text x="${x}" y="${y}" ${o.anchor?`text-anchor="${o.anchor}" `:''}font-family="Inter,sans-serif" font-size="${o.size||11}" ${o.weight?`font-weight="${o.weight}" `:''}fill="${o.fill||'#C8C8C8'}">${t}</text>`;
-  const box=(x,y,w,h,title,lines,o={})=>{
-    const st=o.amber?'rgba(232,168,56,0.85)':(o.hi?'rgba(20,168,173,0.95)':'rgba(13,115,119,0.65)');
-    const fl=o.amber?'rgba(232,168,56,0.10)':(o.hi?'rgba(20,168,173,0.16)':'rgba(13,115,119,0.10)');
-    let g=`<g class="${NS}_n" style="animation-delay:${o.d||0}s"><title>${o.tip||title}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fl}" stroke="${st}" stroke-width="1.5"/>`;
-    g+=txt(x+(o.center?w/2:12),y+20,title,{size:o.size||12,weight:600,fill:o.amber?'#F2C04A':'#F0F0F0',anchor:o.center?'middle':null});
-    lines.forEach((l,i)=>{g+=txt(x+(o.center?w/2:12),y+36+i*13,l,{size:10.5,fill:'#A8A8A8',anchor:o.center?'middle':null});});
-    return g+'</g>';
-  };
-  const ar='marker-end="url(#'+NS+'_ar)"';
-  const line=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||'rgba(20,168,173,0.75)'}" stroke-width="1.6" ${ar}/>`;
+  const panel=(x,y,w,h,label)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#202020" stroke="#2a2a2a"/>`+(label?txt(x+16,y+24,label,{size:10,weight:600,fill:T}):'');
+  const G=(t,x,y)=>{const c=`fill="none" stroke="${T}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
+    if(t==='search')return `<circle cx="${x-2}" cy="${y-2}" r="7" ${c}/><line x1="${x+3}" y1="${y+3}" x2="${x+9}" y2="${y+9}" ${c}/>`;
+    if(t==='bars')return `<rect x="${x-9}" y="${y+1}" width="5" height="8" ${c}/><rect x="${x-2}" y="${y-5}" width="5" height="14" ${c}/><rect x="${x+5}" y="${y-10}" width="5" height="19" ${c}/>`;
+    if(t==='doc')return `<path d="M${x-7} ${y-10} h10 l5 5 v15 h-15 z" ${c}/><line x1="${x-3}" y1="${y}" x2="${x+4}" y2="${y}" ${c}/><line x1="${x-3}" y1="${y+4}" x2="${x+4}" y2="${y+4}" ${c}/>`;
+    if(t==='funnel')return `<path d="M${x-10} ${y-8} h20 l-7 9 v8 l-6 -3 v-5 z" ${c}/>`;
+    if(t==='nodes')return `<circle cx="${x-7}" cy="${y+5}" r="3" ${c}/><circle cx="${x+7}" cy="${y+5}" r="3" ${c}/><circle cx="${x}" cy="${y-7}" r="3" ${c}/><line x1="${x-5}" y1="${y+3}" x2="${x-2}" y2="${y-4}" ${c}/><line x1="${x+5}" y1="${y+3}" x2="${x+2}" y2="${y-4}" ${c}/><line x1="${x-4}" y1="${y+5}" x2="${x+4}" y2="${y+5}" ${c}/>`;
+    if(t==='model')return `<circle cx="${x-8}" cy="${y-5}" r="2.5" ${c}/><circle cx="${x-8}" cy="${y+5}" r="2.5" ${c}/><circle cx="${x}" cy="${y-8}" r="2.5" ${c}/><circle cx="${x}" cy="${y}" r="2.5" ${c}/><circle cx="${x}" cy="${y+8}" r="2.5" ${c}/><circle cx="${x+8}" cy="${y}" r="2.5" ${c}/><line x1="${x-5}" y1="${y-5}" x2="${x-2}" y2="${y-8}" ${c}/><line x1="${x-5}" y1="${y+5}" x2="${x-2}" y2="${y+8}" ${c}/><line x1="${x+2.5}" y1="${y-1}" x2="${x+5.5}" y2="${y}" ${c}/>`;
+    return `<polyline points="${x-10},${y} ${x-5},${y} ${x-2},${y-8} ${x+2},${y+8} ${x+5},${y} ${x+10},${y}" ${c}/>`;};
   let s='';
+  s+=panel(20,64,720,336,'');
+  s+=txt(36,88,'SHARE THE DATA. AGENTS RUN THE REST.',{size:10,weight:600,fill:T});
 
-  // frame
-  s+=`<rect x="150" y="68" width="430" height="262" rx="12" fill="none" stroke="rgba(20,168,173,0.4)" stroke-dasharray="5 5"/>`;
-  s+=txt(164,88,'AGENT CREW, ONE AGENT PER PIPELINE STAGE',{size:10,weight:600,fill:T});
+  // left: messy data
+  const mess=[[40,150,'tab'],[84,172,'brace'],[48,206,'lines'],[92,236,'tab'],[42,262,'brace'],[88,290,'lines'],[56,322,'tab']];
+  mess.forEach((m,i)=>{
+    const x=m[0],y=m[1],d=(i*.15).toFixed(2);
+    let g='';
+    if(m[2]==='tab')g=`<rect x="${x}" y="${y}" width="24" height="16" rx="2" fill="none" stroke="${A}"/><line x1="${x}" y1="${y+8}" x2="${x+24}" y2="${y+8}" stroke="${A}"/><line x1="${x+12}" y1="${y}" x2="${x+12}" y2="${y+16}" stroke="${A}"/>`;
+    if(m[2]==='brace')g=txt(x,y+14,'{ }',{size:15,weight:700,fill:A});
+    if(m[2]==='lines')g=`<line x1="${x}" y1="${y+2}" x2="${x+26}" y2="${y+2}" stroke="${A}"/><line x1="${x}" y1="${y+8}" x2="${x+18}" y2="${y+8}" stroke="${A}"/><line x1="${x}" y1="${y+14}" x2="${x+22}" y2="${y+14}" stroke="${A}"/>`;
+    s+=`<g class="${NS}_float" style="animation-delay:${d}s">${g}</g>`;
+  });
+  s+=txt(66,356,'Any dataset,',{anchor:'middle',size:10,fill:'#D0D0D0'})+txt(66,370,'any shape',{anchor:'middle',size:10,fill:'#D0D0D0'});
 
-  // data in
-  s+=box(20,150,110,84,'Any dataset',['Share the data,','that is all'],{d:.05,amber:true,tip:'The only input: the data'});
-  s+=line(130,192,148,192);
+  // center orbit
+  const cx=330,cy=232,Rr=112;
+  s+=`<circle class="${NS}_orbit" cx="${cx}" cy="${cy}" r="${Rr}" fill="none" stroke="rgba(20,168,173,0.4)" stroke-dasharray="4 7"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="46" fill="rgba(232,168,56,0.10)" stroke="${A}" stroke-width="2"/><circle class="${NS}_core" cx="${cx}" cy="${cy}" r="46" fill="none" stroke="${A}" stroke-width="1"/>`;
+  s+=txt(cx,cy-4,'ML pipeline',{anchor:'middle',size:11,weight:700,fill:'#F2C04A'})+txt(cx,cy+11,'end to end',{anchor:'middle',size:10,fill:'#D0D0D0'});
+  const ag=[['search','Data understanding'],['bars','EDA'],['doc','MRD generation'],['funnel','Transformation'],['nodes','Feature engineering'],['model','Model pipeline'],['pulse','Drift monitoring']];
+  ag.forEach((a,i)=>{
+    const ang=(-90+i*360/7)*Math.PI/180,x=R(cx+Rr*Math.cos(ang)),y=R(cy+Rr*Math.sin(ang));
+    s+=`<g class="${NS}_n" style="animation-delay:${(.2+i*.12).toFixed(2)}s"><title>${a[1]}</title><circle cx="${x}" cy="${y}" r="25" fill="#1A1A1A" stroke="${T}" stroke-width="1.8"/>${G(a[0],x,y)}</g>`;
+    const co=Math.cos(ang),si=Math.sin(ang);
+    const lx=R(x+(co>.3?32:co<-.3?-32:0)),ly=R(y+(si>.5?42:si<-.5?-34:4));
+    s+=txt(lx,ly,a[1],{anchor:co>.3?'start':co<-.3?'end':'middle',size:10,fill:'#D0D0D0'});
+  });
+  s+=`<circle r="4" fill="${A}"><animateMotion dur="9s" repeatCount="indefinite" path="M${cx} ${cy-Rr} a${Rr} ${Rr} 0 1 1 -0.01 0"/></circle>`;
+  // data -> core
+  [[120,170],[118,240],[116,320]].forEach(p=>{s+=`<path d="M${p[0]} ${p[1]} C 170 ${p[1]}, 200 232, ${cx-48} 232" fill="none" stroke="rgba(232,168,56,0.4)" stroke-dasharray="3 5"/>`;});
 
-  // row 1
-  s+=box(160,100,130,62,'Data understanding',['Reads and profiles','the data'],{d:.15});
-  s+=box(300,100,130,62,'EDA',['Explores patterns,','gaps, and quirks'],{d:.25});
-  s+=box(440,100,130,62,'MRD generation',['Writes the','requirements doc'],{d:.35});
-  s+=line(290,131,298,131)+line(430,131,438,131);
-  // snake down
-  s+=`<path d="M505 162 V174 H225 V182" fill="none" stroke="rgba(20,168,173,0.75)" stroke-width="1.6" ${ar}/>`;
+  // MCP + dashboard
+  s+=`<line x1="${cx+Rr+30}" y1="232" x2="518" y2="232" stroke="rgba(20,168,173,0.55)" stroke-width="1.6"/><line x1="554" y1="232" x2="568" y2="232" stroke="rgba(20,168,173,0.55)" stroke-width="1.6"/><circle r="3.5" fill="${A}"><animateMotion dur="2.4s" repeatCount="indefinite" path="M${cx+Rr+30} 232 H568"/></circle>`;
+  s+=`<g><rect x="518" y="214" width="36" height="36" rx="8" fill="rgba(232,168,56,0.12)" stroke="${A}" stroke-width="1.6"/>${txt(536,237,'MCP',{anchor:'middle',size:10,weight:700,fill:'#F2C04A'})}</g>`;
+  s+=`<g class="${NS}_n" style="animation-delay:1s"><rect x="568" y="120" width="160" height="224" rx="10" fill="#161616" stroke="${T}" stroke-width="1.6"/><rect x="568" y="120" width="160" height="22" rx="10" fill="rgba(20,168,173,0.2)"/><circle cx="580" cy="131" r="3" fill="#E8A838"/><circle cx="591" cy="131" r="3" fill="#14A8AD"/><circle cx="602" cy="131" r="3" fill="#888"/>${txt(648,135,'Anaplan',{size:9.5,weight:600,fill:'#E0E0E0'})}`;
+  [[578,150],[650,150]].forEach((k,i)=>{s+=`<rect x="${k[0]}" y="${k[1]}" width="68" height="36" rx="6" fill="rgba(13,115,119,0.18)" stroke="#2f2f2f"/>`+txt(k[0]+8,k[1]+22,i?'$ forecast':'accuracy',{size:8.5,fill:'#A0A0A0'});});
+  s+=`<rect x="578" y="200" width="140" height="70" rx="6" fill="none" stroke="#2f2f2f"/>`;
+  [18,30,24,40,34,50,44].forEach((h,i)=>{s+=`<rect x="${586+i*18}" y="${268-h}" width="10" height="${h}" rx="2" fill="${T}" opacity=".8"/>`;});
+  s+=`<polyline points="578,330 600,318 622,324 644,306 666,312 688,292 718,284" fill="none" stroke="${A}" stroke-width="2"/>`+`<rect x="578" y="278" width="140" height="58" rx="6" fill="none" stroke="#2f2f2f"/>`;
 
-  // row 2
-  s+=box(160,184,130,62,'Transformation',['Cleans and reshapes','the features'],{d:.45});
-  s+=box(300,184,130,62,'Feature engineering',['Builds the signals','that carry the forecast'],{d:.55});
-  s+=box(440,184,130,62,'Model pipeline',['Trains, tests, and','selects the best fit'],{d:.65,hi:true});
-  s+=line(290,215,298,215)+line(430,215,438,215);
-  s+=line(505,246,505,262);
-
-  // drift
-  s+=box(160,264,410,54,'Model drift monitoring',['Agents keep watching live data and models, and act when performance moves'],{d:.8,tip:'Drift is monitored by agents as part of the same pipeline'});
-
-  // MCP + Anaplan
-  s+=line(580,192,598,192);
-  s+=`<g class="${NS}_n" style="animation-delay:.9s"><title>MCP connects the agents to the UI</title><rect x="600" y="140" width="46" height="104" rx="8" fill="rgba(232,168,56,0.10)" stroke="rgba(232,168,56,0.85)" stroke-width="1.5"/>${txt(623,196,'MCP',{anchor:'middle',size:12,weight:700,fill:'#F2C04A'})}</g>`;
-  s+=line(646,192,664,192);
-  s+=box(666,130,84,124,'Anaplan',['Dashboard','the business','uses'],{d:1,center:true,hi:true});
-
+  // drift strip
+  s+=panel(20,416,720,160,'DRIFT MONITORING, ALSO RUN BY AGENTS');
+  const x0=48,x1=520,yb=548,yt=450;
+  const pts=[];for(let i=0;i<=40;i++){const x=x0+(x1-x0)*i/40;let v=.28+.05*Math.sin(i*1.3);if(i>22&&i<=30)v+=(i-22)*.07;if(i>30)v=.28+Math.max(0,.56-(i-30)*.07)+.03*Math.sin(i);pts.push([R(x),R(yb-v*(yb-yt)/.9)]);}
+  const path=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
+  s+=`<line x1="${x0}" y1="${R(yb-.55*(yb-yt)/.9)}" x2="${x1}" y2="${R(yb-.55*(yb-yt)/.9)}" stroke="${A}" stroke-dasharray="5 5"/>`+txt(x0,R(yb-.55*(yb-yt)/.9)-5,'drift threshold',{anchor:'start',size:9,fill:A});
+  s+=`<path class="${NS}_draw" d="${path}" fill="none" stroke="${T}" stroke-width="2.4" stroke-linejoin="round" pathLength="1"/>`;
+  s+=`<circle class="${NS}_alarm" cx="${pts[30][0]}" cy="${pts[30][1]}" r="7" fill="none" stroke="${A}" stroke-width="2"/>`+txt(pts[30][0]-8,pts[30][1]-14,'Drift caught',{anchor:'end',size:9.5,weight:600,fill:'#F2C04A'});
+  s+=txt(pts[38][0],pts[38][1]-12,'Back on track',{anchor:'middle',size:9.5,fill:T});
   // outcome chips
-  const chips=[['2 demo wins','$400K+ combined'],['Any data','same pipeline, no rebuild'],['Benchmark','for future AI finance work']];
-  chips.forEach((c,i)=>{
-    const x=20+i*246;
-    s+=`<g class="${NS}_n" style="animation-delay:${1.1+i*.1}s"><rect x="${x}" y="356" width="228" height="48" rx="8" fill="rgba(13,115,119,0.12)" stroke="#262626"/>${txt(x+14,376,c[0],{size:14,weight:700,fill:A})}${txt(x+14,393,c[1],{size:10.5,fill:'#B0B0B0'})}</g>`;
+  [['2','demo wins','$400K+ combined'],['1','pipeline','any data, no rebuild'],['#1','benchmark','for AI finance work']].forEach((c,i)=>{
+    const y=446+i*40;
+    s+=`<rect x="548" y="${y}" width="176" height="34" rx="8" fill="rgba(13,115,119,0.14)" stroke="#2a2a2a"/>`+txt(564,y+23,c[0],{size:17,weight:700,fill:A})+txt(594,y+15,c[1],{size:10.5,weight:600,fill:'#F0F0F0'})+txt(594,y+28,c[2],{size:9.5,fill:'#A8A8A8'});
   });
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block" role="img" aria-label="Agentic forecasting pipeline. Given any dataset, a crew of agents handles data understanding, exploratory analysis, requirements document generation, feature transformation, feature engineering, the modeling pipeline and drift monitoring. MCP connects the agents to the Anaplan dashboard.">
-  <defs><marker id="${NS}_ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L0,7 L8,4 z" fill="rgba(20,168,173,0.9)"/></marker></defs>
-  <style>@keyframes ${NS}_in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion: no-preference){.${NS}_n{opacity:0;animation:${NS}_in .6s ease forwards}}</style>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block" role="img" aria-label="Agentic forecasting infographic: any dataset enters an orbit of seven agents covering data understanding, EDA, MRD generation, transformation, feature engineering, the model pipeline and drift monitoring, connected through MCP to an Anaplan dashboard, with a drift alert strip and results of two demo wins worth over 400 thousand dollars.">
+  <style>@keyframes ${NS}_in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}@keyframes ${NS}_spin{to{transform:rotate(360deg)}}@keyframes ${NS}_core{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.8;transform:scale(1.12)}}@keyframes ${NS}_float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes ${NS}_draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}@keyframes ${NS}_alarm{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
+  @media (prefers-reduced-motion: no-preference){.${NS}_n{transform-box:fill-box;transform-origin:center;opacity:0;animation:${NS}_in .6s ease forwards}.${NS}_orbit{transform-box:fill-box;transform-origin:center;animation:${NS}_spin 40s linear infinite}.${NS}_core{transform-box:fill-box;transform-origin:center;animation:${NS}_core 2.6s ease-in-out infinite}.${NS}_float{animation:${NS}_float 3s ease-in-out infinite}.${NS}_draw{animation:${NS}_draw 2s ease both}.${NS}_alarm{transform-box:fill-box;transform-origin:center;animation:${NS}_alarm 1.6s ease-in-out infinite}}</style>
   <rect x="0" y="0" width="${W}" height="${H}" fill="#1A1A1A"/>
-  ${txt(20,28,'Agentic forecasting pipeline',{size:14,weight:600,fill:'#F0F0F0'})}
-  ${txt(20,46,'Share the data, agents run the full ML pipeline, Anaplan shows the result',{size:11,fill:'#909090'})}
+  ${txt(20,30,'Agentic forecasting pipeline',{size:14,weight:600,fill:'#F0F0F0'})}
   ${s}
 </svg>`;
 }
