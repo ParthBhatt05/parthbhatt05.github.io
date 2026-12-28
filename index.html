@@ -73,12 +73,19 @@ section{padding:96px 0}
 /* ── LEADERSHIP VISUAL ── */
 .lv-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:56px}
 .lv-tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.lv-tile.wide{grid-column:span 2}
+.lv-wide-in{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%}
+.lv-orbit{flex-shrink:0}
+@keyframes lvHub{0%,35%{opacity:1}60%,100%{opacity:.12}}
+@keyframes lvLk{0%,35%{opacity:.7}60%,100%{opacity:0}}
+@keyframes lvTm{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.25)}}
+@media(prefers-reduced-motion:no-preference){.lv-hub{animation:lvHub 6s ease-in-out infinite}.lv-lk{animation:lvLk 6s ease-in-out infinite}.lv-tm{transform-box:fill-box;transform-origin:center;animation:lvTm 2.2s ease-in-out infinite}}
 .lv-tile.big{grid-column:1 / -1;flex-direction:row;gap:32px;align-items:center;border-top:3px solid var(--amber)}
 .lv-num{font-size:38px;font-weight:700;color:var(--amber);letter-spacing:-.02em;line-height:1}
 .lv-tile.big .lv-num{font-size:64px}
 .lv-lbl{font-size:13px;color:var(--muted);line-height:1.5}
-.lv-dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
-.lv-dots i{width:9px;height:9px;border-radius:50%;background:var(--teal-bright);opacity:.85;display:block}
+.lv-dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.lv-dots i{width:7px;height:7px;border-radius:50%;background:var(--teal-bright);opacity:.85;display:block}
 .lv-dots.amber i{background:var(--amber)}
 .lv-bar{height:10px;border-radius:5px;background:#262626;position:relative;overflow:hidden;margin-top:auto}
 .lv-bar b{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--teal-bright)}
@@ -109,7 +116,34 @@ section{padding:96px 0}
 .lt-org{font-size:16px;font-weight:700}
 .lt-key{font-size:12px;font-weight:600;color:var(--amber);border:1px solid rgba(232,168,56,.35);border-radius:14px;padding:2px 10px}
 .lt-list{margin-top:8px;font-size:14px;color:#bbb;line-height:1.6;padding-left:92px}
-@media(max-width:760px){.lv-tiles{grid-template-columns:1fr 1fr}.lv-tile.big{flex-direction:column;align-items:flex-start;gap:16px}.lv-tile.big .lv-num{font-size:48px}.tl::before{left:7px}.tl-item,.tl-item:nth-child(even){width:100%;margin-left:0;padding:0 0 30px 34px;text-align:left}.tl-item::after,.tl-item:nth-child(even)::after{left:0;right:auto}.lt-list{padding-left:0}}
+@media(max-width:760px){.lv-tiles{grid-template-columns:1fr 1fr}.lv-tile.wide{grid-column:span 2}
+.lv-tile.big{flex-direction:column;align-items:flex-start;gap:16px}.lv-tile.big .lv-num{font-size:48px}.tl::before{left:7px}.tl-item,.tl-item:nth-child(even){width:100%;margin-left:0;padding:0 0 30px 34px;text-align:left}.tl-item::after,.tl-item:nth-child(even)::after{left:0;right:auto}.lt-list{padding-left:0}}
+
+/* ── GRAPHIC LAYERS ── */
+.curve-wrap{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 20px 8px;margin-bottom:28px}
+.curve-wrap h4,.dm h4,.sb h4{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-bright);font-weight:600;margin-bottom:10px}
+.curve-wrap svg{width:100%;height:auto;display:block}
+.curve-cap{font-size:12px;color:var(--muted);padding:2px 0 10px}
+.dm{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:28px}
+.dm-row{display:grid;grid-template-columns:170px 1fr 30px;align-items:center;gap:14px;padding:8px 0;cursor:pointer;border-bottom:1px solid #222}
+.dm-row:last-of-type{border-bottom:none}
+.dm-name{font-size:14px;color:var(--text);font-weight:600}
+.dm-track{display:block;height:12px;border-radius:6px;background:#262626;overflow:hidden}
+.dm-fill{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--teal),var(--teal-bright));width:0;transition:width 1s ease}
+.dm-row.on .dm-fill{background:linear-gradient(90deg,#c88a1f,var(--amber))}
+.dm-n{font-size:13px;color:var(--amber);font-weight:700;text-align:right}
+.dm-list{display:none;flex-wrap:wrap;gap:8px;padding:6px 0 14px}
+.dm-list.on{display:flex}
+.dm-chip{font-family:inherit;font-size:12px;color:#ccc;background:transparent;border:1px solid var(--line);border-radius:14px;padding:4px 12px;cursor:pointer}
+.dm-chip:hover{border-color:var(--teal-bright);color:#fff}
+.sb{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:28px}
+.sb-row{display:grid;grid-template-columns:150px 1fr 28px;gap:14px;align-items:center;padding:6px 0}
+.sb-name{font-size:13.5px;color:#ddd}
+.sb-track{display:block;height:10px;border-radius:5px;background:#262626;overflow:hidden}
+.sb-fill{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--teal),var(--teal-bright));width:0;transition:width 1s ease}
+.sb-n{font-size:12px;color:var(--amber);font-weight:700;text-align:right}
+.sb-cap{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:640px){.dm-row{grid-template-columns:110px 1fr 24px}.sb-row{grid-template-columns:110px 1fr 24px}}
 
 /* ── ARC ── */
 .arc-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 16px 0;scrollbar-width:thin;scrollbar-color:var(--teal) var(--surface);margin:0 -24px;width:calc(100% + 48px)}.arc-rail::after{content:"";flex-shrink:0;width:24px}
@@ -310,6 +344,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;font-si
 <section id="arc">
   <div class="wrap">
     <div class="sec-label fade">The Arc</div>
+    <div id="arcCurve" class="fade"></div>
     <div class="arc-rail fade" id="arcRail"></div>
     <div class="arc-drawer" id="arcDrawer"><div class="arc-drawer-inner" id="arcDrawerInner"></div></div>
   </div>
@@ -319,6 +354,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;font-si
 <section id="work">
   <div class="wrap">
     <div class="sec-label fade">Work</div>
+    <div id="domMap" class="fade"></div>
     <div class="era-tabs fade" id="eraTabs"></div>
     <div id="eraPanels" class="fade"></div>
   </div>
@@ -347,6 +383,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;font-si
 <section id="stack">
   <div class="wrap">
     <div class="sec-label fade">Skills</div>
+    <div id="skillBars" class="fade"></div>
     <div id="skillsBoard" class="fade"></div>
   </div>
 </section>
@@ -354,7 +391,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;font-si
 <!-- ━━ CTA ━━ -->
 <section id="cta">
   <div class="wrap">
-    <p class="fade">At the intersection of rigorous data science and real-world stakes — healthcare, energy, consumer, manufacturing. The kind of work where the model's output has a name on the other end.</p>
+    <p class="fade">At the intersection of rigorous data science and real-world stakes: healthcare, energy, consumer, manufacturing. The kind of work where the model's output has a name on the other end.</p>
     <div class="cta-btns fade">
       <a class="cta-icon-btn" href="mailto:parthbhatt05@icloud.com" onclick="gtag('event','contact_clicked',{method:'email',location:'cta'})" aria-label="Email">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
@@ -391,7 +428,7 @@ const ARC = [
    full:"Co-op at Danfoss mid-degree. Turned raw CNC machine audio into a predictive maintenance signal, which protects $1.2M in weekly revenue per line. Replaced a linear forecasting model with an ensemble that cut error by 12%. Industrial ML with physical tolerances and a weekly revenue figure attached."},
   {year:"2023–Present", org:"Deloitte", title:"Leading From the Field",
    proved:"The best measure of a leader is what the team ships once you've left.",
-   full:"The player-coach years. Hired 18 data scientists, grew delivery capacity 66%, ran the cadence, quarterly OKRs, weekly pipeline reviews, MBRs, QBRs, and formally mentored 20+ practitioners to the next level. Stayed embedded with client teams, shipping alongside them: energy grid rerouting, battery demand forecasting, vaccine smart ordering piloted and rolled out full-scale, $2B patient-care impact across 8 indications, and a launch strategy behind $3B in COPD sales. 2026 was the widest year yet, with five client engagements, several at once. Led 25 people across three workstreams on a $6M supply chain AI program, took over a retail workstream mid-project and got the pilot adopted, built the explainability layer that opened a forecasting pilot for its global business now running at about 97% accuracy, and won $6.25M+ in new work through his own network and the demos he built. Teams he joined with thin skills now run his work without him. The pattern: build the team, embed with the client, ship into production, and leave capability that outlasts the engagement."}
+   full:"The player-coach years. Hired 18 data scientists, grew delivery capacity 66%, ran the cadence, quarterly OKRs, weekly pipeline reviews, MBRs, QBRs, and mentored 50+ data scientists over the years, and has led 100+ people in total. Stayed embedded with client teams, shipping alongside them: energy grid rerouting, battery demand forecasting, vaccine smart ordering piloted and rolled out full-scale, $2B patient-care impact across 8 indications, and a launch strategy behind $3B in COPD sales. 2026 was the widest year yet, with five client engagements, several at once. Led 25 people across three workstreams on a $6M supply chain AI program, took over a retail workstream mid-project and got the pilot adopted, built the explainability layer that opened a forecasting pilot for its global business now running at about 97% accuracy, and won $6.25M+ in new work through his own network and the demos he built. He has grown 10+ thin-skilled teams into teams that carry the work on their own. The pattern: build the team, embed with the client, ship into production, and leave capability that outlasts the engagement."}
 ];
 
 /* Flow node: {t:title, s:[sub lines], b:[branch lines]}, last node rendered amber */
@@ -944,12 +981,81 @@ ERAS.forEach((era,i)=>{
       }
     });
     panel.appendChild(card);
+    (window.__cards=window.__cards||{})[p.name]={card:card,era:i};
   });
   panelsEl.appendChild(panel);
 });
 
 /* ════════ RENDER: SKILLS BOARD ════════ */
 (function(){
+/* ════════ RENDER: GRAPHIC LAYERS ════════ */
+(function(){
+  const jump=(name)=>{
+    const ref=(window.__cards||{})[name]; if(!ref) return;
+    tabsEl.children[ref.era].click();
+    if(!ref.card.classList.contains("open")) ref.card.querySelector(".proj-head").click();
+    setTimeout(()=>{window.scrollTo({top:ref.card.getBoundingClientRect().top+scrollY-90,behavior:"smooth"});},150);
+  };
+  const all=ERAS.flatMap(e=>e.projects);
+  const corpus=p=>[p.name,p.p1,p.problem,p.tech,p.note,p.impact,(p.flow||[]).map(f=>f.t+" "+(f.s||[]).join(" ")+" "+(f.b||[]).join(" ")).join(" ")].join(" ");
+
+  /* ---- impact ladder (Arc) ---- */
+  const ac=document.getElementById("arcCurve");
+  if(ac){
+    const W=860,H=350,x0=48,x1=824,yb=262,top=60;
+    const X=y=>x0+(y-2014)/12*(x1-x0);
+    const Y=v=>yb-((Math.log10(v)-6)/(9.6-6))*(yb-top);
+    const marks=[[2014,"First DS electives"],[2016,"Lutalica"],[2018,"Infosys"],[2019,"ZS, 72% precision"],[2021,"MS Data Science"]];
+    const pts=[[2022,1.2e6,"$1.2M weekly revenue protected","Danfoss"],[2023,1.8e7,"$18M annual profit","Energy grid"],[2025,2e9,"$2B business impact","Pharma portfolio"],[2026,3e9,"$3B launch sales","COPD strategy"]];
+    let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="none"/>`;
+    [1e6,1e7,1e8,1e9].forEach(v=>{const y=Y(v);s+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#262626"/><text x="${x0-8}" y="${y+4}" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="#707070">${v>=1e9?"$1B":v>=1e6?"$"+(v/1e6)+"M":""}</text>`;});
+    for(let y=2014;y<=2026;y+=2){s+=`<text x="${X(y)}" y="${yb+58}" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#707070">${y}</text>`;}
+    s+=`<line x1="${x0}" y1="${yb}" x2="${x1}" y2="${yb}" stroke="#444"/>`;
+    marks.forEach((m,mi)=>{s+=`<circle cx="${X(m[0])}" cy="${yb}" r="4" fill="#14A8AD"/><text x="${X(m[0])}" y="${yb+18+(mi%2)*14}" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#B8B8B8">${m[1]}</text>`;});
+    let path="M"+X(2021)+" "+yb;pts.forEach(p=>{path+=" L"+X(p[0])+" "+Y(p[1]);});
+    s+=`<path d="${path}" fill="none" stroke="#14A8AD" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="1200" stroke-dashoffset="1200"><animate attributeName="stroke-dashoffset" from="1200" to="0" dur="2.2s" fill="freeze"/></path>`;
+    pts.forEach((p,i)=>{const cx=X(p[0]),cy=Y(p[1]),last=i===pts.length-1;
+      s+=`<circle cx="${cx}" cy="${cy}" r="${last?8:6}" fill="${last?"#E8A838":"#14A8AD"}" stroke="#1A1A1A" stroke-width="2"/>`;
+      const anchor="end",tx=cx-12,ty=last?cy-18:cy-4;
+      s+=`<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="${last?"#E8A838":"#F0F0F0"}">${p[2]}</text><text x="${tx}" y="${ty+14}" text-anchor="${anchor}" font-family="Inter,sans-serif" font-size="10" fill="#909090" ${0}>${p[3]}</text>`;});
+    ac.innerHTML=`<div class="curve-wrap"><h4>Scale of impact, year by year</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Impact ladder from early milestones to a 3 billion dollar launch outcome">${s}</svg><div class="curve-cap">Each point is the headline result stated on its project card. Log scale.</div></div>`;
+  }
+
+  /* ---- domain map (Work) ---- */
+  const dm=document.getElementById("domMap");
+  if(dm){
+    const rules=[["Healthcare",/Pharma|Treatment Pathway|Depression/],["Energy",/Energy Utility/],["Manufacturing and supply chain",/Danfoss|PARTH|Annual Sales|Trade Compliance/],["Retail and CPG",/Retailer|CPG|Battery/],["Finance",/Crypto|Agentic/],["Mobility",/License Plate|RoboCar|Cab /],["Consumer and language tech",/Voice & Sensor|Library|Music|Transliteration|Natural Language/]];
+    const buckets=rules.map(r=>({n:r[0],p:[]}));
+    all.forEach(p=>{const b=buckets.find((_,i)=>rules[i][1].test(p.name)); if(b) b.p.push(p.name);});
+    buckets.sort((a,b)=>b.p.length-a.p.length);
+    const mx=Math.max(...buckets.map(b=>b.p.length));
+    dm.innerHTML=`<div class="dm"><h4>${all.length} projects by domain. Select a bar to see them.</h4>`+buckets.map((b,i)=>`<div class="dm-row" data-i="${i}"><span class="dm-name">${b.n}</span><span class="dm-track"><span class="dm-fill" data-w="${b.p.length/mx*100}"></span></span><span class="dm-n">${b.p.length}</span></div><div class="dm-list" id="dml${i}">${b.p.map(n=>`<button class="dm-chip" data-n="${n.replace(/"/g,"&quot;")}">${n.replace(" | "," \u00b7 ")}</button>`).join("")}</div>`).join("")+`</div>`;
+    dm.querySelectorAll(".dm-row").forEach(r=>r.addEventListener("click",()=>{const l=document.getElementById("dml"+r.dataset.i);const on=!l.classList.contains("on");dm.querySelectorAll(".dm-list").forEach(x=>x.classList.remove("on"));dm.querySelectorAll(".dm-row").forEach(x=>x.classList.remove("on"));if(on){l.classList.add("on");r.classList.add("on");}}));
+    dm.querySelectorAll(".dm-chip").forEach(c=>c.addEventListener("click",e=>{e.stopPropagation();jump(c.dataset.n);}));
+  }
+
+  /* ---- methods used (Skills) ---- */
+  const sb=document.getElementById("skillBars");
+  if(sb){
+    const terms=[["Forecasting",/forecast/i],["Deep learning",/CNN|LSTM|neural|deep learning|Seq2Seq|GNN/i],["Clustering and segmentation",/cluster|K-means/i],["Optimization and routing",/optimi|routing|max-flow|EOQ|Dijkstra/i],["NLP and language",/NLP|language|intent|sentiment|Seq2Seq|LLM/i],["Causal inference",/causal|Double ML|propensity|counterfactual/i],["Signal and vision",/spectrogram|FFT|OCR|camera|point cloud|MFCC/i],["Explainability",/explainab|Shapley|surrogate|attribution/i],["Graph methods",/graph|GNN/i],["Agentic AI and MCP",/agent|MCP/i]];
+    const rows=terms.map(t=>({n:t[0],c:all.filter(p=>t[1].test(corpus(p))).length})).sort((a,b)=>b.c-a.c);
+    const m=rows[0].c;
+    sb.innerHTML=`<div class="sb"><h4>Methods and how many projects used them</h4>`+rows.map(r=>`<div class="sb-row"><span class="sb-name">${r.n}</span><span class="sb-track"><span class="sb-fill" data-w="${r.c/m*100}"></span></span><span class="sb-n">${r.c}</span></div>`).join("")+`<div class="sb-cap">Counted from the ${all.length} project cards on this page.</div></div>`;
+  }
+
+  /* ---- animate fills + hero counters when seen ---- */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+"%";io.unobserve(e.target);}}),{threshold:.3});
+  document.querySelectorAll(".dm-fill,.sb-fill").forEach(el=>io.observe(el));
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    document.querySelectorAll(".stat .num").forEach(el=>{
+      const m=el.textContent.match(/^(\D*)(\d+)(.*)$/); if(!m) return;
+      const end=+m[2],t0=performance.now();el.textContent=m[1]+"0"+m[3];
+      const step=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=m[1]+Math.round(end*e)+m[3];if(k<1)requestAnimationFrame(step);};
+      requestAnimationFrame(step);
+    });
+  }
+})();
+
 /* ════════ RENDER: LEADERSHIP + THROUGH-LINE ════════ */
 (function(){
   const dots=(n,cls)=>'<div class="lv-dots '+(cls||'')+'">'+'<i></i>'.repeat(n)+'</div>';
@@ -966,8 +1072,10 @@ ERAS.forEach((era,i)=>{
       <div class="lv-tile"><div class="lv-num">+66%</div><div class="lv-lbl">delivery capacity grown</div><div class="lv-bar base"><b></b></div><div class="lv-bar"><b style="width:100%"></b></div></div>
       <div class="lv-tile"><div class="lv-num">700+</div><div class="lv-lbl">practitioners trained in GenAI, time series, and neural networks</div><div class="lv-bar"><b style="width:100%"></b></div></div>
       <div class="lv-tile"><div class="lv-num">25</div><div class="lv-lbl">people led at a single client, across 3 workstreams</div>${dots(25,"amber")}</div>
-      <div class="lv-tile"><div class="lv-num">20+</div><div class="lv-lbl">data scientists mentored to the next level</div>${dots(20)}</div>
-      <div class="lv-tile"><div class="lv-num">2</div><div class="lv-lbl">thin-skilled teams built into teams that now run his work without him</div>${dots(2,"amber")}</div>
+      <div class="lv-tile"><div class="lv-num">50+</div><div class="lv-lbl">data scientists mentored</div>${dots(50)}</div>
+      <div class="lv-tile"><div class="lv-num">100+</div><div class="lv-lbl">people led in total across roles</div>${dots(100,"amber")}</div>
+      <div class="lv-tile wide"><div class="lv-wide-in"><div><div class="lv-num">10+</div><div class="lv-lbl">thin-skilled teams grown into teams that carry the work and deliver steadily on their own</div></div>
+        <svg class="lv-orbit" width="150" height="110" viewBox="0 0 150 110" role="img" aria-label="Ten teams stay active while the central lead node fades back">${(function(){let g='';const cx=75,cy=55,r=44;for(let i=0;i<10;i++){const a=(i/10)*2*Math.PI-Math.PI/2,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);g+='<line class="lv-lk" x1="'+cx+'" y1="'+cy+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#14A8AD" stroke-width="1"/><circle class="lv-tm" style="animation-delay:'+(i*.18).toFixed(2)+'s" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="6" fill="#14A8AD"/>';}return g;})()}<circle class="lv-hub" cx="75" cy="55" r="11" fill="#E8A838"/></svg></div></div>
     </div>
     <div class="lt" id="lt"></div>`;
     const rows=[
@@ -977,7 +1085,7 @@ ERAS.forEach((era,i)=>{
       ["2019-2020","ZS Associates",["Upskilled junior analysts and ran a weekly AI and healthcare knowledge series","Built data science culture before it was standard"],"20+ upskilled"],
       ["2021-2022","Northeastern",["Teaching assistant from day one for databases, supervised ML, and statistics","Designed assessments, mid-terms, and finals"],""],
       ["2022","Danfoss",["Built and delivered the executive business case for a multi-site scale-up","Trained the team on the PARTH methodology"],""],
-      ["2023-Present","Deloitte",["Trained 700+ practitioners, hired 18 data scientists, grew delivery capacity 66%","Brought in $100M+ of new revenue over three years","Led 25 people at one client and turned two thin-skilled teams into teams that run without him"],"$100M+ brought in"]
+      ["2023-Present","Deloitte",["Led 100+ people in total, mentored 50+ data scientists, trained 700+ practitioners, hired 18 data scientists, grew delivery capacity 66%","Brought in $100M+ of new revenue over three years","Led 25 people at one client and turned 10+ thin-skilled teams into teams that deliver on their own"],"$100M+ brought in"]
     ];
     document.getElementById("lt").innerHTML=rows.map(r=>`<div class="lt-item"><div class="lt-head"><span class="lt-year">${r[0].replace("-","\u2013")}</span><span class="lt-org">${r[1]}</span>${r[3]?`<span class="lt-key">${r[3]}</span>`:""}</div><div class="lt-list">${r[2].join(". ")}.</div></div>`).join("");
   }
