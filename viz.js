@@ -3630,7 +3630,7 @@ function viz_pnlForecast(){
   const a=[2/4,1/4];
   s+=`<polygon class="${NS}_cell" points="${[P(a[0],a[1],1),P(a[0]+.25,a[1],1),P(a[0]+.25,a[1]+.25,1),P(a[0],a[1]+.25,1)].map(p=>p.join(',')).join(' ')}" fill="${A}" stroke="#fff" stroke-width="1"/>`;
   s+=txt(140,304,'Product category &#215; Channel &#215; Customer',{anchor:'middle',size:10,fill:'#D0D0D0'});
-  s+=txt(140,114,'One forecast per cell',{anchor:'middle',size:10,fill:A});
+  s+=txt(140,114,'One forecast per cell, rolled up',{anchor:'middle',size:10,fill:A});
 
   // ---- P2: model probing leaderboard ----
   s+=panel(276,66,248,250,'MODEL PROBING');
@@ -3676,7 +3676,7 @@ function viz_pnlForecast(){
   <style>@keyframes ${NS}_grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes ${NS}_arc{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}@keyframes ${NS}_draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}@keyframes ${NS}_pulse{0%,100%{opacity:.55}50%{opacity:1}}@keyframes ${NS}_fade{from{opacity:0}to{opacity:1}}
   @media (prefers-reduced-motion: no-preference){.${NS}_bar{transform-box:fill-box;transform-origin:left;animation:${NS}_grow 1s ease both}.${NS}_cell{animation:${NS}_pulse 1.8s ease-in-out infinite}.${NS}_cal{opacity:0;animation:${NS}_fade .4s ease forwards}.${NS}_draw{animation:${NS}_draw 1.4s ease both}}</style>
   <rect x="0" y="0" width="${W}" height="${H}" fill="#1A1A1A"/>
-  ${txt(20,30,'Business unit P&L forecast',{size:14,weight:600,fill:'#F0F0F0'})}
+  ${txt(20,30,'Business unit P&L forecast, aggregated bottom-up',{size:14,weight:600,fill:'#F0F0F0'})}
   ${s}
 </svg>`;
 }

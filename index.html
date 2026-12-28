@@ -73,7 +73,7 @@ section{padding:96px 0}
 /* ── LEADERSHIP VISUAL ── */
 .lv-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:56px}
 .lv-tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
-.lv-tile.wide{grid-column:span 2}
+.lv-tile.wide{grid-column:span 2}.lv-tile.wide.w3{grid-column:1 / -1}
 .lv-wide-in{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%}
 .lv-orbit{flex-shrink:0}
 @keyframes lvHub{0%,35%{opacity:1}60%,100%{opacity:.12}}
@@ -333,7 +333,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;font-si
           <line x1="44" y1="40" x2="57" y2="23" stroke="#E8A838" stroke-width="2.5" stroke-linecap="round"/>
           <polyline points="49.5,25.5 57,23 56.5,30.5" fill="none" stroke="#E8A838" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <div class="num">$100M+</div><div class="lbl">New Revenue Generated, 3 Years</div>
+        <div class="num">$100M+</div><div class="lbl">Firm Revenue Supported, 3 Years</div>
       </div>
     </div>
   </div>
@@ -428,7 +428,7 @@ const ARC = [
    full:"Co-op at Danfoss mid-degree. Turned raw CNC machine audio into a predictive maintenance signal, which protects $1.2M in weekly revenue per line. Replaced a linear forecasting model with an ensemble that cut error by 12%. Industrial ML with physical tolerances and a weekly revenue figure attached."},
   {year:"2023–Present", org:"Deloitte", title:"Leading From the Field",
    proved:"The best measure of a leader is what the team ships once you've left.",
-   full:"The player-coach years. Hired 18 data scientists, grew delivery capacity 66%, ran the cadence, quarterly OKRs, weekly pipeline reviews, MBRs, QBRs, and mentored 50+ data scientists over the years, and has led 100+ people in total. Stayed embedded with client teams, shipping alongside them: energy grid rerouting, battery demand forecasting, vaccine smart ordering piloted and rolled out full-scale, $2B patient-care impact across 8 indications, and a launch strategy behind $3B in COPD sales. 2026 was the widest year yet, with five client engagements, several at once. Led 25 people across three workstreams on a $6M supply chain AI program, took over a retail workstream mid-project and got the pilot adopted, built the explainability layer that opened a forecasting pilot for its global business now running at about 97% accuracy, and won $6.25M+ in new work through his own network and the demos he built. He has grown 10+ thin-skilled teams into teams that carry the work on their own. The pattern: build the team, embed with the client, ship into production, and leave capability that outlasts the engagement."}
+   full:"The player-coach years. Hired 18 data scientists, grew delivery capacity 66%, ran the cadence, quarterly OKRs, weekly pipeline reviews, MBRs, QBRs, and mentored 50+ data scientists over the years, and has led 100+ people in total. Stayed embedded with client teams, shipping alongside them: energy grid rerouting, battery demand forecasting, vaccine smart ordering piloted and rolled out full-scale, $2B patient-care impact across 8 indications, and a launch strategy behind $3B in COPD sales. 2026 was the widest year yet, with five client engagements, several at once. Led three workstreams on a $6M supply chain AI program, took over a retail workstream mid-project and got the pilot adopted, built the explainability layer that opened a forecasting pilot for its global business now running at about 97% accuracy, and won $6.25M+ in new work through his own network and the demos he built. He has grown 10+ thin-skilled teams into teams that carry the work on their own. The pattern: build the team, embed with the client, ship into production, and leave capability that outlasts the engagement."}
 ];
 
 /* Flow node: {t:title, s:[sub lines], b:[branch lines]}, last node rendered amber */
@@ -694,10 +694,10 @@ const ERAS = [
       {t:"Waterfall Attribution Chart", s:["Each bar = one driver's signed contribution to the forecast change","Color coded: positive drivers (teal) vs. negative drivers (amber)","Three comparison scenarios: YoY, cycle-on-cycle, week-on-week"]},
       {t:"Explainability Dashboard: Live in Financial Planning Tool", s:["Deployed to 200+ financial planning users · Three comparison scenarios · End users trained","Finance team trust score: +68% post-deployment (measured via survey)"]}
     ]},
-  { name:"Global Technology Manufacturer | Supply Chain Trade Compliance AI", year:"2026", badge:"25 led · $6M AI scope",
+  { name:"Global Technology Manufacturer | Supply Chain Trade Compliance AI", year:"2026", badge:"$6M AI scope",
     p1:"Misclassified items were driving tariff overpayment and compliance risk, and the functional lead seat was empty.",
     problem:"Item classification (BIS and CCL) and Restricted Party Screening ran on manual effort. Misclassification meant overpaid tariffs and compliance exposure, the client relationship had weakened, and nobody held the functional strategy role the work depended on.",
-    note:"<b>Role:</b> Data science lead for the whole Trade account across 3 workstreams and 25 people, all reporting to him. Also stepped into the functional and strategy lead role, learned every Trade process himself, and is now the SME other project teams ask for input.",
+    note:"<b>Role:</b> Data science lead for the whole Trade account across 3 workstreams. Also stepped into the functional and strategy lead role, learned every Trade process himself, and is now the SME other project teams ask for input.",
     impact:"Demo results won 4 new workstreams across 2 use cases · Client relationship rebuilt · Next year's team-wide program is $7M · Projected: $20M lower misclassification cost, 75% less workload, 90% classification accuracy.",
     flow:[
       {t:"Trade Problem Framed with the Client", s:["Item classification (ECCN and HTS codes) and Restricted Party Screening","Goal: fewer misclassifications, lower tariff overpayment, lower compliance risk"]},
@@ -705,17 +705,17 @@ const ERAS = [
       {t:"Classification Model", s:["Supervised and semi-supervised approaches compared, best one selected","Built to run in real time, not as a batch job"]},
       {t:"Restricted Party Screening", s:["Scours multiple sources and identifies missing information","ML risk profile built from parent company, subsidiaries, countries, and tariffs"]},
       {t:"Confidence Routing and Monitoring", s:["Confident results clear automatically, uncertain ones go to a reviewer","Continuous monitoring picks up rule and tariff changes"]},
-      {t:"Demo Delivery Rebuilds Trust", s:["Client saw working results and extended scope","4 new workstreams across 2 use cases, 25 people across 3 workstreams"]},
+      {t:"Demo Delivery Rebuilds Trust", s:["Client saw working results and extended scope","4 new workstreams across 2 use cases"]},
       {t:"Projected Program Outcome", s:["$20M lower misclassification cost, 75% less workload, 90% classification accuracy","Team-wide program for next year: $7M"]}
     ]},
   { name:"Global CPG Leader | P&L Forecasting POC", year:"2026", badge:"~97% accuracy",
-    p1:"A business unit P&L forecast at the level planners actually work at, with a client wary of sharing data.",
-    problem:"Forecast a global CPG business unit's P&L at product category, channel, and customer level. The client team was wary of sharing data and new to data science, and the Deloitte team was mostly novice Senior Consultants.",
+    p1:"A business unit P&L forecast built at the level planners work at and aggregated bottom-up, with a client wary of sharing data.",
+    problem:"Forecast a global CPG business unit's P&L at product category, channel, and customer level, with the forecasts shared with the client aggregated bottom-up. The client team was wary of sharing data and new to data science, and the Deloitte team was mostly novice Senior Consultants.",
     note:"<b>Role:</b> Lead advisor and main lead of the work. Runs weekly client meetings, plans, status reports, steering committees, and readouts. Owned the staffing plan, set the approach, and handed the team working scripts to adjust and tune.",
     impact:"~97% confirmed forecast accuracy (1 minus WMAPE) over a 12-month horizon · Projected to expand to the entire global account at $20M.",
     flow:[
       {t:"Opportunity Earned from Prior Work", s:["The explainability work for the US business led directly to this pilot"]},
-      {t:"Forecast Grain", s:["Product category x channel x customer","Bottom-up forecasting approach"]},
+      {t:"Forecast Grain", s:["Product category x channel x customer","Forecasts aggregated bottom-up to the business unit P&L"]},
       {t:"Model Probing", s:["Candidate models compared with several industry-standard selection approaches","Best-fitting models selected"]},
       {t:"Ensemble and Feature Selection", s:["Best models combined into an ensemble","Drivers chosen for signal, not volume"]},
       {t:"12-Month Forecast with Explainability", s:["Planners can see why a forecast moved"]},
@@ -1003,15 +1003,38 @@ ERAS.forEach((era,i)=>{
   const ac=document.getElementById("arcCurve");
   if(ac){
     const data=[["2024","~$300M",.3],["2025","~$3B",3],["2026","~$5B",5]];
-    const W=860,H=330,x0=70,base=270,top=60,bw=150,gap=110,mx=5;
-    let s="";
-    [0,1,2,3,4,5].forEach(v=>{const y=base-(v/mx)*(base-top);s+=`<line x1="${x0-10}" y1="${y}" x2="${W-30}" y2="${y}" stroke="#262626"/><text x="${x0-18}" y="${y+4}" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="#707070">${v?"$"+v+"B":"0"}</text>`;});
+    const W=940,H=440,cy=178,R=122,mx=5,xs=[130,435,780];
+    const rr=v=>R*Math.sqrt(v/mx);
+    let s=`<defs>
+      <radialGradient id="avT" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#46D6DB"/><stop offset=".55" stop-color="#14A8AD"/><stop offset="1" stop-color="#0B5F63"/></radialGradient>
+      <radialGradient id="avA" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFD98A"/><stop offset=".55" stop-color="#E8A838"/><stop offset="1" stop-color="#A9690F"/></radialGradient>
+      <filter id="avG" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter></defs>`;
     data.forEach((d,i)=>{
-      const h=Math.max(6,(d[2]/mx)*(base-top)),x=x0+60+i*(bw+gap),last=i===data.length-1;
-      s+=`<rect x="${x}" y="${base-h}" width="${bw}" height="${h}" rx="6" fill="${last?"#E8A838":"#14A8AD"}" opacity="${last?1:.85}"><animate attributeName="height" from="0" to="${h}" dur="1.1s" begin="${i*.25}s" fill="freeze"/><animate attributeName="y" from="${base}" to="${base-h}" dur="1.1s" begin="${i*.25}s" fill="freeze"/></rect>`;
-      s+=`<text x="${x+bw/2}" y="${base-h-12}" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="${last?"#E8A838":"#F0F0F0"}">${d[1]}</text><text x="${x+bw/2}" y="${base+22}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#B8B8B8">${d[0]}</text>`;
+      const r=rr(d[2]),x=xs[i],last=i===2,g=last?"url(#avA)":"url(#avT)",c=last?"#E8A838":"#14A8AD",dl=(i*.35).toFixed(2)+"s";
+      s+=`<g class="av-c" style="transition-delay:${dl}"><circle cx="${x}" cy="${cy}" r="${r+10}" fill="${c}" opacity=".38" filter="url(#avG)"/><circle cx="${x}" cy="${cy}" r="${r}" fill="${g}"/><ellipse cx="${x-r*.3}" cy="${cy-r*.42}" rx="${r*.38}" ry="${r*.2}" fill="#fff" opacity=".16" transform="rotate(-28 ${x-r*.3} ${cy-r*.42})"/></g>`;
+      [16,34].forEach((o,k)=>{s+=`<circle class="av-ring" style="animation-delay:${(i*.5+k*1.1).toFixed(2)}s" cx="${x}" cy="${cy}" r="${r+o}" fill="none" stroke="${c}" stroke-width="1.5"/>`;});
+      if(i>0){
+        const orr=r+30;
+        s+=`<path id="avo${i}" d="M ${x-orr} ${cy} a ${orr} ${orr} 0 1 1 ${2*orr} 0 a ${orr} ${orr} 0 1 1 ${-2*orr} 0" fill="none"/><circle r="${last?5:4}" fill="${last?"#FFE2A0":"#8FEAED"}"><animateMotion dur="${last?6:9}s" repeatCount="indefinite"><mpath href="#avo${i}"/></animateMotion></circle>`;
+      }
+      s+=`<g class="av-t" style="transition-delay:${(i*.35+.5).toFixed(2)}s"><text x="${x}" y="${H-68}" text-anchor="middle" font-family="Inter,sans-serif" font-size="${last?40:34}" font-weight="800" fill="${last?"#E8A838":"#F5F5F5"}">${d[1]}</text><text x="${x}" y="${H-36}" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" letter-spacing="3" fill="#8A8A8A">${d[0]}</text></g>`;
     });
-    ac.innerHTML=`<div class="curve-wrap"><h4>Client business value influenced, by year</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Client business value influenced: about 300 million dollars in 2024, 3 billion in 2025, 5 billion in 2026">${s}</svg><div class="curve-cap">Approximate, across all client projects.</div></div>`;
+    [[0,1,"~10\u00d7"],[1,2,"~1.7\u00d7"]].forEach((m,k)=>{
+      const x1=xs[m[0]]+rr(data[m[0]][2])+14,x2=xs[m[1]]-rr(data[m[1]][2])-14,mid=(x1+x2)/2;
+      if(x2-x1<34) return;
+      s+=`<g class="av-t" style="transition-delay:${(.9+k*.35).toFixed(2)}s"><line x1="${x1}" y1="${cy}" x2="${x2}" y2="${cy}" stroke="#E8A838" stroke-width="1.5" stroke-dasharray="3 5" opacity=".7"/><polyline points="${x2-7},${cy-5} ${x2},${cy} ${x2-7},${cy+5}" fill="none" stroke="#E8A838" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="${mid-30}" y="${cy-15}" width="60" height="30" rx="15" fill="#161616" stroke="#E8A838" stroke-width="1.2"/><text x="${mid}" y="${cy+5}" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#E8A838">${m[2]}</text></g>`;
+    });
+    ac.innerHTML=`<style>
+      .av-c{transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0;transition:transform 1.2s cubic-bezier(.2,.9,.25,1.12),opacity .7s ease}
+      .av-t{opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease}
+      .av-ring{transform-box:fill-box;transform-origin:center;opacity:0}
+      .on .av-c{transform:scale(1);opacity:1}
+      .on .av-t{opacity:1;transform:none}
+      .on .av-ring{animation:avp 3.6s ease-out infinite}
+      @keyframes avp{0%{opacity:.55;transform:scale(.9)}100%{opacity:0;transform:scale(1.12)}}
+      @media (prefers-reduced-motion:reduce){.av-c,.av-t{transition:none;opacity:1;transform:none}.av-ring{animation:none!important}}
+    </style><div class="curve-wrap"><h4>Client business value influenced, by year</h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Client business value influenced: about 300 million dollars in 2024, 3 billion in 2025, 5 billion in 2026">${s}</svg><div class="curve-cap">Circle area is proportional to value. Approximate, across all client projects.</div></div>`;
+    new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){ac.classList.add("on");o.disconnect();}}),{threshold:.3}).observe(ac);
   }
 
   /* ---- domain map (Work) ---- */
@@ -1057,17 +1080,16 @@ ERAS.forEach((era,i)=>{
     const R=44,C=2*Math.PI*R;
     lv.innerHTML=`<div class="lv-tiles">
       <div class="lv-tile big">
-        <svg class="lv-ring" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Three years of new revenue generated"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#262626" stroke-width="12"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="#E8A838" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*.88} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#F0F0F0">3</text><text x="60" y="76" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#909090">years</text></svg>
-        <div class="lv-big-r"><div class="lv-num">$100M+</div><div class="lv-lbl">in new revenue generated over the last three years, from AI go-to-market strategy, executive business cases, and AI/ML pursuits that became flagship engagements.</div>
+        <svg class="lv-ring" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Three years of firm revenue supported"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#262626" stroke-width="12"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="#E8A838" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*.88} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#F0F0F0">3</text><text x="60" y="76" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#909090">years</text></svg>
+        <div class="lv-big-r"><div class="lv-num">$100M+</div><div class="lv-lbl">of firm revenue supported over the last three years, through AI go-to-market strategy, executive business cases, and AI/ML pursuits that became flagship engagements.</div>
         <div class="lv-src"><span>GTM strategy</span><span>Executive business cases</span><span>Pursuits and demos</span><span>$6.25M+ won in 2026 through personal network, a sizing framework, and agentic demos</span></div></div>
       </div>
       <div class="lv-tile"><div class="lv-num">18</div><div class="lv-lbl">data scientists hired</div>${dots(18)}</div>
       <div class="lv-tile"><div class="lv-num">+66%</div><div class="lv-lbl">delivery capacity grown</div><div class="lv-bar base"><b></b></div><div class="lv-bar"><b style="width:100%"></b></div></div>
       <div class="lv-tile"><div class="lv-num">100+</div><div class="lv-lbl">practitioners trained in GenAI, time series, and neural networks</div><div class="lv-bar"><b style="width:100%"></b></div></div>
-      <div class="lv-tile"><div class="lv-num">25</div><div class="lv-lbl">people led at a single client, across 3 workstreams</div>${dots(25,"amber")}</div>
       <div class="lv-tile"><div class="lv-num">50+</div><div class="lv-lbl">data scientists mentored</div>${dots(50)}</div>
-      <div class="lv-tile"><div class="lv-num">100+</div><div class="lv-lbl">people led in total across roles</div>${dots(100,"amber")}</div>
-      <div class="lv-tile wide"><div class="lv-wide-in"><div><div class="lv-num">10+</div><div class="lv-lbl">thin-skilled teams grown into teams that carry the work and deliver steadily on their own</div></div>
+      <div class="lv-tile wide"><div class="lv-num">100+</div><div class="lv-lbl">people led in total across roles</div>${dots(100,"amber")}</div>
+      <div class="lv-tile wide w3"><div class="lv-wide-in"><div><div class="lv-num">10+</div><div class="lv-lbl">thin-skilled teams grown into teams that carry the work and deliver steadily on their own</div></div>
         <svg class="lv-orbit" width="150" height="110" viewBox="0 0 150 110" role="img" aria-label="Ten teams stay active while the central lead node fades back">${(function(){let g='';const cx=75,cy=55,r=44;for(let i=0;i<10;i++){const a=(i/10)*2*Math.PI-Math.PI/2,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);g+='<line class="lv-lk" x1="'+cx+'" y1="'+cy+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#14A8AD" stroke-width="1"/><circle class="lv-tm" style="animation-delay:'+(i*.18).toFixed(2)+'s" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="6" fill="#14A8AD"/>';}return g;})()}<circle class="lv-hub" cx="75" cy="55" r="11" fill="#E8A838"/></svg></div></div>
     </div>
     <div class="lt" id="lt"></div>`;
@@ -1078,7 +1100,7 @@ ERAS.forEach((era,i)=>{
       ["2019-2020","ZS Associates",["Upskilled junior analysts and ran a weekly AI and healthcare knowledge series","Built data science culture before it was standard"],"20+ upskilled"],
       ["2021-2022","Northeastern",["Teaching assistant from day one for databases, supervised ML, and statistics","Designed assessments, mid-terms, and finals"],""],
       ["2022","Danfoss",["Built and delivered the executive business case for a multi-site scale-up","Trained the team on the PARTH methodology"],""],
-      ["2023-Present","Deloitte",["Led 100+ people in total, mentored 50+ data scientists, trained 100+ practitioners, hired 18 data scientists, grew delivery capacity 66%","Generated $100M+ of new revenue over three years","Led 25 people at one client and turned 10+ thin-skilled teams into teams that deliver on their own"],"$100M+ revenue"]
+      ["2023-Present","Deloitte",["Led 100+ people in total, mentored 50+ data scientists, trained 100+ practitioners, hired 18 data scientists, grew delivery capacity 66%","Supported $100M+ of firm revenue over three years","Turned 10+ thin-skilled teams into teams that deliver on their own"],"$100M+ revenue"]
     ];
     document.getElementById("lt").innerHTML=rows.map(r=>`<div class="lt-item"><div class="lt-head"><span class="lt-year">${r[0].replace("-","\u2013")}</span><span class="lt-org">${r[1]}</span>${r[3]?`<span class="lt-key">${r[3]}</span>`:""}</div><div class="lt-list">${r[2].join(". ")}.</div></div>`).join("");
   }
@@ -1091,7 +1113,7 @@ ERAS.forEach((era,i)=>{
       ["2022","Predictive Maintenance","CNC failure prediction at Danfoss reduced unplanned downtime 25%. Less industrial waste, safer factory floors, and $1.2M of weekly revenue kept in productive output instead of scrap.","$1.2M weekly protected"],
       ["2023","Energy Grid","22% fewer circuit faults for a major US utility. Every fault prevented is a household that keeps its lights on, with $18M in annual improvement behind it.","$18M annual"],
       ["2024\u20132025","Patient Care and Vaccines","$2B in business impact from smarter HCP matching, and 34% fewer stockouts in vaccine supply chains. Better treatment, fewer gaps in access.","$2B impact"],
-      ["2026","Compliance AI and Forecasting at Scale","Led 25 people on a $6M supply chain compliance program, and built the agentic forecasting asset the firm now benchmarks against.","25 led \u00b7 $6M scope"]
+      ["2026","Compliance AI and Forecasting at Scale","Led a $6M supply chain compliance program, and built the agentic forecasting asset the firm now benchmarks against.","$6M scope"]
     ];
     tl.innerHTML=items.map(i=>`<div class="tl-item"><div class="tl-year">${i[0]}</div><div class="tl-name">${i[1]}</div><div class="tl-desc">${i[2]}</div><span class="tl-key">${i[3]}</span></div>`).join("");
   }
