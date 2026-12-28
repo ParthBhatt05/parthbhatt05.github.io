@@ -641,7 +641,7 @@ function viz_parth(){
 
   s += '<g class="viz_parth_in">';
   s += '<text x="'+PAD+'" y="25" font-family="Inter,sans-serif" font-size="13.5" font-weight="600" fill="'+C.text+'">Acoustic waveform anomaly &#8594; half-life prediction &#8594; service before failure</text>';
-  s += '<text x="'+PAD+'" y="42" font-family="Inter,sans-serif" font-size="11" fill="'+C.muted+'">CNC predictive maintenance &#8212; acoustic emission monitoring + tool-tip remaining-life model</text>';
+  s += '<text x="'+PAD+'" y="42" font-family="Inter,sans-serif" font-size="11" fill="'+C.muted+'">CNC predictive maintenance, acoustic emission monitoring + tool-tip remaining-life model</text>';
   s += '</g>';
 
   const hbY = 54, hbH = 30;
@@ -664,12 +664,12 @@ function viz_parth(){
   s += '<g class="viz_parth_in viz_parth_d2">';
   s += '<rect x="'+aX+'" y="'+aY+'" width="'+aW+'" height="'+aH+'" rx="6" fill="'+C.panel+'" stroke="'+C.faint+'" stroke-width="1"/>';
   s += '<rect x="'+(aX+12)+'" y="'+(aY+8)+'" width="3" height="11" rx="1" fill="'+C.teal+'"/>';
-  s += '<text x="'+(aX+21)+'" y="'+(aY+17)+'" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" fill="'+C.text+'">(a) Acoustic emission waveform &#8212; normal signature to degradation</text>';
+  s += '<text x="'+(aX+21)+'" y="'+(aY+17)+'" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" fill="'+C.text+'">(a) Acoustic emission waveform, normal signature to degradation</text>';
   s += '<line x1="'+r2(wL)+'" y1="'+r2(wMid)+'" x2="'+r2(wR)+'" y2="'+r2(wMid)+'" stroke="'+C.grid+'" stroke-width="1"/>';
   s += '<rect x="'+r2(wL)+'" y="'+r2(wTop)+'" width="'+r2(transX-wL)+'" height="'+r2(wBot-wTop)+'" fill="'+C.f12+'" opacity="0.5"/>';
   s += '<line x1="'+r2(transX)+'" y1="'+r2(wTop)+'" x2="'+r2(transX)+'" y2="'+r2(wBot)+'" stroke="'+C.faint+'" stroke-width="1" stroke-dasharray="3 3"/>';
   s += '<text x="'+r2(wL+2)+'" y="'+lblBandY+'" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="'+C.tealBright+'">Normal signature</text>';
-  s += '<text x="'+r2(wR-2)+'" y="'+lblBandY+'" text-anchor="end" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="'+C.amber+'">Anomaly &#8212; degradation</text>';
+  s += '<text x="'+r2(wR-2)+'" y="'+lblBandY+'" text-anchor="end" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="'+C.amber+'">Anomaly, degradation</text>';
   s += '<text x="'+r2(wL)+'" y="'+(wBot+15)+'" font-family="Inter,sans-serif" font-size="10" fill="'+C.tick+'">t0</text>';
   s += '<text x="'+r2(transX)+'" y="'+(wBot+15)+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="'+C.tick+'">degradation onset</text>';
   s += '<text x="'+r2(wR)+'" y="'+(wBot+15)+'" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="'+C.tick+'">now</text>';
@@ -750,13 +750,13 @@ function viz_parth(){
 
   s += '<g class="viz_parth_wav">';
   s += '<g class="viz_parth_seg viz_parth_in viz_parth_d2">';
-  s += '<title>Normal signature &#8212; stable low-amplitude acoustic emission from a healthy tool</title>';
+  s += '<title>Normal signature, stable low-amplitude acoustic emission from a healthy tool</title>';
   s += '<path d="'+dNorm+'" fill="none" stroke="'+C.teal+'" stroke-opacity="0" stroke-width="13" style="pointer-events:stroke"/>';
   s += '<path d="'+dNorm+'" fill="none" stroke="'+C.teal+'" stroke-width="3.4" opacity="0.28" stroke-linejoin="round" stroke-linecap="round"/>';
   s += '<path class="viz_parth_drawA" style="--vp-len:'+lenN+'" d="'+dNorm+'" fill="none" stroke="'+C.tealBright+'" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>';
   s += '</g>';
   s += '<g class="viz_parth_seg viz_parth_in viz_parth_d4">';
-  s += '<title>Anomaly &#8212; degradation: amplitude and harmonics grow as the tool tip wears</title>';
+  s += '<title>Anomaly, degradation: amplitude and harmonics grow as the tool tip wears</title>';
   s += '<path d="'+dDeg+'" fill="none" stroke="'+C.teal+'" stroke-opacity="0" stroke-width="13" style="pointer-events:stroke"/>';
   s += '<path d="'+dDeg+'" fill="none" stroke="'+C.amber+'" stroke-width="3.4" opacity="0.22" stroke-linejoin="round" stroke-linecap="round"/>';
   s += '<path class="viz_parth_drawB" style="--vp-len:'+lenD+'" d="'+dDeg+'" fill="none" stroke="'+C.amber+'" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>';
@@ -764,7 +764,7 @@ function viz_parth(){
   s += '<g class="viz_parth_seg viz_parth_pop viz_parth_p1">';
   for(const dp of redPaths){
     s += '<g class="viz_parth_spikeg">';
-    s += '<title>Severe acoustic anomaly spike &#8212; tool/bearing fault signature</title>';
+    s += '<title>Severe acoustic anomaly spike, tool/bearing fault signature</title>';
     s += '<path d="'+dp+'" fill="none" stroke="'+C.teal+'" stroke-opacity="0" stroke-width="11" style="pointer-events:stroke"/>';
     s += '<path class="viz_parth_spike" d="'+dp+'" fill="none" stroke="'+C.red+'" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>';
     s += '</g>';
@@ -773,7 +773,7 @@ function viz_parth(){
     if(sp.red){
       const idx = Math.round(sp.f*N);
       s += '<g class="viz_parth_dotg">';
-      s += '<title>Severe acoustic anomaly spike &#8212; tool/bearing fault signature</title>';
+      s += '<title>Severe acoustic anomaly spike, tool/bearing fault signature</title>';
       s += '<circle cx="'+r2(pts[idx][0])+'" cy="'+r2(pts[idx][1])+'" r="8" fill="'+C.teal+'" fill-opacity="0"/>';
       s += '<circle class="viz_parth_dotm" cx="'+r2(pts[idx][0])+'" cy="'+r2(pts[idx][1])+'" r="2.6" fill="'+C.red+'"/>';
       s += '</g>';
@@ -791,7 +791,7 @@ function viz_parth(){
   s += '<g class="viz_parth_in viz_parth_d3">';
   s += '<rect x="'+bX+'" y="'+bY+'" width="'+bW+'" height="'+bH+'" rx="6" fill="'+C.panel+'" stroke="'+C.faint+'" stroke-width="1"/>';
   s += '<rect x="'+(bX+12)+'" y="'+(bY+8)+'" width="3" height="11" rx="1" fill="'+C.teal+'"/>';
-  s += '<text x="'+(bX+21)+'" y="'+(bY+17)+'" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" fill="'+C.text+'">(b) Tool-tip half-life decay &#8212; remaining life vs machining cycles</text>';
+  s += '<text x="'+(bX+21)+'" y="'+(bY+17)+'" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" fill="'+C.text+'">(b) Tool-tip half-life decay, remaining life vs machining cycles</text>';
   [0,25,50,75,100].forEach(v=>{
     const y = sy(v);
     s += '<line x1="'+r2(pL)+'" y1="'+r2(y)+'" x2="'+r2(pR)+'" y2="'+r2(y)+'" stroke="'+(v===0?C.grid:C.faint)+'" stroke-width="1"/>';
@@ -812,7 +812,7 @@ function viz_parth(){
 
   const thr = 18, thrY = sy(thr);
   s += '<g class="viz_parth_thrg viz_parth_inf viz_parth_d6">';
-  s += '<title>Failure threshold &#8212; 18% remaining tool life</title>';
+  s += '<title>Failure threshold, 18% remaining tool life</title>';
   s += '<line x1="'+r2(pL)+'" y1="'+r2(thrY)+'" x2="'+r2(pR)+'" y2="'+r2(thrY)+'" stroke="'+C.teal+'" stroke-opacity="0" stroke-width="10" style="pointer-events:stroke"/>';
   s += '<line class="viz_parth_thr" x1="'+r2(pL)+'" y1="'+r2(thrY)+'" x2="'+r2(pR)+'" y2="'+r2(thrY)+'" stroke="'+C.red+'" stroke-width="1.6" stroke-dasharray="6 4"/>';
   s += '<text x="'+r2(pL)+'" y="'+r2(thrY-5)+'" font-family="Inter,sans-serif" font-size="10" fill="'+C.red+'">failure threshold (18%)</text>';
@@ -837,14 +837,14 @@ function viz_parth(){
   plen = Math.ceil(plen);
 
   s += '<g class="viz_parth_curveg">';
-  s += '<title>Half-life decay model &#8212; remaining tool life halves every '+halflife+' machining cycles</title>';
+  s += '<title>Half-life decay model, remaining tool life halves every '+halflife+' machining cycles</title>';
   s += '<path d="'+d+'" fill="none" stroke="'+C.teal+'" stroke-opacity="0" stroke-width="12" style="pointer-events:stroke"/>';
   s += '<path class="viz_parth_area viz_parth_inf viz_parth_d4" d="'+area+'" fill="'+C.f12+'"/>';
   s += '<path class="viz_parth_curve viz_parth_drawC" style="--vp-len:'+plen+'" d="'+d+'" fill="none" stroke="'+C.tealBright+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
   s += '</g>';
 
   s += '<g class="viz_parth_failg viz_parth_pop viz_parth_p2">';
-  s += '<title>Predicted failure &#8212; remaining life crosses the 18% threshold near cycle '+Math.round(crossCx)+'</title>';
+  s += '<title>Predicted failure, remaining life crosses the 18% threshold near cycle '+Math.round(crossCx)+'</title>';
   s += '<circle cx="'+r2(crossX)+'" cy="'+r2(crossY)+'" r="9" fill="'+C.teal+'" fill-opacity="0"/>';
   s += '<circle class="viz_parth_failDot" cx="'+r2(crossX)+'" cy="'+r2(crossY)+'" r="4.5" fill="'+C.panel+'" stroke="'+C.red+'" stroke-width="1.6"/>';
   s += '<text x="'+r2(crossX-8)+'" y="'+r2(crossY+15)+'" text-anchor="end" font-family="Inter,sans-serif" font-size="9.5" fill="'+C.red+'">predicted failure</text>';
@@ -861,7 +861,7 @@ function viz_parth(){
   s += '</g>';
   s += '<g class="viz_parth_pop viz_parth_p2">';
   s += '<g class="viz_parth_marker" id="viz_parth_mk">';
-  s += '<title>Replace by cycle '+Math.round(repCx)+' &#8212; '+Math.round(repV)+'% life left, 18 cycles before predicted failure</title>';
+  s += '<title>Replace by cycle '+Math.round(repCx)+', '+Math.round(repV)+'% life left, 18 cycles before predicted failure</title>';
   s += '<circle cx="'+r2(repX)+'" cy="'+r2(repY)+'" r="6" fill="'+C.amber+'"/>';
   s += '<circle cx="'+r2(repX)+'" cy="'+r2(repY)+'" r="10.5" fill="none" stroke="'+C.amber+'" stroke-width="1.2" opacity="0.6">';
   s += '<animate attributeName="r" values="10.5;17;10.5" keyTimes="0;0.45;1" dur="0.7s" begin="viz_parth_mk.click"/>';
@@ -2046,7 +2046,7 @@ function viz_nlToPython(){
     + '</g>');
 
   p.push('<g class="viz_nlToPython_en">'
-    + '<title>Input &#8212; plain English: "Read sales.csv, group by region, and plot monthly revenue."</title>'
+    + '<title>Input, plain English: "Read sales.csv, group by region, and plot monthly revenue."</title>'
     + '<rect class="viz_nlToPython_enbox" x="'+cardX+'" y="'+enY+'" width="'+cardW+'" height="'+enH+'" rx="8" fill="#1A1A1A" stroke="#262626"/>'
     + '<rect x="'+(cardX+1.5)+'" y="'+(enY+12)+'" width="2.5" height="'+(enH-24)+'" rx="1.25" fill="rgba(20,168,173,0.35)"/>'
     + '<text x="'+(cardX+16)+'" y="'+(enY+22)+'" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#909090" letter-spacing="0.5">ENGLISH</text>'
@@ -2056,7 +2056,7 @@ function viz_nlToPython(){
   const arrCx = cardX + Math.floor(cardW/2);
   const arrTop = enY + enH + 5;
   p.push('<g class="viz_nlToPython_arrowg">'
-    + '<title>Seq2Seq + Attention model &#8212; encodes the English sentence, decodes Python tokens</title>'
+    + '<title>Seq2Seq + Attention model, encodes the English sentence, decodes Python tokens</title>'
     + '<rect x="'+(arrCx-14)+'" y="'+(enY+enH)+'" width="28" height="'+(pyY-4-(enY+enH))+'" fill="none" pointer-events="all"/>'
     + '<line class="viz_nlToPython_flow" x1="'+arrCx+'" y1="'+arrTop+'" x2="'+arrCx+'" y2="'+(pyY-11)+'" stroke="#0D7377" stroke-width="2" stroke-dasharray="4 3"/>'
     + '<path d="M '+(arrCx-5)+' '+(pyY-12)+' L '+arrCx+' '+(pyY-6)+' L '+(arrCx+5)+' '+(pyY-12)+'" fill="none" stroke="#14A8AD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -2103,7 +2103,7 @@ function viz_nlToPython(){
 
   const sqX = cardX + 4, sqY = tagY - 13;
   p.push('<g id="viz_nlToPython_tag" class="viz_nlToPython_tagg">'
-    + '<title>Seq2Seq + Attention &#8212; neural code generation shipped 3+ years before GitHub Copilot</title>'
+    + '<title>Seq2Seq + Attention, neural code generation shipped 3+ years before GitHub Copilot</title>'
     + '<rect class="viz_nlToPython_halo" x="'+(sqX-3.5)+'" y="'+(sqY-3.5)+'" width="16" height="16" rx="4.5" fill="#E8A838" opacity="0.2"/>'
     + '<rect x="'+sqX+'" y="'+sqY+'" width="9" height="9" rx="4" fill="#E8A838" opacity="0" pointer-events="none">'
     +   '<animate attributeName="opacity" values="0.75;0" begin="viz_nlToPython_tag.click" dur="0.7s"/>'
@@ -2113,7 +2113,7 @@ function viz_nlToPython(){
     +   '<animate attributeName="height" values="9;25" begin="viz_nlToPython_tag.click" dur="0.7s"/>'
     + '</rect>'
     + '<rect x="'+sqX+'" y="'+sqY+'" width="9" height="9" rx="2" fill="#E8A838"/>'
-    + '<text x="'+(cardX+20)+'" y="'+(tagY-4)+'" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" fill="#E8A838">Seq2Seq + Attention &#8212; predates GitHub Copilot by 3+ years</text>'
+    + '<text x="'+(cardX+20)+'" y="'+(tagY-4)+'" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" fill="#E8A838">Seq2Seq + Attention, predates GitHub Copilot by 3+ years</text>'
     + '</g>');
 
   p.push('</svg>');
@@ -3033,7 +3033,7 @@ function viz_vaccine(){
   // demand envelope fill + surge gap band (tooltips on both)
   s += '<g class="viz_vaccine-area">';
   s += '<path d="'+inArea+'" fill="rgba(13,115,119,0.12)"><title>In-season demand envelope (peak 920 doses in Dec)</title></path>';
-  s += '<polygon points="'+gapPts+'" fill="rgba(13,115,119,0.2)"><title>Oct&#8211;Jan surge &#183; in-season demand exceeds the pre-season plan &#8212; triggers ad-hoc orders</title></polygon>';
+  s += '<polygon points="'+gapPts+'" fill="rgba(13,115,119,0.2)"><title>Oct&#8211;Jan surge &#183; in-season demand exceeds the pre-season plan, triggers ad-hoc orders</title></polygon>';
   s += '</g>';
 
   // series layer: hovering any one series/marker set dims the siblings
@@ -3063,7 +3063,7 @@ function viz_vaccine(){
   for(const o of routine){
     const cx = sx(o.i), cy = sy(o.u);
     s += '<g class="viz_vaccine-mkw" style="animation-delay:'+PX(0.78 + o.i*0.06)+'s">';
-    s += '<rect class="viz_vaccine-mk" x="'+PX(cx-4)+'" y="'+PX(cy-4)+'" width="8" height="8" rx="1" fill="#0D7377" stroke="#F0F0F0" stroke-width="1" opacity="0.95"><title>Routine order &#183; '+months[o.i]+' &#8212; scheduled replenishment from the pre-season plan (restocks to '+o.u+' doses)</title></rect>';
+    s += '<rect class="viz_vaccine-mk" x="'+PX(cx-4)+'" y="'+PX(cy-4)+'" width="8" height="8" rx="1" fill="#0D7377" stroke="#F0F0F0" stroke-width="1" opacity="0.95"><title>Routine order &#183; '+months[o.i]+', scheduled replenishment from the pre-season plan (restocks to '+o.u+' doses)</title></rect>';
     s += '</g>';
   }
   // ad-hoc order markers (amber dots, reactive) with leaders up to in-season demand + gentle sonar ring
@@ -3072,7 +3072,7 @@ function viz_vaccine(){
     s += '<line class="viz_vaccine-ldr" x1="'+PX(cx)+'" y1="'+PX(cy)+'" x2="'+PX(cx)+'" y2="'+PX(sy(inseason[o.i]))+'" stroke="#E8A838" stroke-width="1" stroke-dasharray="2 3" opacity="0.5"/>';
     s += '<g class="viz_vaccine-mkw" style="animation-delay:'+PX(0.78 + o.i*0.06)+'s">';
     s += '<circle class="viz_vaccine-ring" cx="'+PX(cx)+'" cy="'+PX(cy)+'" r="4.8" fill="none" stroke="#E8A838" stroke-width="1.2" opacity="0"'+(k===1?' style="animation-delay:2.9s"':'')+'/>';
-    s += '<circle class="viz_vaccine-mk" cx="'+PX(cx)+'" cy="'+PX(cy)+'" r="4.8" fill="#E8A838" stroke="#101010" stroke-width="1.4"><title>Ad-hoc order &#183; '+months[o.i]+' &#8212; reactive top-up: in-season demand ('+inseason[o.i]+' doses) exceeded the pre-season plan (restocks to '+o.u+' doses)</title></circle>';
+    s += '<circle class="viz_vaccine-mk" cx="'+PX(cx)+'" cy="'+PX(cy)+'" r="4.8" fill="#E8A838" stroke="#101010" stroke-width="1.4"><title>Ad-hoc order &#183; '+months[o.i]+', reactive top-up: in-season demand ('+inseason[o.i]+' doses) exceeded the pre-season plan (restocks to '+o.u+' doses)</title></circle>';
     s += '</g>';
   });
   s += '</g>';
@@ -3647,13 +3647,13 @@ function viz_homeAuto(){
   const badgeY=stripY+stripH+12, badgeH=26;
   // ACCEPT (left, teal, check draws in)
   const accW=132, accX=leftX+(stripW-accW)/2;
-  svg+=`<g class="${NS}-badge ${NS}-pp" style="animation-delay:.8s"><title>Owner voice matched &#8212; command accepted</title>`;
+  svg+=`<g class="${NS}-badge ${NS}-pp" style="animation-delay:.8s"><title>Owner voice matched, command accepted</title>`;
   svg+=`<rect x="${accX}" y="${badgeY}" width="${accW}" height="${badgeH}" rx="13" fill="rgba(13,115,119,0.35)" stroke="#14A8AD" stroke-width="1.4"/>`;
   svg+=`<path class="${NS}-mk" style="animation-delay:.98s" pathLength="1" d="M${accX+22},${badgeY+13} l4,5 l8,-10" fill="none" stroke="#14A8AD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
   svg+=`<text x="${accX+44}" y="${badgeY+17}" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#F0F0F0">ACCEPT</text></g>`;
   // REJECT (right, red, x draws in)
   const rejW=132, rejX=rightX+(stripW-rejW)/2;
-  svg+=`<g class="${NS}-badge ${NS}-pp" style="animation-delay:.9s"><title>Unknown voice &#8212; command rejected &#183; false-acceptance &lt; 0.1%</title>`;
+  svg+=`<g class="${NS}-badge ${NS}-pp" style="animation-delay:.9s"><title>Unknown voice, command rejected &#183; false-acceptance &lt; 0.1%</title>`;
   svg+=`<rect x="${rejX}" y="${badgeY}" width="${rejW}" height="${badgeH}" rx="13" fill="#1A1A1A" stroke="#C75450" stroke-width="1.4"/>`;
   svg+=`<path class="${NS}-mk" style="animation-delay:1.08s" pathLength="1" d="M${rejX+22},${badgeY+9} l10,8 M${rejX+32},${badgeY+9} l-10,8" fill="none" stroke="#C75450" stroke-width="2" stroke-linecap="round"/>`;
   svg+=`<text x="${rejX+46}" y="${badgeY+17}" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#C75450">REJECT</text></g>`;
@@ -3758,7 +3758,7 @@ function viz_homeAuto(){
   svg+=`</g>`;
 
   // ---------- footnote ----------
-  svg+=`<text class="${NS}-fi" style="animation-delay:1.1s" x="24" y="${H-12}" font-family="Inter,sans-serif" font-size="10.5" fill="#909090">Schedule rules learned automatically from routine &#8212; no manual programming &#183; Raspberry Pi</text>`;
+  svg+=`<text class="${NS}-fi" style="animation-delay:1.1s" x="24" y="${H-12}" font-family="Inter,sans-serif" font-size="10.5" fill="#909090">Schedule rules learned automatically from routine, no manual programming &#183; Raspberry Pi</text>`;
 
   svg+=`</svg>`;
   return svg;
@@ -4126,7 +4126,7 @@ function viz_itemPlan(){
       const word = pri ? 'priority &#183; expanded assortment' : depthWord(v)+' assortment &#183; depth '+v+' of 4';
       delay += 0.025;
       s += `<g class="viz_itemPlan_rise" style="animation-delay:${delay.toFixed(3)}s"><g class="viz_itemPlan_cellg">`
-        + `<title>${rows[r]} &#215; ${cols[c]} &#8212; ${word}</title>`
+        + `<title>${rows[r]} &#215; ${cols[c]}, ${word}</title>`
         + `<rect class="${pri?'viz_itemPlan_crp':'viz_itemPlan_cr'}" x="${r1(cx)}" y="${r1(ry)}" width="${r1(cellW)}" height="${cellH}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${pri?1.3:0.75}">`
         + (pri ? `<animate attributeName="opacity" begin="click" dur="0.45s" values="1;.55;1"/>` : ``)
         + `</rect>`;
@@ -4293,7 +4293,7 @@ function viz_skillsMap(){
   // ---- hubs (teal-bright dot + single amber accent ring) + category label ----
   for(const r of regions){
     const [hx,hy]=r.hub;
-    svg+=`<g><title>${esc(r.name)} &#8212; ${r.pills.length} skills</title>`;
+    svg+=`<g><title>${esc(r.name)}, ${r.pills.length} skills</title>`;
     svg+=`<circle class="${NS}-ring" cx="${hx}" cy="${hy}" r="9.5" fill="none" stroke="#E8A838" stroke-width="1.4"/>`;
     svg+=`<circle cx="${hx}" cy="${hy}" r="5" fill="#14A8AD"/>`;
     svg+=`<circle cx="${hx}" cy="${hy}" r="2" fill="#101010"/>`;

@@ -298,7 +298,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;font-si
           <tr><td>2019–2020</td><td>ZS Associates</td><td>Upskilled 20+ junior analysts; weekly AI &amp; Healthcare knowledge series; built DS culture before it was standard</td></tr>
           <tr><td>2021–2022</td><td>Northeastern</td><td>TA from Day 1 for DBMS, Supervised ML, Statistics, designed assessments, mid-terms, finals; classroom instruction</td></tr>
           <tr><td>2022</td><td>Danfoss</td><td>Structured and delivered executive business case for multi-site scale-up; trained team on PARTH methodology</td></tr>
-          <tr><td>2023–Present</td><td>Deloitte</td><td>Trained 700+ practitioners (GenAI, time series, neural networks); formally mentored 20+ DS to next level; hired 18 DS roles; grew delivery capacity 66%; led 25 people at a single client; took two thin-skilled teams (supply chain AI, European forecasting) to the point where they run his work without him; coaches a Consultant and an Analyst toward early promotion; three awards in 2026</td></tr>
+          <tr><td>2023–Present</td><td>Deloitte</td><td>Trained 700+ practitioners (GenAI, time series, neural networks); formally mentored 20+ DS to next level; hired 18 DS roles; grew delivery capacity 66%; led 25 people at a single client; took two thin-skilled teams (supply chain AI, global CPG forecasting) to the point where they run his work without him; coaches a Consultant and an Analyst toward early promotion; three awards in 2026</td></tr>
         </tbody>
       </table>
     </div>
@@ -370,7 +370,7 @@ const ARC = [
    full:"Co-op at Danfoss mid-degree. Turned raw CNC machine audio into a predictive maintenance signal, which protects $1.2M in weekly revenue per line. Replaced a linear forecasting model with an ensemble that cut error by 12%. Industrial ML with physical tolerances and a weekly revenue figure attached."},
   {year:"2023–Present", org:"Deloitte", title:"Leading From the Field",
    proved:"The best measure of a leader is what the team ships once you've left.",
-   full:"The player-coach years. Hired 18 data scientists, grew delivery capacity 66%, ran the cadence, quarterly OKRs, weekly pipeline reviews, MBRs, QBRs, and formally mentored 20+ practitioners to the next level. Stayed embedded with client teams, shipping alongside them: energy grid rerouting, battery demand forecasting, vaccine smart ordering piloted and rolled out full-scale, $2B patient-care impact across 8 indications, and a launch strategy behind $3B in COPD sales. 2026 was the widest year yet, with five client engagements, several at once. Led 25 people across three workstreams on a $6M supply chain AI program, took over a retail workstream mid-project and got the pilot adopted, built the explainability layer that opened a European forecasting pilot now running at about 95% accuracy, and won $6.25M+ in new work through his own network and the demos he built. Teams he joined with thin skills now run his work without him. The pattern: build the team, embed with the client, ship into production, and leave capability that outlasts the engagement."}
+   full:"The player-coach years. Hired 18 data scientists, grew delivery capacity 66%, ran the cadence, quarterly OKRs, weekly pipeline reviews, MBRs, QBRs, and formally mentored 20+ practitioners to the next level. Stayed embedded with client teams, shipping alongside them: energy grid rerouting, battery demand forecasting, vaccine smart ordering piloted and rolled out full-scale, $2B patient-care impact across 8 indications, and a launch strategy behind $3B in COPD sales. 2026 was the widest year yet, with five client engagements, several at once. Led 25 people across three workstreams on a $6M supply chain AI program, took over a retail workstream mid-project and got the pilot adopted, built the explainability layer that opened a forecasting pilot for its global business now running at about 95% accuracy, and won $6.25M+ in new work through his own network and the demos he built. Teams he joined with thin skills now run his work without him. The pattern: build the team, embed with the client, ship into production, and leave capability that outlasts the engagement."}
 ];
 
 /* Flow node: {t:title, s:[sub lines], b:[branch lines]}, last node rendered amber */
@@ -627,7 +627,7 @@ const ERAS = [
     p1:"Forecasts changed week-over-week with no explanation.",
     problem:"Forecasts changed week-over-week with no explanation. Business teams couldn't trust, interrogate, or act on them.",
     note:"<b>Role:</b> Architect of the algorithm, strategy lead, and functional lead on a $350K engagement. Designed the pipeline, set the story, ran the client conversations, and coached a team of 2.",
-    impact:"Finance team trust score +68% post-deployment · Deployed to 200+ financial planning users · Three comparison scenarios (YoY, cycle-on-cycle, WoW) in live financial planning tool · The client still cites it, and it opened the door to a European forecasting pilot.",
+    impact:"Finance team trust score +68% post-deployment · Deployed to 200+ financial planning users · Three comparison scenarios (YoY, cycle-on-cycle, WoW) in live financial planning tool · The client still cites it, and it opened the door to a forecasting pilot for its global business.",
     flow:[
       {t:"Black-Box Forecast Input", s:["Production ensemble forecast output: complex, non-interpretable","Week-over-week delta identified as primary business pain point"]},
       {t:"Surrogate Interpretable Model", s:["Custom interpretability layer trained locally around each forecast point","Fidelity constraint: surrogate R² > 0.92 vs. black box in local neighborhood","Captures the same decision logic as the complex model, expressed in human-readable driver terms"]},
@@ -649,7 +649,7 @@ const ERAS = [
       {t:"Demo Delivery Rebuilds Trust", s:["Client saw working results and extended scope","4 new workstreams across 2 use cases"]},
       {t:"Projected Program Outcome", s:["$20M lower misclassification cost · 75% less workload · 90% classification accuracy","Team-wide program for next year: $7M"]}
     ]},
-  { name:"Global CPG Leader (Europe) | P&L Forecasting POC", year:"2026", badge:"~95% accuracy",
+  { name:"Global CPG Leader | P&L Forecasting POC", year:"2026", badge:"~95% accuracy",
     p1:"A pilot to forecast an entire P&L, with a skeptical client team and a team new to data science.",
     problem:"Forecast a global CPG company's entire P&L as a proof of concept. The client team was wary of sharing data and not versed in data science, and the Deloitte team was mostly novice Senior Consultants.",
     note:"<b>Role:</b> Lead advisor and main lead of the work. Runs weekly client meetings, plans, status reports, steering committees, and readouts. Owned the staffing plan, set the approach, and handed the team working scripts to adjust and tune.",
@@ -662,10 +662,10 @@ const ERAS = [
       {t:"Team Built While Delivering", s:["Scripts and exemplars handed over","Covered gaps while coaching novice Senior Consultants into strong ones"]},
       {t:"POC Result", s:["About 95% accuracy (1 minus WMAPE) · Projected $20M across the global account"]}
     ]},
-  { name:"Deloitte Asset | Agentic Forecasting on Precision View", year:"2026", badge:"$400K+ in demo wins",
+  { name:"Firm Asset | Agentic Forecasting Pipeline", year:"2026", badge:"$400K+ in demo wins",
     p1:"Every new forecasting engagement meant rebuilding the pipeline from scratch.",
     problem:"Financial forecasting pursuits each needed a custom pipeline. The firm needed one standardized, reusable system that could take in new data and produce forecasts without a rebuild.",
-    note:"<b>Role:</b> Led a team of 6 inside the Emergent AI Community and was a major contributor. Ideated and built agentic, MCP-based forecasting on top of Precision View, the firm's financial forecasting asset.",
+    note:"<b>Role:</b> Led a team of 6 inside the Emergent AI Community and was a major contributor. Ideated and built agentic, MCP-based forecasting as a reusable financial forecasting asset.",
     impact:"Sold two demo pursuits ($200K+ each, $400K+ combined) · Now the benchmark for future AI finance work · Leads the forecasting side of the merge into the firm's AI Advantage assets.",
     flow:[
       {t:"New Client Data In", s:["Standardized plug-and-predict entry point"]},
@@ -673,19 +673,6 @@ const ERAS = [
       {t:"Forecast Generated", s:["Same pipeline every time, no rebuild per client"]},
       {t:"Output to Any Dashboard", s:["Integrated with Anaplan for the demos","Plugs into any UI dashboard"]},
       {t:"Demos Win Work, Asset Scales", s:["Two demo wins · $400K+ combined","Benchmark for future AI finance work, merging into AI Advantage assets"]}
-    ]},
-  { name:"Firm Pursuits | Sizing Framework, Agentic Demos, Turnaround", year:"2026", badge:"$6.25M+ won",
-    p1:"Sales pursuits needed AI that could be sized, demoed, and led by someone who understood both.",
-    problem:"Pursuit teams across the firm lacked AI depth: no way to size AI use case value, demos that had to be built fast, and a $6M+ pursuit that was failing.",
-    note:"<b>Role:</b> Sourced pursuits through his own network. Built the sizing approach for a supply chain renewal, led a team of 10+ on an agentic demo, built an AI reconciliation demo alone for a pursuit team with no AI background, and took over a struggling joint pursuit with a major cloud platform vendor that he now leads with a team of 12.",
-    impact:"$6.25M+ won across 5 pursuits: ~$4M renewal, $1.5M, ~$350K, and two at $200K+ · $6M+ pursuit in progress · Sizing framework is reused for AI estimates across the firm.",
-    flow:[
-      {t:"Pursuit Sourced Through His Own Network", s:["Marketplace work comes from reaching out to find who needs help"]},
-      {t:"Use Case Sizing Framework", s:["Estimates value from the inputs the work needs, such as LLM agents and data transformations","Backed a renewal of about $4M"]},
-      {t:"Agentic Demo Build", s:["Led a team of 10+ on a customer personalization demo","Won at $1.5M"]},
-      {t:"Reconciliation Demo for a Team New to AI", s:["Built alone, helped close about $350K of work"]},
-      {t:"Struggling Pursuit Taken Over", s:["Joint pursuit with a major cloud platform vendor, $6M+ combined","Leads a team of 12 building the demos"]},
-      {t:"Result", s:["$6.25M+ won · $6M+ in progress"]}
     ]}
 ]}
 ];
