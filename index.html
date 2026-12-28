@@ -70,22 +70,46 @@ section{padding:96px 0}
 .chev{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);color:var(--muted);animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
 
-/* ── SELECTED WORK ── */
-.sel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.sel-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:10px;padding:28px 28px 24px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,transform .2s;cursor:pointer;text-align:left;font-family:inherit;color:inherit}
-.sel-card:hover{border-color:var(--teal-bright);transform:translateY(-3px)}
-.sel-card.lead{grid-column:1 / -1}
-.sel-metric{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.sel-num{font-size:44px;font-weight:700;color:var(--amber);letter-spacing:-.02em;line-height:1}
-.sel-lbl{font-size:14px;color:var(--muted);font-weight:300}
-.sel-title{font-size:17px;font-weight:700;color:var(--text)}
-.sel-line{font-size:14.5px;color:#ccc;line-height:1.6}
-.sel-meta{display:flex;flex-wrap:wrap;gap:8px}
-.sel-chip{font-size:12px;border:1px solid var(--line);border-radius:14px;padding:3px 10px;color:#bbb}
-.sel-chip.role{border-color:rgba(20,168,173,.5);color:var(--teal-bright)}
-.sel-go{font-size:13px;font-weight:600;color:var(--teal-bright);margin-top:auto}
-.sel-note{font-size:13px;color:var(--muted);margin-top:24px}
-@media(max-width:760px){.sel-grid{grid-template-columns:1fr}.sel-num{font-size:36px}}
+/* ── LEADERSHIP VISUAL ── */
+.lv-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:56px}
+.lv-tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.lv-tile.big{grid-column:1 / -1;flex-direction:row;gap:32px;align-items:center;border-top:3px solid var(--amber)}
+.lv-num{font-size:38px;font-weight:700;color:var(--amber);letter-spacing:-.02em;line-height:1}
+.lv-tile.big .lv-num{font-size:64px}
+.lv-lbl{font-size:13px;color:var(--muted);line-height:1.5}
+.lv-dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+.lv-dots i{width:9px;height:9px;border-radius:50%;background:var(--teal-bright);opacity:.85;display:block}
+.lv-dots.amber i{background:var(--amber)}
+.lv-bar{height:10px;border-radius:5px;background:#262626;position:relative;overflow:hidden;margin-top:auto}
+.lv-bar b{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--teal-bright)}
+.lv-bar.base{margin-top:0;width:60%}.lv-bar.base b{background:#555;width:100%}
+.lv-src{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lv-src span{font-size:12px;border:1px solid rgba(232,168,56,.35);color:#e5c27a;border-radius:14px;padding:3px 10px}
+.lv-big-r{flex:1}
+.lv-ring{flex-shrink:0}
+.tl{position:relative;max-width:900px;margin:0 auto;padding:8px 0}
+.tl::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(var(--teal),var(--teal-bright),var(--amber));transform:translateX(-50%);opacity:.7}
+.tl-item{position:relative;width:50%;padding:0 40px 36px 0;text-align:right}
+.tl-item:nth-child(even){margin-left:50%;padding:0 0 36px 40px;text-align:left}
+.tl-item::after{content:'';position:absolute;top:8px;right:-7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--teal-bright);box-shadow:0 0 10px rgba(20,168,173,.6)}
+.tl-item:nth-child(even)::after{right:auto;left:-7px}
+.tl-item:last-child::after{border-color:var(--amber);box-shadow:0 0 10px rgba(232,168,56,.6)}
+.tl-year{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--teal-bright)}
+.tl-item:last-child .tl-year{color:var(--amber)}
+.tl-name{font-size:17px;font-weight:700;color:var(--text);margin:2px 0 6px}
+.tl-desc{font-size:14px;color:var(--muted);line-height:1.6}
+.tl-key{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;color:var(--amber);border:1px solid rgba(232,168,56,.35);border-radius:14px;padding:3px 11px}
+.lt{position:relative;max-width:860px;margin:0 auto;padding-left:34px}
+.lt::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--teal),var(--teal-bright),var(--amber));opacity:.7}
+.lt-item{position:relative;padding:0 0 26px}
+.lt-item::before{content:'';position:absolute;left:-34px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--teal-bright)}
+.lt-item:last-child::before{border-color:var(--amber);box-shadow:0 0 10px rgba(232,168,56,.6)}
+.lt-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+.lt-year{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--teal-bright);min-width:92px}
+.lt-org{font-size:16px;font-weight:700}
+.lt-key{font-size:12px;font-weight:600;color:var(--amber);border:1px solid rgba(232,168,56,.35);border-radius:14px;padding:2px 10px}
+.lt-list{margin-top:8px;font-size:14px;color:#bbb;line-height:1.6;padding-left:92px}
+@media(max-width:760px){.lv-tiles{grid-template-columns:1fr 1fr}.lv-tile.big{flex-direction:column;align-items:flex-start;gap:16px}.lv-tile.big .lv-num{font-size:48px}.tl::before{left:7px}.tl-item,.tl-item:nth-child(even){width:100%;margin-left:0;padding:0 0 30px 34px;text-align:left}.tl-item::after,.tl-item:nth-child(even)::after{left:0;right:auto}.lt-list{padding-left:0}}
 
 /* ── ARC ── */
 .arc-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 16px 0;scrollbar-width:thin;scrollbar-color:var(--teal) var(--surface);margin:0 -24px;width:calc(100% + 48px)}.arc-rail::after{content:"";flex-shrink:0;width:24px}
@@ -275,20 +299,11 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;font-si
           <line x1="44" y1="40" x2="57" y2="23" stroke="#E8A838" stroke-width="2.5" stroke-linecap="round"/>
           <polyline points="49.5,25.5 57,23 56.5,30.5" fill="none" stroke="#E8A838" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <div class="num">$50M+</div><div class="lbl">New Firm Revenue Secured</div>
+        <div class="num">$100M+</div><div class="lbl">Revenue Brought to Deloitte, 3 Years</div>
       </div>
     </div>
   </div>
   <div class="chev"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
-</section>
-
-<!-- ━━ SELECTED WORK ━━ -->
-<section id="selected">
-  <div class="wrap">
-    <div class="sec-label fade">Selected Work</div>
-    <div class="sel-grid fade" id="selGrid"></div>
-    <p class="sel-note fade">Open any card for the full project: problem, role, pipeline, and results. Every project from 2014 onward is under Work below.</p>
-  </div>
 </section>
 
 <!-- ━━ THE ARC ━━ -->
@@ -314,20 +329,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;font-si
   <div class="wrap">
     <div class="sec-label fade">Leadership</div>
     <p class="lead-tag fade">"The best way to grow a team is to ship with it."</p>
-    <div class="fade" style="overflow-x:auto">
-      <table class="lead">
-        <thead><tr><th>When</th><th>Organization</th><th>What Was Built in Others</th></tr></thead>
-        <tbody>
-          <tr><td>2014–2018</td><td>Nirma: Google Student Ambassadors Club / ISTE</td><td>Ran Advanced DS workshops; mentored juniors into leadership roles in ISTE; designed interview processes</td></tr>
-          <tr><td>2016–2018</td><td>Lutalica</td><td>As founding member, set direction and culture from zero, recruited and aligned a small cross-functional team around a shared mission; established operating rhythms and divided ownership across content, community, and outreach; made early product and positioning calls with no playbook to follow</td></tr>
-          <tr><td>2018–2019</td><td>Infosys</td><td>Trained analysts and junior engineers to automate repetitive workflows using Python, shifted manual, time-intensive tasks to scripted pipelines; introduced structured thinking around code reuse and process standardization; reduced team overhead on recurring deliverables so capacity could move toward higher-value work</td></tr>
-          <tr><td>2019–2020</td><td>ZS Associates</td><td>Upskilled 20+ junior analysts; weekly AI &amp; Healthcare knowledge series; built DS culture before it was standard</td></tr>
-          <tr><td>2021–2022</td><td>Northeastern</td><td>TA from Day 1 for DBMS, Supervised ML, Statistics, designed assessments, mid-terms, finals; classroom instruction</td></tr>
-          <tr><td>2022</td><td>Danfoss</td><td>Structured and delivered executive business case for multi-site scale-up; trained team on PARTH methodology</td></tr>
-          <tr><td>2023–Present</td><td>Deloitte</td><td>Trained 700+ practitioners (GenAI, time series, neural networks); formally mentored 20+ DS to next level; hired 18 DS roles; grew delivery capacity 66%; led 25 people at a single client; took two thin-skilled teams (supply chain AI, global CPG forecasting) to the point where they run his work without him; coaches a Consultant and an Analyst toward early promotion; three awards in 2026</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <div id="leadViz" class="fade"></div>
     <p class="lead-pattern fade"><b>The pattern:</b> He solves the problem in front of him, then teaches the team to solve the next one.</p>
   </div>
 </section>
@@ -336,14 +338,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;font-si
 <section id="thread">
   <div class="wrap">
     <div class="sec-label fade">The Through-Line</div>
-    <div class="thread-grid fade">
-      <div class="thread-card"><div class="thread-card-name">Lutalica</div><div class="thread-card-desc">Founding member of a mental health expression platform (poetry, prose, open mics) in Ahmedabad, promoting wellbeing through community expression before mental health was a mainstream conversation.</div></div>
-      <div class="thread-card"><div class="thread-card-name">Depression Detection</div><div class="thread-card-desc">Passive behavioral signals from Twitter → clinical severity triage → geo-matched therapist routing. Reaching people who wouldn't have self-reported.</div></div>
-      <div class="thread-card"><div class="thread-card-name">Patient Care & Vaccines</div><div class="thread-card-desc">$2B business impact from smarter HCP matching. 34% stockout reduction in vaccine supply chains. Better treatment, fewer gaps in access.</div></div>
-      <div class="thread-card"><div class="thread-card-name">Energy Grid</div><div class="thread-card-desc">22% reduction in circuit faults for a major US utility. Every fault prevented is a household that keeps its lights on, $18M annual improvement with real reliability behind it.</div></div>
-      <div class="thread-card"><div class="thread-card-name">Predictive Maintenance</div><div class="thread-card-desc">CNC failure prediction at Danfoss reduced unplanned downtime 25%. Less industrial waste, safer factory floors, $1.2M weekly revenue that stays in productive output rather than scrap.</div></div>
-      <div class="thread-card"><div class="thread-card-name">Transliteration</div><div class="thread-card-desc">Gujarati and Hindi speakers heard and understood in English, with meaning and tone kept intact. Language access is inclusion.</div></div>
-    </div>
+    <div class="tl fade" id="tl"></div>
     <p class="th-close fade">Every role since has pointed the same way.</p>
   </div>
 </section>
@@ -680,7 +675,7 @@ const ERAS = [
     p1:"A business unit P&L forecast at the level planners actually work at, with a client wary of sharing data.",
     problem:"Forecast a global CPG business unit's P&L at product category, channel, and customer level. The client team was wary of sharing data and new to data science, and the Deloitte team was mostly novice Senior Consultants.",
     note:"<b>Role:</b> Lead advisor and main lead of the work. Runs weekly client meetings, plans, status reports, steering committees, and readouts. Owned the staffing plan, set the approach, and handed the team working scripts to adjust and tune.",
-    impact:"~97% confirmed forecast accuracy (1 minus WMAPE) over a 12-month horizon · Projected to expand to the entire global account at $20M · Applause award from the project PMD.",
+    impact:"~97% confirmed forecast accuracy (1 minus WMAPE) over a 12-month horizon · Projected to expand to the entire global account at $20M.",
     flow:[
       {t:"Opportunity Earned from Prior Work", s:["The explainability work for the US business led directly to this pilot"]},
       {t:"Forecast Grain", s:["Product category x channel x customer","Bottom-up forecasting approach"]},
@@ -949,52 +944,56 @@ ERAS.forEach((era,i)=>{
       }
     });
     panel.appendChild(card);
-    (window.__cards=window.__cards||{})[p.name]={card:card,era:i};
   });
   panelsEl.appendChild(panel);
 });
 
 /* ════════ RENDER: SKILLS BOARD ════════ */
 (function(){
-/* ════════ RENDER: SELECTED WORK ════════ */
-const FLAGSHIP=[
- {name:"Global Technology Manufacturer | Supply Chain Trade Compliance AI", num:"$20M", lbl:"projected lower misclassification cost",
-  line:"Replaced manual tariff and restricted party work with AI that reads BOMs and documents, scours the web for the right codes, and routes only uncertain items to people. Demo results grew the program by 4 workstreams.",
-  role:"Data Science Lead + Functional Lead", chips:["25 people · 3 workstreams","$6M AI scope","90% projected accuracy","75% less workload"], tech:["Supervised + semi-supervised ML","ECCN / HTS classification","Risk scoring","Real-time routing"]},
- {name:"Global CPG Leader | P&L Forecasting POC", num:"~97%", lbl:"confirmed accuracy, 12-month horizon",
-  line:"Forecast a business unit's P&L at product category, channel, and customer level with an ensemble chosen by probing candidate models. Projected to expand to a $20M global account.",
-  role:"Lead Advisor", chips:["Team of 8","$20M account potential","Applause award"], tech:["Ensemble forecasting","Model selection","Feature selection","Explainability"]},
- {name:"Firm Asset | Agentic Forecasting Pipeline", num:"$400K+", lbl:"in demo wins, now the firm benchmark",
-  line:"Agents run the whole ML pipeline on any dataset, from data understanding to drift monitoring, and MCP delivers the output into Anaplan. One asset, two pursuits won.",
-  role:"Team Lead of 6", chips:["Any dataset, no rebuild","Merging into firm AI assets"], tech:["Agentic AI","MCP","Anaplan","Drift monitoring"]},
- {name:"Global Pharma Client | Patient Care Portfolio", num:"$2B", lbl:"business impact from GTM and launch strategy",
-  line:"Causal inference and patient pathway models across 12 use cases, so doctors get the right signal at the right moment.",
-  role:"Led the portfolio", chips:["12 use cases","8 therapy indications","+22% recommendation acceptance"], tech:["Causal inference","Double ML","Sequence models","Counterfactuals"]},
- {name:"Major US Energy Utility | Distribution Fault Prediction & Rerouting", num:"$18M", lbl:"annual profit improvement",
-  line:"Graph-based fault detection and automated rerouting that cut circuit faults by 22% across a Northeast pilot.",
-  role:"Managed a team of 12", chips:["22% fewer circuit faults","Pilot secured"], tech:["Graph neural networks","Graph traversal","Max-flow rerouting","SCADA"]}
-];
+/* ════════ RENDER: LEADERSHIP + THROUGH-LINE ════════ */
 (function(){
-  const grid=document.getElementById("selGrid"); if(!grid) return;
-  FLAGSHIP.forEach((f,i)=>{
-    const b=document.createElement("button"); b.type="button"; b.className="sel-card"+(i===0?" lead":"");
-    const title=f.name.replace(" | "," · ");
-    b.innerHTML=`<div class="sel-metric"><span class="sel-num">${f.num}</span><span class="sel-lbl">${f.lbl}</span></div>
-      <div class="sel-title">${title}</div>
-      <p class="sel-line">${f.line}</p>
-      <div class="sel-meta"><span class="sel-chip role">${f.role}</span>${f.chips.map(c=>`<span class="sel-chip">${c}</span>`).join("")}</div>
-      <div class="sel-meta">${f.tech.map(c=>`<span class="sel-chip">${c}</span>`).join("")}</div>
-      <span class="sel-go">View full project &rarr;</span>`;
-    b.addEventListener("click",()=>{
-      gtag('event','flagship_opened',{project:f.name});
-      const ref=(window.__cards||{})[f.name]; if(!ref) return;
-      tabsEl.children[ref.era].click();
-      const head=ref.card.querySelector(".proj-head");
-      if(!ref.card.classList.contains("open")) head.click();
-      setTimeout(()=>{const y=ref.card.getBoundingClientRect().top+scrollY-90; window.scrollTo({top:y,behavior:"smooth"});},120);
-    });
-    grid.appendChild(b);
-  });
+  const dots=(n,cls)=>'<div class="lv-dots '+(cls||'')+'">'+'<i></i>'.repeat(n)+'</div>';
+  const lv=document.getElementById("leadViz");
+  if(lv){
+    const R=44,C=2*Math.PI*R;
+    lv.innerHTML=`<div class="lv-tiles">
+      <div class="lv-tile big">
+        <svg class="lv-ring" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Three years of revenue brought to Deloitte"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#262626" stroke-width="12"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="#E8A838" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*.88} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="22" font-weight="700" fill="#F0F0F0">3</text><text x="60" y="76" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#909090">years</text></svg>
+        <div class="lv-big-r"><div class="lv-num">$100M+</div><div class="lv-lbl">in new revenue brought to Deloitte over the last three years, from AI go-to-market strategy, executive business cases, and AI/ML pursuits that became flagship engagements.</div>
+        <div class="lv-src"><span>GTM strategy</span><span>Executive business cases</span><span>Pursuits and demos</span><span>$6.25M+ won in 2026 through personal network, a sizing framework, and agentic demos</span></div></div>
+      </div>
+      <div class="lv-tile"><div class="lv-num">18</div><div class="lv-lbl">data scientists hired</div>${dots(18)}</div>
+      <div class="lv-tile"><div class="lv-num">+66%</div><div class="lv-lbl">delivery capacity grown</div><div class="lv-bar base"><b></b></div><div class="lv-bar"><b style="width:100%"></b></div></div>
+      <div class="lv-tile"><div class="lv-num">700+</div><div class="lv-lbl">practitioners trained in GenAI, time series, and neural networks</div><div class="lv-bar"><b style="width:100%"></b></div></div>
+      <div class="lv-tile"><div class="lv-num">25</div><div class="lv-lbl">people led at a single client, across 3 workstreams</div>${dots(25,"amber")}</div>
+      <div class="lv-tile"><div class="lv-num">20+</div><div class="lv-lbl">data scientists mentored to the next level</div>${dots(20)}</div>
+      <div class="lv-tile"><div class="lv-num">2</div><div class="lv-lbl">thin-skilled teams built into teams that now run his work without him</div>${dots(2,"amber")}</div>
+    </div>
+    <div class="lt" id="lt"></div>`;
+    const rows=[
+      ["2014-2018","Nirma, Google Student Ambassadors Club and ISTE",["Ran advanced data science workshops","Mentored juniors into ISTE leadership roles","Designed interview processes"],""],
+      ["2016-2018","Lutalica",["Set direction and culture from zero as a founding member","Recruited and aligned a small cross-functional team around one mission","Divided ownership across content, community, and outreach, and made early product calls with no playbook"],""],
+      ["2018-2019","Infosys",["Trained analysts and junior engineers to automate repetitive workflows in Python","Moved manual work into scripted pipelines and introduced code reuse and standard processes","Freed team capacity for higher-value work"],""],
+      ["2019-2020","ZS Associates",["Upskilled junior analysts and ran a weekly AI and healthcare knowledge series","Built data science culture before it was standard"],"20+ upskilled"],
+      ["2021-2022","Northeastern",["Teaching assistant from day one for databases, supervised ML, and statistics","Designed assessments, mid-terms, and finals"],""],
+      ["2022","Danfoss",["Built and delivered the executive business case for a multi-site scale-up","Trained the team on the PARTH methodology"],""],
+      ["2023-Present","Deloitte",["Trained 700+ practitioners, hired 18 data scientists, grew delivery capacity 66%","Brought in $100M+ of new revenue over three years","Led 25 people at one client and turned two thin-skilled teams into teams that run without him"],"$100M+ brought in"]
+    ];
+    document.getElementById("lt").innerHTML=rows.map(r=>`<div class="lt-item"><div class="lt-head"><span class="lt-year">${r[0].replace("-","\u2013")}</span><span class="lt-org">${r[1]}</span>${r[3]?`<span class="lt-key">${r[3]}</span>`:""}</div><div class="lt-list">${r[2].join(". ")}.</div></div>`).join("");
+  }
+  const tl=document.getElementById("tl");
+  if(tl){
+    const items=[
+      ["2016\u20132018","Lutalica","Founding member of a mental health expression platform (poetry, prose, open mics) in Ahmedabad, promoting wellbeing through community expression before mental health was a mainstream conversation.","Wellbeing"],
+      ["2017\u20132018","Transliteration","Gujarati and Hindi speakers heard and understood in English, with meaning and tone kept intact. Language access is inclusion.","Language access"],
+      ["2021","Depression Detection","Passive behavioral signals from Twitter, to clinical severity triage, to geo-matched therapist routing. Reaching people who would not have self-reported.","Early detection"],
+      ["2022","Predictive Maintenance","CNC failure prediction at Danfoss reduced unplanned downtime 25%. Less industrial waste, safer factory floors, and $1.2M of weekly revenue kept in productive output instead of scrap.","$1.2M weekly protected"],
+      ["2023","Energy Grid","22% fewer circuit faults for a major US utility. Every fault prevented is a household that keeps its lights on, with $18M in annual improvement behind it.","$18M annual"],
+      ["2024\u20132025","Patient Care and Vaccines","$2B in business impact from smarter HCP matching, and 34% fewer stockouts in vaccine supply chains. Better treatment, fewer gaps in access.","$2B impact"],
+      ["2026","Compliance AI and Forecasting at Scale","Led 25 people on a $6M supply chain compliance program, and built the agentic forecasting asset the firm now benchmarks against.","25 led \u00b7 $6M scope"]
+    ];
+    tl.innerHTML=items.map(i=>`<div class="tl-item"><div class="tl-year">${i[0]}</div><div class="tl-name">${i[1]}</div><div class="tl-desc">${i[2]}</div><span class="tl-key">${i[3]}</span></div>`).join("");
+  }
 })();
 
   const el=document.getElementById("skillsBoard");
