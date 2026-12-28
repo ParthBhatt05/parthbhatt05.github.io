@@ -202,7 +202,7 @@ function viz_musicMood(){
       const alpha = (baseAlpha[q] + t * spanAlpha[q]).toFixed(3);
       const x = gx + c * cell, y = gy + r * cell;
       const d = (0.1 + (r + c) * 0.016).toFixed(3);
-      cells += `<rect class="${NS}_cell" style="animation-delay:${d}s" x="${x + 1}" y="${y + 1}" width="${cell - 2}" height="${cell - 2}" rx="1.5" fill="rgba(${Q.r},${Q.g},${Q.b},${alpha})"><title>${Q.name} — valence ${val(c)}, energy ${en(r)}</title></rect>`;
+      cells += `<rect class="${NS}_cell" style="animation-delay:${d}s" x="${x + 1}" y="${y + 1}" width="${cell - 2}" height="${cell - 2}" rx="1.5" fill="rgba(${Q.r},${Q.g},${Q.b},${alpha})"><title>${Q.name}, valence ${val(c)}, energy ${en(r)}</title></rect>`;
     }
   }
 
@@ -213,7 +213,7 @@ function viz_musicMood(){
   let dots = "";
   songs.forEach((p, i) => {
     const d = (0.8 + i * 0.04).toFixed(2);
-    dots += `<circle class="${NS}_dot" style="animation-delay:${d}s" cx="${n(cx(p[0]))}" cy="${n(cy(p[1]))}" r="3.6" fill="#F0F0F0" stroke="#14A8AD" stroke-width="1.4"><title>Song in listening history — valence ${val(p[0])}, energy ${en(p[1])}</title></circle>`;
+    dots += `<circle class="${NS}_dot" style="animation-delay:${d}s" cx="${n(cx(p[0]))}" cy="${n(cy(p[1]))}" r="3.6" fill="#F0F0F0" stroke="#14A8AD" stroke-width="1.4"><title>Song in listening history, valence ${val(p[0])}, energy ${en(p[1])}</title></circle>`;
   });
 
   // ---- current mood cell (amber) + breathing halo + click-pulse ring ----
@@ -221,7 +221,7 @@ function viz_musicMood(){
   const cmx = gx + cmC * cell, cmy = gy + cmR * cell;
   const current =
     `<rect class="${NS}_halo" x="${cmx - 3}" y="${cmy - 3}" width="${cell + 6}" height="${cell + 6}" rx="3" fill="none" stroke="#E8A838" stroke-width="1" opacity="0.25"/>` +
-    `<rect id="${NS}_cur" class="${NS}_cur" x="${cmx + 0.5}" y="${cmy + 0.5}" width="${cell - 1}" height="${cell - 1}" rx="1.5" fill="rgba(232,168,56,0.20)" stroke="#E8A838" stroke-width="2"><title>Current mood cell — valence ${val(cmC)}, energy ${en(cmR)}</title></rect>` +
+    `<rect id="${NS}_cur" class="${NS}_cur" x="${cmx + 0.5}" y="${cmy + 0.5}" width="${cell - 1}" height="${cell - 1}" rx="1.5" fill="rgba(232,168,56,0.20)" stroke="#E8A838" stroke-width="2"><title>Current mood cell, valence ${val(cmC)}, energy ${en(cmR)}</title></rect>` +
     `<circle class="${NS}_ring" cx="${n(cx(cmC))}" cy="${n(cy(cmR))}" r="12" fill="none" stroke="#E8A838" stroke-width="1.5" opacity="0">` +
     `<animate attributeName="r" from="12" to="30" dur="0.6s" begin="${NS}_cur.click" fill="freeze"/>` +
     `<animate attributeName="opacity" from="0.7" to="0" dur="0.6s" begin="${NS}_cur.click" fill="freeze"/>` +
@@ -230,7 +230,7 @@ function viz_musicMood(){
   // ---- recommended next cell: single ADJACENT neighbour matched to history ----
   const rnC = 9, rnR = 8;
   const rnx = gx + rnC * cell, rny = gy + rnR * cell;
-  const recCell = `<rect class="${NS}_rec" x="${rnx + 1}" y="${rny + 1}" width="${cell - 2}" height="${cell - 2}" rx="1.5" fill="rgba(13,115,119,0.35)" stroke="#14A8AD" stroke-width="2"><title>Recommended next cell — adjacent neighbour matched to listening history (valence ${val(rnC)}, energy ${en(rnR)})</title></rect>`;
+  const recCell = `<rect class="${NS}_rec" x="${rnx + 1}" y="${rny + 1}" width="${cell - 2}" height="${cell - 2}" rx="1.5" fill="rgba(13,115,119,0.35)" stroke="#14A8AD" stroke-width="2"><title>Recommended next cell, adjacent neighbour matched to listening history (valence ${val(rnC)}, energy ${en(rnR)})</title></rect>`;
   const ax = cx(cmC), ay = cy(cmR), bx = cx(rnC), by = cy(rnR);
   const connector =
     `<g class="${NS}_gConn">` +
@@ -316,7 +316,7 @@ function viz_musicMood(){
   let tagY = rny - 26;
   if (tagY < gy) tagY = gy;
   const tag =
-    `<g class="${NS}_gTag"><title>matched to history — next track unlikely to skip</title>` +
+    `<g class="${NS}_gTag"><title>matched to history, next track unlikely to skip</title>` +
     `<rect class="${NS}_tagbox" x="${tagX}" y="${tagY}" width="${tagW}" height="${tagH}" rx="5" fill="#1A1A1A" stroke="#14A8AD" stroke-width="1"/>` +
     `<text class="${NS}_tagt" x="${tagX + 9}" y="${tagY + 16}">matched to history</text>` +
     `<text class="${NS}_tags" x="${tagX + 9}" y="${tagY + 30}">next track unlikely to skip</text>` +
@@ -524,7 +524,7 @@ function viz_depression(){
   });
   svg += `</g>`;
 
-  // POSTERIOR SCORE MARKER (headline, amber) — drops in last, click replays a pulse ring
+  // POSTERIOR SCORE MARKER (headline, amber), drops in last, click replays a pulse ring
   const lblY = trackY-30;
   svg += `<g class="viz_depression_pinG" id="viz_depression_pinclick">`;
   svg += `<title>Posterior PHQ-9 = 16 &#183; Mod. Severe &#8594; Targeted support</title>`;
@@ -897,7 +897,7 @@ function viz_energyGrid(){
     D2:   {x:648, y:300, label:'DER - Battery', sub:'BESS 1 MWh', type:'der'},
     L:    {x:300, y:368, label:'Load L (stranded)', sub:'restored via reroute', type:'leaf'}
   };
-  // Entrance stagger (seconds) per node — substation first, downstream last
+  // Entrance stagger (seconds) per node, substation first, downstream last
   const ND = {SUB:0.28, F1:0.40, F2:0.44, F3:0.48, T1:0.58, T2:0.66, T3:0.62, T4:0.66, D1:0.52, D2:0.72, L:0.82};
 
   // Edges: a=from, b=to, w=load weight (stroke width), kind for styling, dl=entrance delay
@@ -969,7 +969,7 @@ function viz_energyGrid(){
 
   // ---- headline metric (amber, soft glow, rises in) ----
   const hx = W - 20;
-  svg += `<g class="viz_energyGrid_hero"><title>Impact: 22% fewer circuit faults — $18M annual improvement</title>`;
+  svg += `<g class="viz_energyGrid_hero"><title>Impact: 22% fewer circuit faults, $18M annual improvement</title>`;
   svg += `<g aria-hidden="true" filter="url(#viz_energyGrid_blur)" opacity="0.35">`;
   svg += `<text x="${hx}" y="28" text-anchor="end" font-family="Inter,sans-serif" font-size="20" font-weight="700" fill="${C.amber}">22% fewer circuit faults</text>`;
   svg += `<text x="${hx}" y="48" text-anchor="end" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="${C.amber}">$18M annual improvement</text>`;
@@ -1026,7 +1026,7 @@ function viz_energyGrid(){
   // ---- nodes (pop in staggered; substation → feeders → transformers → DERs → load) ----
   function node(key){
     const n = N[key];
-    const tip = `${n.label} — ${n.sub}`;
+    const tip = `${n.label}, ${n.sub}`;
     let g = `<g class="viz_energyGrid_it viz_energyGrid_node"${n.fault?' id="viz_energyGrid_faultHit"':''}><title>${esc(tip)}</title>`;
     g += `<g class="viz_energyGrid_pop" style="animation-delay:${ND[key]}s">`;
     let shape='';
@@ -1150,9 +1150,9 @@ function viz_causalML(){
     const nY=yOf(c.naive), cY=yOf(c.causal);
     const nH=plotBot-nY, cH=plotBot-cY;
     const d1=(0.10+i*0.12).toFixed(2), d2=(0.18+i*0.12).toFixed(2), d3=(0.55+i*0.08).toFixed(2), d4=(0.45+i*0.06).toFixed(2);
-    bars+=`<g class="viz_causalML_ch"><title>${c.name} — naive ${c.naive} vs causal ${c.causal} (index)</title>`;
-    bars+=`<rect class="viz_causalML_bar viz_causalML_nv" style="animation-delay:${d1}s" x="${naiveX.toFixed(1)}" y="${nY.toFixed(1)}" width="${barW}" height="${nH.toFixed(1)}" rx="2" fill="rgba(13,115,119,0.2)" stroke="#0D7377" stroke-width="1"><title>${c.name} — Naive correlation: ${c.naive}</title></rect>`;
-    bars+=`<rect class="viz_causalML_bar viz_causalML_cs" style="animation-delay:${d2}s" x="${causalX.toFixed(1)}" y="${cY.toFixed(1)}" width="${barW}" height="${cH.toFixed(1)}" rx="2" fill="#14A8AD"><title>${c.name} — Causal effect: ${c.causal}</title></rect>`;
+    bars+=`<g class="viz_causalML_ch"><title>${c.name}, naive ${c.naive} vs causal ${c.causal} (index)</title>`;
+    bars+=`<rect class="viz_causalML_bar viz_causalML_nv" style="animation-delay:${d1}s" x="${naiveX.toFixed(1)}" y="${nY.toFixed(1)}" width="${barW}" height="${nH.toFixed(1)}" rx="2" fill="rgba(13,115,119,0.2)" stroke="#0D7377" stroke-width="1"><title>${c.name}, Naive correlation: ${c.naive}</title></rect>`;
+    bars+=`<rect class="viz_causalML_bar viz_causalML_cs" style="animation-delay:${d2}s" x="${causalX.toFixed(1)}" y="${cY.toFixed(1)}" width="${barW}" height="${cH.toFixed(1)}" rx="2" fill="#14A8AD"><title>${c.name}, Causal effect: ${c.causal}</title></rect>`;
     bars+=`<line class="viz_causalML_fd" style="animation-delay:${d3}s" x1="${causalX.toFixed(1)}" y1="${nY.toFixed(1)}" x2="${(causalX+barW).toFixed(1)}" y2="${nY.toFixed(1)}" stroke="#909090" stroke-width="1" stroke-dasharray="2 2" opacity="0.55"/>`;
     bars+=`<text class="viz_causalML_val" x="${(naiveX+barW/2).toFixed(1)}" y="${(nY-5).toFixed(1)}" font-family="Inter,sans-serif" font-size="9" fill="#909090" text-anchor="middle">${c.naive}</text>`;
     bars+=`<text class="viz_causalML_val" x="${(causalX+barW/2).toFixed(1)}" y="${(cY-5).toFixed(1)}" font-family="Inter,sans-serif" font-size="9" fill="#14A8AD" text-anchor="middle">${c.causal}</text>`;
@@ -1197,7 +1197,7 @@ function viz_causalML(){
   let cols="";
   for(let i=0;i<n;i++){
     const cx=xOf(i), x0=Math.max(rPlotL,cx-step/2), x1=Math.min(rPlotR,cx+step/2);
-    cols+=`<g class="viz_causalML_col"><title>T${i} — Observed: ${observed[i]} · Counterfactual: ${counter[i]}</title>`+
+    cols+=`<g class="viz_causalML_col"><title>T${i}, Observed: ${observed[i]} · Counterfactual: ${counter[i]}</title>`+
       `<rect x="${x0.toFixed(1)}" y="${rTop}" width="${(x1-x0).toFixed(1)}" height="${rBot-rTop}" fill="rgba(0,0,0,0)"/>`+
       `<line class="viz_causalML_guide" x1="${cx.toFixed(1)}" y1="${rTop}" x2="${cx.toFixed(1)}" y2="${rBot}" stroke="#707070" stroke-width="1"/>`+
       `<circle class="viz_causalML_mk" cx="${cx.toFixed(1)}" cy="${ryOf(observed[i]).toFixed(1)}" r="3" fill="#14A8AD"/>`+
@@ -1209,7 +1209,7 @@ function viz_causalML(){
   const cfDot=`<circle class="viz_causalML_dot" cx="${xOf(n-1).toFixed(1)}" cy="${ryOf(counter[n-1]).toFixed(1)}" r="3" fill="#1A1A1A" stroke="#909090" stroke-width="1.5"><title>Counterfactual, T9: 68</title></circle>`;
 
   const gMidY=(ryOf(observed[n-1])+ryOf(counter[n-1]))/2;
-  const gapLabel=`<g class="viz_causalML_rs" style="animation-delay:1.15s"><title>+7% causal lift at T9 — observed 92 vs counterfactual 68</title>`+
+  const gapLabel=`<g class="viz_causalML_rs" style="animation-delay:1.15s"><title>+7% causal lift at T9, observed 92 vs counterfactual 68</title>`+
     `<line x1="${(xOf(n-1)-5).toFixed(1)}" y1="${ryOf(observed[n-1]).toFixed(1)}" x2="${(xOf(n-1)-5).toFixed(1)}" y2="${ryOf(counter[n-1]).toFixed(1)}" stroke="#E8A838" stroke-width="2"/>`+
     `<text x="${(xOf(n-1)-12).toFixed(1)}" y="${(gMidY+4).toFixed(1)}" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#E8A838" text-anchor="end">+7% causal lift</text></g>`;
 
@@ -1354,7 +1354,7 @@ function viz_forecastExplain(){
 
   svg+='<g class="viz_forecastExplain_hd">';
   svg+='<text x="20" y="30" font-family="Inter,sans-serif" font-size="13.5" font-weight="600" fill="'+COL.text+'">Why the forecast moved: driver attribution</text>';
-  svg+='<text x="20" y="48" font-family="Inter,sans-serif" font-size="11" fill="'+COL.muted+'">Forecast-change waterfall — Last Year → Current decomposed by driver</text>';
+  svg+='<text x="20" y="48" font-family="Inter,sans-serif" font-size="11" fill="'+COL.muted+'">Forecast-change waterfall, Last Year → Current decomposed by driver</text>';
   svg+='<text x="20" y="65" font-family="Inter,sans-serif" font-size="11" fill="'+COL.muted+'">Surrogate model + elasticity + dynamic programming; deployed in Anaplan</text>';
   svg+='</g>';
 
@@ -1426,7 +1426,7 @@ function viz_forecastExplain(){
   }
   svg+='</g>';
 
-  // legend removed — it merged with the waterfall bars
+  // legend removed, it merged with the waterfall bars
 
   svg+='</svg>';
   return svg;
@@ -1494,7 +1494,7 @@ function viz_salesForecast(){
   const dActual = pathOf(actual);
   const dForecast = pathOf(forecast);
 
-  // markers on forecast line — staggered pop entrance
+  // markers on forecast line, staggered pop entrance
   let fdots = "";
   forecast.forEach((v, i) => {
     fdots += `<circle class="viz_salesForecast_fdot" style="animation-delay:${PX(1 + i * 0.03)}s" cx="${PX(sx(i))}" cy="${PX(sy(v))}" r="2.4" fill="#14A8AD"/>`;
@@ -1506,7 +1506,7 @@ function viz_salesForecast(){
   months.forEach((m, i) => {
     const cxp = PX(sx(i));
     hovers += `<g class="viz_salesForecast_hcol">`
-      + `<title>${monthFull[i]} — actual ${actual[i]} · ensemble forecast ${forecast[i]} (95% CI ±${ci[i]})</title>`
+      + `<title>${monthFull[i]}, actual ${actual[i]} · ensemble forecast ${forecast[i]} (95% CI ±${ci[i]})</title>`
       + `<rect x="${PX(sx(i) - colW / 2)}" y="${ly}" width="${PX(colW)}" height="${lh}" fill="transparent"/>`
       + `<line class="viz_salesForecast_hint" x1="${cxp}" y1="${ly}" x2="${cxp}" y2="${PX(lb)}" stroke="#707070" stroke-width="1" stroke-dasharray="3 3"/>`
       + `<circle class="viz_salesForecast_hint" cx="${cxp}" cy="${PX(sy(actual[i]))}" r="3.5" fill="#F0F0F0"/>`
@@ -1525,7 +1525,7 @@ function viz_salesForecast(){
 
   // Elastic Net error = 100% (relative). Ensemble = 88% (12% shorter).
   const fullH = rBaseY - barTop;   // pixels for 100%
-  const enH = PX(fullH * 0.84);          // elastic net (taller) — headroom left for callout
+  const enH = PX(fullH * 0.84);          // elastic net (taller), headroom left for callout
   const ensH = PX(fullH * 0.84 * 0.88);  // ensemble (12% shorter)
   const enTopY = PX(rBaseY - enH);
   const ensTopY = PX(rBaseY - ensH);
@@ -1578,7 +1578,7 @@ function viz_salesForecast(){
 <rect x="${PX(lx - 0.5)}" y="${ly}" width="${PX(lw + 1)}" height="${lh}" fill="#101010" stroke="#262626" stroke-width="1"/>
 <g class="viz_salesForecast_gfade">${grid}</g>
 
-<polygon class="viz_salesForecast_band" points="${bandPts}" fill="rgba(13,115,119,0.20)"><title>95% confidence band — half-width &#177;7 to &#177;14 index points</title></polygon>
+<polygon class="viz_salesForecast_band" points="${bandPts}" fill="rgba(13,115,119,0.20)"><title>95% confidence band, half-width &#177;7 to &#177;14 index points</title></polygon>
 
 <path d="${dActual}" fill="none" stroke="#F0F0F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="viz_salesForecast_line"><title>Actual sales (indexed volume)</title></path>
 <path d="${dForecast}" fill="none" stroke="#14A8AD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="viz_salesForecast_line viz_salesForecast_l2"><title>Bayesian-tuned ensemble forecast</title></path>
@@ -1612,11 +1612,11 @@ ${rBaseline}
 
 <g class="viz_salesForecast_bars">
 <rect class="viz_salesForecast_bar viz_salesForecast_barEN" x="${PX(b1x)}" y="${enTopY}" width="${barW}" height="${PX(enH)}" fill="rgba(13,115,119,0.35)" stroke="#0D7377" stroke-width="1">
-  <title>Elastic Net baseline — relative forecast error 100%</title>
+  <title>Elastic Net baseline, relative forecast error 100%</title>
   ${enAnim}
 </rect>
 <rect class="viz_salesForecast_bar" x="${PX(b2x)}" y="${ensTopY}" width="${barW}" height="${ensH}" fill="#14A8AD">
-  <title>Bayesian-tuned LGBM + LSTM + TS ensemble — 12% lower error</title>
+  <title>Bayesian-tuned LGBM + LSTM + TS ensemble, 12% lower error</title>
   ${ensAnim}
 </rect>
 </g>
@@ -1720,9 +1720,9 @@ function viz_roboCar(){
   s+='</g>';
 
   // avoidance racing line: dark outline + teal base draw in; bright dashed top flows along the path.
-  // Resting (no animation): solid bright line over teal base — identical story.
+  // Resting (no animation): solid bright line over teal base, identical story.
   s+='<g class="viz_roboCar_race">';
-  s+='<title>Avoidance racing line — planned in real time around 7 obstacles</title>';
+  s+='<title>Avoidance racing line, planned in real time around 7 obstacles</title>';
   s+='<path class="viz_roboCar_draw" d="'+RACE+'" fill="none" stroke="#101010" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>';
   s+='<path class="viz_roboCar_draw" d="'+RACE+'" fill="none" stroke="#0D7377" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>';
   s+='<path class="viz_roboCar_rtop" d="'+RACE+'" fill="none" stroke="#14A8AD" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
@@ -1771,7 +1771,7 @@ function viz_roboCar(){
   s+='<text x="'+(pad+264)+'" y="'+ly+'" font-family="Inter,sans-serif" font-size="10" fill="#909090">Avoidance line</text>';
   s+='</g>';
 
-  // gauge (right) — 90% grows in amber (single highlight) with a faint static glow ring
+  // gauge (right), 90% grows in amber (single highlight) with a faint static glow ring
   s+='<g class="viz_roboCar_gw">';
   s+='<title>Obstacle avoidance rate: 90%</title>';
   s+='<g class="viz_roboCar_fade" style="animation-delay:.15s"><circle cx="'+gx+'" cy="'+gy+'" r="'+gr+'" fill="none" stroke="#262626" stroke-width="'+gsw+'"/></g>';
@@ -1784,7 +1784,7 @@ function viz_roboCar(){
   s+='<g class="viz_roboCar_fade" style="animation-delay:.2s"><text x="'+gx+'" y="'+(gy-gr-14)+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#F0F0F0">Avoidance rate</text></g>';
   s+='</g>';
 
-  // stat note (right, below gauge) — rows slide in, hover highlights one row
+  // stat note (right, below gauge), rows slide in, hover highlights one row
   var sx=552,syb=316;
   s+='<g class="viz_roboCar_stats">';
   s+='<g class="viz_roboCar_fade" style="animation-delay:.8s"><line x1="'+sx+'" y1="'+(syb-14)+'" x2="'+(sx+184)+'" y2="'+(syb-14)+'" stroke="#262626" stroke-width="1"/></g>';
@@ -1795,7 +1795,7 @@ function viz_roboCar(){
     s+='<rect x="'+(sx-6)+'" y="'+(yy-11)+'" width="196" height="15" fill="transparent"/>';
     s+='<text x="'+sx+'" y="'+yy+'" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#14A8AD">'+stats[j][0]+'</text>';
     s+='<text x="'+(sx+74)+'" y="'+yy+'" font-family="Inter,sans-serif" font-size="10" fill="#909090">'+stats[j][1]+'</text>';
-    s+='<title>'+stats[j][0]+' — '+stats[j][1]+'</title>';
+    s+='<title>'+stats[j][0]+', '+stats[j][1]+'</title>';
     s+='</g></g>';
   }
   s+='</g>';
@@ -2349,7 +2349,7 @@ function viz_cabDemand(){
       const delay = (0.12 + 0.045*(r+c)).toFixed(3);
       cells += `<g class="${P}_cell" style="animation-delay:${delay}s">`
         + `<rect class="${P}_cr" x="${x+1.5}" y="${y+1.5}" width="${cell-3}" height="${cell-3}" rx="3" fill="${fill}" opacity="${isHot?1:0.95}">`
-        + `<title>Zone ${zoneId} — predicted demand ${pct}%</title></rect></g>`;
+        + `<title>Zone ${zoneId}, predicted demand ${pct}%</title></rect></g>`;
     }
   }
   const cellGrid = `<g class="${P}_grid">${cells}</g>`;
@@ -2411,7 +2411,7 @@ function viz_cabDemand(){
   const ry = by + Math.sin(ang-Math.PI/2)*aw;
   const arrow = `<polygon points="${tipX.toFixed(1)},${tipY.toFixed(1)} ${lx.toFixed(1)},${ly.toFixed(1)} ${rx.toFixed(1)},${ry.toFixed(1)}" fill="#E8A838"/>`;
 
-  // edge-weight node dots along path — pop in as the drawn route reaches them
+  // edge-weight node dots along path, pop in as the drawn route reaches them
   let nodes = '';
   for(let i=1;i<pts.length-1;i++){
     const z = `Z${wp[i].r+1}${wp[i].c+1}`;
@@ -2419,7 +2419,7 @@ function viz_cabDemand(){
     const nd = (0.55 + 0.7*(seg[i]/plen)).toFixed(2);
     nodes += `<g class="${P}_popE" style="animation-delay:${nd}s">`
       + `<circle class="${P}_node" cx="${pts[i].x}" cy="${pts[i].y}" r="2.6" fill="#101010" stroke="#14A8AD" stroke-width="1.3">`
-      + `<title>Route node ${z} — zone demand ${dv}%</title></circle></g>`;
+      + `<title>Route node ${z}, zone demand ${dv}%</title></circle></g>`;
   }
 
   // route label (tooltip) built from waypoints
@@ -2428,7 +2428,7 @@ function viz_cabDemand(){
   // routing path: CSS draw-in (resting state without CSS/motion = solid path)
   // + travelling white dash on top (ambient, fades in after the build; hidden if reduced motion)
   const pathEls =
-    `<g class="${P}_routeg"><title>Modified Dijkstra route — ${routeLabel} · edge weights = traffic + demand</title>`
+    `<g class="${P}_routeg"><title>Modified Dijkstra route, ${routeLabel} · edge weights = traffic + demand</title>`
     + `<path class="${P}_route ${P}_routeU" d="${d}" fill="none" stroke="#0D7377" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>`
     + `<path class="${P}_route" d="${d}" fill="none" stroke="#14A8AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`
     + `<path class="${P}_flow" d="${d}" fill="none" stroke="#F0F0F0" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="10 ${plen}">`
@@ -2446,13 +2446,13 @@ function viz_cabDemand(){
     // tiny cab glyph
     + `<rect x="${cab.x-4.5}" y="${cab.y-2.6}" width="9" height="5.2" rx="1.4" fill="#14A8AD"/>`
     + `<rect x="${cab.x-2.6}" y="${cab.y-4.4}" width="5.2" height="3" rx="1" fill="#14A8AD"/>`
-    + `<title>Cab — current position (cool zone Z12)</title>`
+    + `<title>Cab, current position (cool zone Z12)</title>`
     + `</g></g>`;
 
   // hotspot marker: pulsing amber ring (the ONE key ambient pulse) + arrowhead, pop in last
   const hotspot =
     `<g class="${P}_popE" style="animation-delay:1.15s">`
-    + `<title>Target hotspot — Zone Z55 · 96% predicted demand</title>`
+    + `<title>Target hotspot, Zone Z55 · 96% predicted demand</title>`
     + `<circle cx="${aEnd.x}" cy="${aEnd.y}" r="15" fill="none" stroke="#E8A838" stroke-width="1.4" opacity="0.55">`
     + `<animate attributeName="r" values="13;20;13" dur="2.6s" repeatCount="indefinite"/>`
     + `<animate attributeName="opacity" values="0.55;0;0.55" dur="2.6s" repeatCount="indefinite"/></circle>`
@@ -2466,7 +2466,7 @@ function viz_cabDemand(){
   let legGrad = '';
   const legCellH = 11.4;
   for(let i=0;i<stops;i++){
-    const v = 1 - i/(stops-1);   // amber (High) at top, cool (Low) at bottom — matches labels
+    const v = 1 - i/(stops-1);   // amber (High) at top, cool (Low) at bottom, matches labels
     legGrad += `<rect x="${legX}" y="${(legTop + i*legCellH).toFixed(2)}" width="14" height="${(legCellH+0.5).toFixed(2)}" fill="${ramp(v)}">`
       + `<title>Demand scale ≈ ${Math.round(v*100)}%</title></rect>`;
   }
@@ -2486,7 +2486,7 @@ function viz_cabDemand(){
   const metricY = gridY + 70;
   const headline =
     `<g class="${P}_in ${P}_headg" style="animation-delay:0.6s" font-family="Inter,sans-serif">`
-    + `<title>Peak zone Z55 — 96% predicted demand · next 15-min window</title>`
+    + `<title>Peak zone Z55, 96% predicted demand · next 15-min window</title>`
     + `<text x="${metricX}" y="${metricY}" font-size="11" fill="#909090">Peak zone demand</text>`
     + `<text class="${P}_num ${P}_popE" style="animation-delay:0.75s" x="${metricX}" y="${metricY+38}" font-size="40" font-weight="700" fill="#E8A838">96%</text>`
     + `<text x="${metricX}" y="${metricY+58}" font-size="11" fill="#909090">Zone Z55 · next 15-min window</text>`
@@ -2511,14 +2511,14 @@ function viz_cabDemand(){
     + `LSTM demand per zone × time window · edge weights = traffic + demand signal · modified Dijkstra shortest path`
     + `</text>`;
 
-  // grid frame + lines fade in together (decorative overlay — never intercepts cell hover)
+  // grid frame + lines fade in together (decorative overlay, never intercepts cell hover)
   const gridChrome =
     `<g class="${P}_in" style="animation-delay:0.1s" pointer-events="none">`
     + lines
     + `<rect x="${gridX}" y="${gridY}" width="${gridW}" height="${gridH}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`
     + `</g>`;
 
-  // zone labels + axis caption (decorative overlay — never intercepts cell hover)
+  // zone labels + axis caption (decorative overlay, never intercepts cell hover)
   const gridText =
     `<g class="${P}_in" style="animation-delay:0.5s" pointer-events="none">`
     + zlabels
@@ -3232,7 +3232,7 @@ function viz_patientCare(){
       const d = (0.2 + r*0.045 + c*0.028).toFixed(2);
       const fid = flag ? `${P}_f${flagIdx}` : "";
       s += `<rect class="${cls}"${flag?` id="${fid}"`:``} x="${cx.toFixed(1)}" y="${ry.toFixed(1)}" width="${cellW.toFixed(1)}" height="${cellH}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${flag?1.2:0.75}" style="animation-delay:${d}s">`
-         + `<title>${rows[r]} · ${cols[c]} — ${qLabel} delivery</title>`
+         + `<title>${rows[r]} · ${cols[c]}, ${qLabel} delivery</title>`
          + `</rect>`;
       if(flag){
         s += `<circle class="${P}-dot" style="animation-delay:${(1.0+flagIdx*0.05).toFixed(2)}s" cx="${(cx+cellW/2).toFixed(1)}" cy="${(ry+cellH/2).toFixed(1)}" r="2.4" fill="#1A1A1A">`
@@ -3366,7 +3366,7 @@ function viz_impactDashboard(){
     const labY = cyTop + cellH - 7;
     const valColor = t.hero ? amber : text;
 
-    parts.push(`<g font-family="Inter,sans-serif"><title>${esc(t.value)} — ${esc(t.label)}</title>`);
+    parts.push(`<g font-family="Inter,sans-serif"><title>${esc(t.value)}, ${esc(t.label)}</title>`);
 
     if (t.type === "ring") {
       const rad = 19;
@@ -3469,7 +3469,7 @@ function viz_skillsRadar(){
     const dy=si>0.4?12:(si<-0.4?-2:4);
     labels+=`<text x="${lx}" y="${ly+dy}" text-anchor="${anchor}" font-family="Inter,sans-serif" font-size="12" fill="#C8C8C8">${axes[i].k}</text>`;
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block" role="img" aria-label="Capability radar across seven dimensions — causal inference, forecasting, deep learning, NLP, optimization, explainability and leadership — all rated high.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block" role="img" aria-label="Capability radar across seven dimensions: causal inference, forecasting, deep learning, NLP, optimization, explainability and leadership, all rated high.">
   <style>@keyframes viz_skillsRadar_in{from{transform:scale(0.15);opacity:0}to{transform:scale(1);opacity:1}}
   @media (prefers-reduced-motion: no-preference){.viz_skillsRadar_poly{transform-box:fill-box;transform-origin:${cx}px ${cy}px;animation:viz_skillsRadar_in .9s cubic-bezier(.22,1,.36,1) forwards}}</style>
   <rect x="0" y="0" width="${W}" height="${H}" fill="#1A1A1A"/>
@@ -3599,7 +3599,7 @@ function viz_homeAuto(){
   svg+=`</g>`;
 
   // ========================================================================
-  // PANEL A — speaker-identity gate
+  // PANEL A, speaker-identity gate
   // ========================================================================
   const aY=70, aH=146;
   svg+=`<g class="${NS}-fi" style="animation-delay:.04s">`;
@@ -3660,7 +3660,7 @@ function viz_homeAuto(){
   svg+=`</g>`; // end panel A
 
   // ========================================================================
-  // PANEL B — self-learned daily schedule
+  // PANEL B, self-learned daily schedule
   // ========================================================================
   const bY=228, bH=185;
   svg+=`<g class="${NS}-fi" style="animation-delay:.12s">`;
@@ -3772,14 +3772,14 @@ function viz_libraryRec(){
     amber:"#E8A838",text:"#F0F0F0",muted:"#909090",tick:"#707070",grid:"#262626",faint:"rgba(255,255,255,0.06)"};
   const NS="viz_libraryRec";
 
-  // (1) LDA topic mixture — sums to 100
+  // (1) LDA topic mixture, sums to 100
   const topics=[
     {name:"Mystery",pct:38},
     {name:"Historical",pct:27},
     {name:"Sci-Fi",pct:21},
     {name:"Biography",pct:14}
   ];
-  // (4) Ranked recommendations — genre labels + relevance scores
+  // (4) Ranked recommendations, genre labels + relevance scores
   const recs=[
     {label:"Historical fiction",score:0.94,top:true},
     {label:"Mystery / thriller",score:0.89},
@@ -3837,7 +3837,7 @@ function viz_libraryRec(){
   svg+='<text x="22" y="48" font-family="Inter,sans-serif" font-size="11" fill="'+COL.muted+'">LDA intent mixture + reading-history vector &#8594; gradient-boosting ensemble</text>';
   svg+='</g>';
 
-  // headline tag (amber, reserved) — deployed live; pops in last, dot pings gently
+  // headline tag (amber, reserved), deployed live; pops in last, dot pings gently
   const tagText="Deployed live on the library site", tagW=224, tagX=W-22-tagW, tagY=20, tagH=24;
   svg+='<g class="'+NS+'-tag '+NS+'-pop" style="animation-delay:1.2s"><title>Key highlight &#183; model deployed live on the library site</title>';
   svg+='<rect class="'+NS+'-tagbg" x="'+tagX+'" y="'+tagY+'" width="'+tagW+'" height="'+tagH+'" rx="12" fill="rgba(232,168,56,0.12)" stroke="'+COL.amber+'" stroke-width="1.2"/>';
@@ -3887,7 +3887,7 @@ function viz_libraryRec(){
 
   // ================= ENSEMBLE NODE (center-right of inputs) =================
   const nodeX=inX+inW+62, nodeW=298, nodeY=120, nodeH=70;
-  // (3) arrows from inputs into node — draw in, then carry a calm flowing dash
+  // (3) arrows from inputs into node, draw in, then carry a calm flowing dash
   const aFromX=inX+inW, aMidX=nodeX-10;
   const lda_cy=lpY+lpH/2, hist_cy=cY+cH/2, node_cy=nodeY+nodeH/2;
   const dLda='M'+aFromX+','+lda_cy.toFixed(1)+' C'+(aFromX+30)+','+lda_cy.toFixed(1)+' '+(aMidX-30)+','+node_cy+' '+aMidX+','+node_cy;
@@ -4259,7 +4259,7 @@ function viz_skillsMap(){
   ];
 
   let svg='';
-  svg+=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block" role="img" aria-label="Skillset map: a clustered network of four skill categories — Modeling and ML, NLP and Signal, Engineering and Platforms, and Domains — each a labelled hub connected to its skills as pill labels.">`;
+  svg+=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block" role="img" aria-label="Skillset map: a clustered network of four skill categories, Modeling and ML, NLP and Signal, Engineering and Platforms, and Domains, each a labelled hub connected to its skills as pill labels.">`;
 
   // prefixed styles: gentle resting-safe hub pulse + hover highlight on pills
   svg+=`<style>`;
@@ -4316,7 +4316,7 @@ function viz_skillsMap(){
   return svg;
 }
 
-/* ==== renderSkills — skills board (HTML) ==== */
+/* ==== renderSkills, skills board (HTML) ==== */
 function renderSkills(groups){
   var accents = [
     {dot:'#14A8AD', tintBg:'rgba(20,168,173,0.10)', tintBorder:'rgba(20,168,173,0.28)', tintText:'#7fd6da'},
@@ -4369,7 +4369,7 @@ function renderSkills(groups){
 }
 
 /* ==== registry + wiring ==== */
-var NAME2KEY = {"Voice & Sensor Home Automation":"homeAuto","Library Book Recommendation System":"libraryRec","Major US Retailer | Item Plan & Demand Forecasting":"itemPlan","License Plate Recognition": "licensePlate", "RoboCar": "roboCar", "Music Mood Recommendation System": "musicMood", "Gujarati/Hindi → English Transliteration": "transliteration", "Natural Language → Python Platform": "nlToPython", "Plug & Predict — Treatment Pathway Predictor": "plugPredict", "Depression Detection via Social Media": "depression", "NYC Cab Demand Prediction + Dynamic Routing": "cabDemand", "Crypto Sentiment Analysis — Twitter → Bitcoin Price": "crypto", "PARTH — Predictive Analytics & Real-Time Heuristics": "parth", "Annual Sales Forecasting Revamp": "salesForecast", "Major US Energy Utility | Distribution Fault Prediction & Rerouting": "energyGrid", "Global Battery Manufacturer | Demand Forecasting": "battery", "Global Pharma Client | Patient Care Portfolio": "patientCare", "Global Pharma Client | Vaccine Smart Ordering": "vaccine", "CPG Manufacturer | Forecast Explainability": "forecastExplain"};
+var NAME2KEY = {"Voice & Sensor Home Automation":"homeAuto","Library Book Recommendation System":"libraryRec","Major US Retailer | Item Plan & Demand Forecasting":"itemPlan","License Plate Recognition": "licensePlate", "RoboCar": "roboCar", "Music Mood Recommendation System": "musicMood", "Gujarati/Hindi → English Transliteration": "transliteration", "Natural Language → Python Platform": "nlToPython", "Plug & Predict: Treatment Pathway Predictor": "plugPredict", "Depression Detection via Social Media": "depression", "NYC Cab Demand Prediction + Dynamic Routing": "cabDemand", "Crypto Sentiment Analysis: Twitter → Bitcoin Price": "crypto", "PARTH: Predictive Analytics & Real-Time Heuristics": "parth", "Annual Sales Forecasting Revamp": "salesForecast", "Major US Energy Utility | Distribution Fault Prediction & Rerouting": "energyGrid", "Global Battery Manufacturer | Demand Forecasting": "battery", "Global Pharma Client | Patient Care Portfolio": "patientCare", "Global Pharma Client | Vaccine Smart Ordering": "vaccine", "CPG Manufacturer | Forecast Explainability": "forecastExplain"};
 var VIZ = {skillsMap:viz_skillsMap,homeAuto:viz_homeAuto,libraryRec:viz_libraryRec,itemPlan:viz_itemPlan,licensePlate:viz_licensePlate, musicMood:viz_musicMood, depression:viz_depression, parth:viz_parth, energyGrid:viz_energyGrid, causalML:viz_causalML, forecastExplain:viz_forecastExplain, salesForecast:viz_salesForecast, roboCar:viz_roboCar, crypto:viz_crypto, nlToPython:viz_nlToPython, transliteration:viz_transliteration, cabDemand:viz_cabDemand, battery:viz_battery, plugPredict:viz_plugPredict, vaccine:viz_vaccine, patientCare:viz_patientCare, impactDashboard:viz_impactDashboard, skillsRadar:viz_skillsRadar, domainDonut:viz_domainDonut};
 
 (function(){
